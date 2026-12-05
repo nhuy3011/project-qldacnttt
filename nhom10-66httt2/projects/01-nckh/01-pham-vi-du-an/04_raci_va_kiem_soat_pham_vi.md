@@ -26,14 +26,14 @@
 
 ### 1.2. Danh sách thành viên và phân công vai trò trong nhóm `nhom10-66httt2`
 
-| Mã cột | Họ và tên | Vai trò trong dự án | Phạm vi chuyên môn chính |
-| :---: | :--- | :--- | :--- |
-| **Ý (PM)** | **Nguyễn Thị Như Ý** | Nhóm trưởng / Quản lý dự án | Điều phối tiến độ 12 tuần, quản lý phạm vi, chủ trì Change Control, rà soát tổng thể, hoàn thiện báo cáo & slide bảo vệ. |
-| **Vân (Data)** | **Ngô Thị Thanh Vân** | Kỹ sư Dữ liệu Giải tích | Thu thập, làm sạch dữ liệu Giải tích một biến (`train`/`val`/`test`), chuẩn hóa LaTeX, phối hợp xây dựng bộ sinh dữ liệu & tuyên bố phạm vi. |
-| **Du (SymPy)** | **Lê Việt Du** | Kỹ sư Tính toán ký hiệu & Sandbox | Xây dựng cầu nối $\text{LaTeX} \leftrightarrow \text{SymPy}$, bộ kiểm chứng tương đương toán học (Symbolic Verifier), giao diện Tool-use và môi trường Sandbox. |
-| **Diệu (ML)** | **Nguyễn Thị Diệu** | Kỹ sư Huấn luyện LLM & RLVR | Thiết lập Baseline LLM (3B–7B), Cold-start SFT (LoRA/QLoRA), thiết kế Reward Function và chạy pipeline RLVR (GRPO/PPO). |
-| **Hằng (QA)** | **Nguyễn Thị Hằng** | Kiểm thử, Đánh giá & Kiểm soát phạm vi | Xây dựng ma trận RACI & quy trình kiểm soát phạm vi, pipeline đánh giá tự động (`Pass@1`), Ablation Study, phân tích lỗi và tài liệu tái lập. |
-| **GVHD** | **Đỗ Oanh Cường** | Giảng viên hướng dẫn *(Ngoài nhóm)* | Định hướng khoa học, tham vấn chuyên môn nghiên cứu và phê duyệt/góp ý các thay đổi phạm vi mức độ lớn. |
+| Mã cột | Họ và tên | Mã sinh viên | Vai trò trong dự án | Phạm vi chuyên môn chính |
+| :---: | :--- | :---: | :--- | :--- |
+| **Ý (PM)** | **Nguyễn Thị Như Ý** | `2451160856` | Nhóm trưởng / Quản lý dự án | Điều phối tiến độ 12 tuần, quản lý phạm vi, chủ trì Change Control, rà soát tổng thể, hoàn thiện báo cáo & slide bảo vệ. |
+| **Vân (Data)** | **Ngô Thị Thanh Vân** | `2451160849` | Kỹ sư Dữ liệu Giải tích | Thu thập, làm sạch dữ liệu Giải tích một biến (`train`/`val`/`test`), chuẩn hóa LaTeX, phối hợp xây dựng bộ sinh dữ liệu & tuyên bố phạm vi. |
+| **Du (SymPy)** | **Lê Việt Du** | `2451160759` | Kỹ sư Tính toán ký hiệu & Sandbox | Xây dựng cầu nối $\text{LaTeX} \leftrightarrow \text{SymPy}$, bộ kiểm chứng tương đương toán học (Symbolic Verifier), giao diện Tool-use và môi trường Sandbox. |
+| **Diệu (ML)** | **Nguyễn Thị Diệu** | `2451160756` | Kỹ sư Huấn luyện LLM & RLVR | Thiết lập Baseline LLM (3B–7B), Cold-start SFT (LoRA/QLoRA), thiết kế Reward Function và chạy pipeline RLVR (GRPO/PPO). |
+| **Hằng (QA)** | **Nguyễn Thị Hằng** | `2451160772` | Kiểm thử, Đánh giá & Kiểm soát phạm vi | Xây dựng ma trận RACI & quy trình kiểm soát phạm vi, pipeline đánh giá tự động (`Pass@1`), Ablation Study, phân tích lỗi và tài liệu tái lập. |
+| **GVHD** | **Đỗ Oanh Cường** | — | Giảng viên hướng dẫn *(Ngoài nhóm)* | Định hướng khoa học, tham vấn chuyên môn nghiên cứu và phê duyệt/góp ý các thay đổi phạm vi mức độ lớn. |
 
 ### 1.3. Nguyên tắc kiểm tra tính hợp lệ của Ma trận RACI
 
