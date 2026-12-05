@@ -2,10 +2,10 @@
 
 ## 1. Thông Tin Chung
 
-- **Tên nhóm:** [Điền tên nhóm theo định dạng: `<ten-nhom>-<ten-lop>`, ví dụ: `nhom01-65cntt1`]
+- **Tên nhóm:**  `nhom10-66httt2`
 - **Tên lớp học phần:** [Điền mã hoặc tên lớp học phần Quản Lý Dự Án CNTT]
 - **Tên đề tài / dự án:** [Điền tên đề tài đồ án / dự án CNTT]
-- **Giảng viên hướng dẫn:** [Điền tên giảng viên]
+- **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 
 ---
 
@@ -13,10 +13,11 @@
 
 | STT | Họ và Tên | Mã Sinh Viên | Lớp Sinh Hoạt | Vai Trò Trong Dự Án | Nhiệm Vụ Phân Công | Tỷ Lệ Đóng Góp (%) | Email |
 | :-: | :--- | :-: | :-: | :--- | :--- | :-: | :--- |
-| 1 | [Nguyễn Văn A] | [20210001] | [65CNTT1] | Nhóm trưởng (PM) | Lập Project Charter, WBS, quản lý tiến độ và điều phối nhóm | 100% | a@student.edu.vn |
-| 2 | [Trần Thị B] | [20210002] | [65CNTT1] | Thành viên (BA) | Phân tích yêu cầu, quản lý phạm vi, xây dựng tài liệu đặc tả | 100% | b@student.edu.vn |
-| 3 | [Lê Văn C] | [20210003] | [65CNTT1] | Thành viên (Dev/QA) | Ước lượng chi phí, quản lý rủi ro, kiểm thử và xây dựng demo | 100% | c@student.edu.vn |
-
+| 1 | [Nguyễn Thị Như Ý] | [2451160856] | [66HTTT2] | Nhóm trưởng (PM) | Lập Project Charter, WBS, quản lý tiến độ và điều phối nhóm | 100% | 2451160856@tlu.edu.vn |
+| 2 | [Ngô Thị Thanh Vân] | [2451160849] | [66HTTT2] | Thành viên  |  |  | 2451160849@tlu.edu.vn |
+| 3 | [Lê Việt Du] | [2451160759] | [66HTTT2] | Thành viên  |  |  | 2451160759@tlu.edu.vn |
+| 4 | [Nguyễn Thị Diệu] | [2451160756] | [66HTTT2] | Thành viên  |  | 100% | 2451160756@tlu.edu.vn |
+| 5 | [Nguyễn Thị Hằng] | [2451160772] | [66HTTT2] | Thành viên  |  | 100% | 2451160772@tlu.edu.vn |
 ---
 
 ## 3. Cấu Trúc Thư Mục Và Danh Mục Bàn Giao (Deliverables)
@@ -24,7 +25,7 @@
 Toàn bộ hồ sơ quản lý dự án và mã nguồn (nếu có) phải được đặt trong thư mục nhóm theo cấu trúc khuyến nghị:
 
 ```text
-<ten-nhom>-<ten-lop>/
+<nhom10>-<66httt2>/
 ├── danhsachnhom.md              # Tệp tin thông tin nhóm này
 ├── README.md                    # (Tùy chọn) Tổng quan dự án và hướng dẫn xem tài liệu/chạy demo
 ├── docs/                        # Hồ sơ quản lý dự án và báo cáo đồ án
