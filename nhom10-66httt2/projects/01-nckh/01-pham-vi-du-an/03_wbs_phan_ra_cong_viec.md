@@ -249,13 +249,3 @@
 
 ---
 
-## Phần 7. Kiểm Tra Tính Nhất Quán Với `02` và `04`
-
-| STT | Tiêu chí kiểm tra | Kết quả |
-| :-: | :--- | :---: |
-| 1 | WBS có tối thiểu 3 cấp (Dự án → Giai đoạn → Gói công việc) và có Từ điển WBS | Đạt |
-| 2 | Đủ 27 mã `REQ-01`–`REQ-27` khớp RACI; mã WBS `1.1`–`7.2` khớp RACI | Đạt |
-| 3 | Mỗi Deliverable `D1`–`D6` có ít nhất một gói WBS đóng góp | Đạt |
-| 4 | 7 hạng mục Ngoài phạm vi (`REQ-05`, `06`, `11`, `16`, `18`, `24`, `25`) được gắn nhãn, không phân bổ `R` | Đạt |
-| 5 | 3 hạng mục Dự phòng (`REQ-04`, `17`, `23`) chỉ kích hoạt theo Milestone Gate | Đạt |
-| 6 | Mốc 1/2/3 (Tuần 4/8/11) khớp với Phần 3.2 của `04_raci_va_kiem_soat_pham_vi.md` | Đạt |
