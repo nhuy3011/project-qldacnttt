@@ -8,7 +8,7 @@
   - `danhsachnhom.md` (Danh sách thành viên và phân công nhiệm vụ)
   - `01_tong_quan_va_muc_tieu.md` (Tổng quan & Mục tiêu SMART)
   - `02_tuyen_bo_pham_vi.md` (Tuyên bố phạm vi dự án — Deliverables `D1`–`D6`)
-  - `03_wbs_phan_ra_cong_viec.md` (Cấu trúc phân rã công việc WBS)
+  - `04_raci_va_kiem_soat_pham_vi.md` (Phân công trách nhiệm & Kiểm soát phạm vi)
   - Danh sách hạng mục công việc & yêu cầu (`REQ-01` đến `REQ-27`)
 
 
