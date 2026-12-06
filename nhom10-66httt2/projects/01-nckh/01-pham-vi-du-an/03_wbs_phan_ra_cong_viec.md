@@ -5,9 +5,12 @@
 - **Tên đề tài NCKH:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu (*Enhancing Calculus Mathematical Reasoning of Large Language Models via Reinforcement Learning and Symbolic Computation*)
 - **Thời gian thực hiện dự kiến:** 12 tuần
 - **Tài liệu tham chiếu:**
+  - `danhsachnhom.md` (Danh sách thành viên và phân công nhiệm vụ)
   - `01_tong_quan_va_muc_tieu.md` (Tổng quan & Mục tiêu SMART)
-  - `02_tuyen_bo_pham_vi.md` (Tuyên bố phạm vi — Deliverables `D1`–`D6`)
-  - `04_raci_va_kiem_soat_pham_vi.md` (Ma trận RACI & Kiểm soát phạm vi — danh mục `REQ-01` đến `REQ-27`)
+  - `02_tuyen_bo_pham_vi.md` (Tuyên bố phạm vi dự án — Deliverables `D1`–`D6`)
+  - `03_wbs_phan_ra_cong_viec.md` (Cấu trúc phân rã công việc WBS)
+  - Danh sách hạng mục công việc & yêu cầu (`REQ-01` đến `REQ-27`)
+
 
 ---
 
