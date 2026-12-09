@@ -2,7 +2,6 @@
 
 - **Tên đề tài NCKH (Tiếng Việt):** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu
 - **Tên đề tài NCKH (Tiếng Anh):** *Enhancing Calculus Mathematical Reasoning of Large Language Models via Reinforcement Learning and Symbolic Computation*
-- **Thời gian thực hiện dự kiến:** 12 tuần
 - **Hạ tầng tính toán mục tiêu:** 1–2 GPU nghiên cứu (VRAM 24GB–80GB)
 - **Bộ tài liệu phạm vi liên quan:**
   - `danhsachnhom.md` (Danh sách thành viên và phân công nhiệm vụ)
