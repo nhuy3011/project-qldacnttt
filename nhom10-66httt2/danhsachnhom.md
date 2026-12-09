@@ -13,11 +13,11 @@
 
 | STT | Họ và Tên | Mã Sinh Viên | Lớp Sinh Hoạt | Vai Trò Trong Dự Án | Nhiệm Vụ Phân Công | Tỷ Lệ Đóng Góp (%) | Email |
 | :-: | :--- | :-: | :-: | :--- | :--- | :-: | :--- |
-| 1 | [Nguyễn Thị Như Ý] | [2451160856] | [66HTTT2] | Nhóm trưởng (PM) | Lập Project Charter, WBS, quản lý tiến độ và điều phối nhóm | 100% | 2451160856@tlu.edu.vn |
-| 2 | [Ngô Thị Thanh Vân] | [2451160849] | [66HTTT2] | Thành viên  |  |  | 2451160849@tlu.edu.vn |
-| 3 | [Lê Việt Du] | [2451160759] | [66HTTT2] | Thành viên  |  |  | 2451160759@tlu.edu.vn |
-| 4 | [Nguyễn Thị Diệu] | [2451160756] | [66HTTT2] | Thành viên  |  | 100% | 2451160756@tlu.edu.vn |
-| 5 | [Nguyễn Thị Hằng] | [2451160772] | [66HTTT2] | Thành viên  |  | 100% | 2451160772@tlu.edu.vn |
+| 1 | [Nguyễn Thị Như Ý] | [2451160856] | [66HTTT2] | Nhóm trưởng (PM) | Lập Project Charter, WBS, quản lý tiến độ và điều phối nhóm | 100% | 2451160856@e.tlu.edu.vn |
+| 2 | [Ngô Thị Thanh Vân] | [2451160849] | [66HTTT2] | Thành viên  | Business Analyst (BA) – Phân tích nghiệp vụ | 100% | 2451160849@e.tlu.edu.vn |
+| 3 | [Lê Việt Du] | [2451160759] | [66HTTT2] | Thành viên  | Tester (TEST/QA) – Kiểm thử phần mềm |100%  | 2451160759@e.tlu.edu.vn |
+| 4 | [Nguyễn Thị Diệu] | [2451160756] | [66HTTT2] | Thành viên  | Developer (DEV) – Phát triển phần mềm | 100% | 2451160756@e.tlu.edu.vn |
+| 5 | [Nguyễn Thị Hằng] | [2451160772] | [66HTTT2] | Thành viên  | UI/UX Designer – Thiết kế giao diện và trải nghiệm người dùng | 100% | 2451160772@e.tlu.edu.vn |
 ---
 
 ## 3. Cấu Trúc Thư Mục Và Danh Mục Bàn Giao (Deliverables)
