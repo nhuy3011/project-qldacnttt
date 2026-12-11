@@ -1,8 +1,6 @@
 # 03. Đánh Giá Khả Thi và Cân Bằng Nguồn Lực (Resource Evaluation & Leveling)
 
 - **Thuộc nhiệm vụ:** `TASK 03 — Ước lượng nguồn lực và Đánh giá nguồn lực dự án NCKH`
-- **Nhóm thực hiện:** `nhom10-66httt2` (Quy mô: 5 thành viên)
-- **Giảng viên hướng dẫn (GVHD):** Đỗ Oanh Cường
 - **Tên đề tài NCKH:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu (*Enhancing Calculus Mathematical Reasoning of Large Language Models via Reinforcement Learning and Symbolic Computation*)
 - **Người phụ trách chính:** Ngô Thị Thanh Vân (`Data / BA`) — phối hợp rà soát: Nguyễn Thị Như Ý (`PM`), Lê Việt Du (`SymPy`), Nguyễn Thị Diệu (`ML/RL`), Nguyễn Thị Hằng (`QA/Scope`)
 - **Tài liệu đầu vào tham chiếu:**
