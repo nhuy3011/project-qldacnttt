@@ -460,3 +460,304 @@ Thông qua hệ thống Issues, Labels, Custom Fields và Milestones, nhóm có 
 Đặc biệt, việc ánh xạ 24 Issues với 24 gói WBS thực thi giúp đảm bảo tính nhất quán giữa kế hoạch phạm vi Task 01, kế hoạch quản lý GitHub Projects Task 02 và dự toán nguồn lực Task 03.
 
 **Kết luận:** GitHub Projects là công cụ quản lý và kiểm soát tiến độ tập trung của nhóm trong suốt 12 tuần thực hiện đề tài, hỗ trợ minh bạch hóa trách nhiệm, theo dõi kết quả và đảm bảo các sản phẩm bàn giao đáp ứng yêu cầu nghiên cứu khoa học.
+
+---
+
+## Phần 12. Nhiệm Vụ 2.3 – Ánh Xạ Toàn Bộ Phạm Vi Dự Án (WBS, RACI, Timeline) Vào GitHub Projects
+
+### 12.1. Mục tiêu ánh xạ
+
+Nhóm thực hiện chuyển đổi toàn bộ các gói công việc hợp lệ (In-Scope) từ Task 01 sang GitHub Issues và GitHub Projects theo nguyên tắc ánh xạ 1-1.
+
+Mục tiêu:
+- Đảm bảo mỗi gói công việc WBS cấp 3 có một Issue tương ứng.
+- Đồng bộ thông tin WBS, RACI, Deliverables và Timeline.
+- Theo dõi tiến độ và mức độ hoàn thành của từng thành viên.
+- Kiểm soát các công việc ngoài phạm vi, tránh phát sinh Scope Creep.
+
+### 12.2. Bảng quy chuẩn ánh xạ từ Task 01 sang GitHub
+
+| Thành phần từ Task 01 | Đối tượng trên GitHub | Quy tắc ánh xạ và cấu hình bắt buộc |
+| :--- | :--- | :--- |
+| Giai đoạn / Hạng mục (WBS cấp 2) | Milestones và Custom Field Phase | Mỗi hạng mục cấp 2 tạo một Milestone có ngày hoàn thành dự kiến (Due date), đồng thời phân loại Phase. |
+| Gói công việc (WBS cấp 3) | GitHub Issues | Mỗi gói công việc In-Scope tạo đúng 01 Issue. Tiêu đề theo mẫu `[WBS-x.y.z] Tên gói công việc`. |
+| Deliverables và Acceptance Criteria | Description của Issue | Ghi đầy đủ mô tả công việc, sản phẩm đầu ra và tối thiểu 02 tiêu chí nghiệm thu dạng checklist `- [ ]`. |
+| Ma trận RACI | Assignees và Labels | Gán Assignee là tài khoản GitHub của thành viên giữ vai trò R (Responsible); gắn nhãn loại công việc và mức độ ưu tiên. |
+| Trạng thái thực thi | Custom Field Status | Cấu hình tối thiểu 4 trạng thái: Todo, In Progress, In Review, Done. |
+| Kế hoạch tiến độ và nỗ lực | Start Date, Target Date, Estimate, Priority | Khai báo đầy đủ ngày bắt đầu, ngày kết thúc và Estimate cho 100% Issue. Estimate sử dụng kiểu Number, đơn vị giờ hoặc ngày công. |
+| Quan hệ phụ thuộc công việc | Depends on trong Description | Ghi rõ `Depends on #id` đối với các công việc có quan hệ phụ thuộc. |
+| Hạng mục ngoài phạm vi | Không tạo Issue thực thi | Không tạo Issue thực thi cho các gói Out-of-Scope. |
+
+### 12.3. Ánh xạ WBS cấp 2 sang Milestones
+
+Mỗi hạng mục WBS cấp 2 được ánh xạ thành một Milestone trên GitHub.
+
+| Milestone | Hạng mục | Thời hạn | Nội dung kiểm soát |
+| :--- | :--- | :--- | :--- |
+| Mốc 1 | GĐ1 – Khảo sát và Đặc tả | Cuối Tuần 4 | Hoàn thành khảo sát, nghiên cứu và đặc tả |
+| Mốc 2 | GĐ2 – Thiết kế và Xây dựng | Cuối Tuần 8 | Hoàn thành thiết kế, xây dựng và tích hợp |
+| Mốc 3 | GĐ3 – Kiểm thử và Báo cáo | Cuối Tuần 11 | Hoàn thành kiểm thử, đánh giá và báo cáo |
+| Mốc 4 | Bảo vệ đề tài | Cuối Tuần 12 | Hoàn thiện slide và bảo vệ kết quả |
+
+**Quy định:**
+- Mỗi Milestone phải có Due date.
+- Các Issue phải được gắn Milestone tương ứng.
+- Trường Phase trên GitHub Projects phải thống nhất với giai đoạn WBS cấp 2.
+- Ngày cụ thể được thiết lập theo lịch thực hiện chính thức của nhóm.
+
+### 12.4. Ánh xạ WBS cấp 3 sang GitHub Issues
+
+Mỗi gói công việc WBS cấp 3 thuộc In-Scope phải được tạo thành một Issue riêng.
+
+**Quy chuẩn tiêu đề Issue:**
+
+```text
+[WBS-x.y.z] <Tên gói công việc>
+```
+
+Ví dụ:
+
+```text
+[WBS-1.1.1] Khảo sát và phân tích yêu cầu nghiên cứu
+```
+
+Thông tin bắt buộc của mỗi Issue:
+
+| Thuộc tính | Nội dung |
+| :--- | :--- |
+| Title | Mã WBS và tên gói công việc |
+| Description | Mô tả, Deliverable, Acceptance Criteria |
+| Assignees | Thành viên giữ vai trò Responsible |
+| Labels | Nhãn loại công việc và mức độ ưu tiên |
+| Milestone | Giai đoạn thực hiện |
+| Status | Trạng thái thực thi |
+| Start Date | Ngày bắt đầu |
+| Target Date | Ngày kết thúc dự kiến |
+| Estimate | Giờ công hoặc ngày công |
+| Priority | Mức độ ưu tiên |
+| Phase | Giai đoạn WBS cấp 2 |
+
+**Lưu ý:** Mã WBS và tên gói công việc phải được lấy nguyên văn từ tài liệu WBS Task 01, không tự ý thay đổi hoặc tạo thêm gói công việc.
+
+### 12.5. Đồng bộ Deliverables và Acceptance Criteria
+
+Description của mỗi Issue phải thể hiện rõ sản phẩm cần bàn giao và điều kiện nghiệm thu theo tài liệu `02_tuyen_bo_pham_vi.md`.
+
+Mẫu nội dung:
+
+```markdown
+## 1. Mã WBS
+- Mã WBS: [WBS-x.y.z]
+
+## 2. Mô tả công việc
+- Nội dung công việc:
+- Mục tiêu cần đạt:
+
+## 3. Sản phẩm đầu ra (Deliverable)
+- Sản phẩm cần bàn giao:
+- Vị trí lưu sản phẩm:
+
+## 4. Phụ thuộc công việc
+- Depends on #id: [Số Issue liên quan]
+- Nếu không có: Không có.
+
+## 5. Tiêu chí nghiệm thu (Acceptance Criteria)
+- [ ] Hoàn thành đầy đủ nội dung công việc.
+- [ ] Sản phẩm đầu ra đáp ứng yêu cầu trong tài liệu phạm vi.
+- [ ] Kết quả được kiểm tra và xác nhận.
+```
+
+Mỗi Issue phải có tối thiểu 02 tiêu chí nghiệm thu có thể kiểm tra được.
+
+### 12.6. Ánh xạ ma trận RACI sang Assignees và Labels
+
+- Thành viên giữ vai trò R (Responsible) được gán làm Assignee.
+- Thành viên giữ vai trò A (Accountable) chịu trách nhiệm cuối cùng về kết quả.
+- Thành viên C (Consulted) tham gia tư vấn khi cần thiết.
+- Thành viên I (Informed) được cập nhật thông tin tiến độ.
+
+Quy định Labels:
+
+- Mỗi Issue phải có ít nhất một nhãn `type:*`.
+- Mỗi Issue phải có một nhãn `priority:*`.
+- Sử dụng `blocked` khi công việc gặp trở ngại.
+- Sử dụng `out-of-scope` để nhận diện nội dung ngoài phạm vi, không tạo Issue thực thi.
+
+### 12.7. Cấu hình Workflow
+
+GitHub Projects sử dụng bốn trạng thái thực thi chuẩn:
+
+| Status | Ý nghĩa | Điều kiện chuyển trạng thái |
+| :--- | :--- | :--- |
+| Todo | Chưa bắt đầu | Đã được phân công và có kế hoạch |
+| In Progress | Đang thực hiện | Thành viên bắt đầu làm việc |
+| In Review | Đang kiểm tra | Đã có sản phẩm đầu ra để đánh giá |
+| Done | Hoàn thành | Đạt tiêu chí nghiệm thu |
+
+Quy trình:
+
+```text
+Todo
+  |
+  v
+In Progress
+  |
+  v
+In Review
+  |
+  v
+Done
+```
+
+Nếu sản phẩm chưa đạt yêu cầu tại In Review, Issue được chuyển lại In Progress để chỉnh sửa.
+
+### 12.8. Cấu hình Timeline và Estimate
+
+Nhóm sử dụng các Custom Fields sau:
+
+| Custom Field | Kiểu dữ liệu | Quy định |
+| :--- | :--- | :--- |
+| Phase | Single Select | GĐ1, GĐ2, GĐ3 |
+| Start Date | Date | Ngày bắt đầu dự kiến |
+| Target Date | Date | Ngày hoàn thành dự kiến |
+| Estimate | Number | Giờ công hoặc ngày công |
+| Priority | Single Select | High, Medium, Low |
+
+**Quy định thực hiện:**
+
+1. 100% Issue In-Scope phải có Start Date.
+2. 100% Issue In-Scope phải có Target Date.
+3. 100% Issue In-Scope phải có Estimate.
+4. Estimate phải thống nhất với bảng PERT và kết quả cân bằng nguồn lực Task 03.
+5. Không tự ý thay đổi thời lượng hoặc ngày hoàn thành nếu chưa thống nhất với nhóm trưởng.
+
+### 12.9. Khai báo quan hệ phụ thuộc công việc
+
+Đối với những gói công việc có quan hệ phụ thuộc tuần tự, nhóm ghi rõ trong Description:
+
+```text
+Depends on #<Issue ID>
+```
+
+Ví dụ:
+
+```text
+Depends on #12
+```
+
+Quy định:
+- Chỉ khai báo phụ thuộc khi có căn cứ từ trình tự thực hiện WBS.
+- Không tự ý tạo quan hệ phụ thuộc không có trong kế hoạch.
+- Kiểm tra Issue tiền nhiệm trước khi bắt đầu công việc kế tiếp.
+- Nếu không có phụ thuộc, ghi `Không có`.
+
+### 12.10. Kiểm soát phạm vi Out-of-Scope
+
+Các gói công việc được xác định ngoài phạm vi trong Task 01 không được chuyển thành Issue thực thi.
+
+Quy định:
+
+1. Không tạo Issue thực thi cho các hạng mục Out-of-Scope.
+2. Không đưa các hạng mục này vào đường cơ sở tiến độ.
+3. Nếu phát sinh yêu cầu mới, nhóm trưởng xem xét theo quy trình Change Request.
+4. Chỉ đưa vào phạm vi khi có đánh giá tác động và phê duyệt phù hợp.
+
+### 12.11. Thiết lập ba khung nhìn (Views) trên GitHub Projects
+
+Nhóm thiết lập tối thiểu ba Views để quản lý và theo dõi dự án.
+
+#### View 1 – Table: Danh mục WBS chi tiết
+
+| Thuộc tính | Cấu hình |
+| :--- | :--- |
+| View name | `01 - WBS Detail` |
+| Layout | Table |
+| Group by | Milestone hoặc Phase |
+| Mục đích | Quản lý danh sách toàn bộ công việc |
+
+Các cột cần hiển thị:
+
+- Title
+- Assignees
+- Status
+- Milestone
+- Labels
+- Priority
+- Estimate
+- Start Date
+- Target Date
+
+#### View 2 – Board: Bảng Kanban
+
+| Thuộc tính | Cấu hình |
+| :--- | :--- |
+| View name | `02 - Kanban Board` |
+| Layout | Board |
+| Group by | Status |
+| Mục đích | Theo dõi trạng thái thực hiện |
+
+Các cột:
+
+- Todo
+- In Progress
+- In Review
+- Done
+
+#### View 3 – Roadmap: Biểu đồ tiến độ
+
+| Thuộc tính | Cấu hình |
+| :--- | :--- |
+| View name | `03 - Project Roadmap` |
+| Layout | Roadmap |
+| Start date | Start Date |
+| Target date | Target Date |
+| Group by | Phase hoặc Milestone |
+| Mục đích | Theo dõi lịch trình và tiến độ tổng thể |
+
+Roadmap giúp nhóm trưởng quan sát thời gian thực hiện, sự chồng lấn và quan hệ thời gian giữa các gói công việc.
+
+### 12.12. Checklist nghiệm thu Nhiệm vụ 2.3
+
+**A. Ánh xạ WBS**
+
+- [ ] Mỗi gói công việc In-Scope cấp 3 có đúng 01 Issue.
+- [ ] Tiêu đề Issue tuân thủ quy tắc `[WBS-x.y.z] Tên gói công việc`.
+- [ ] Không tạo Issue thực thi cho Out-of-Scope.
+
+**B. Đồng bộ RACI**
+
+- [ ] Assignee khớp thành viên giữ vai trò R.
+- [ ] Các Issue được gắn đủ Labels Type và Priority.
+- [ ] Người chịu trách nhiệm A được xác định theo ma trận RACI.
+
+**C. Đồng bộ Deliverables**
+
+- [ ] Description có mô tả công việc.
+- [ ] Có sản phẩm đầu ra cụ thể.
+- [ ] Có tối thiểu 02 tiêu chí nghiệm thu.
+- [ ] Có khai báo Depends on nếu phát sinh phụ thuộc.
+
+**D. Đồng bộ Timeline**
+
+- [ ] Có Milestone tương ứng.
+- [ ] Có Start Date.
+- [ ] Có Target Date.
+- [ ] Có Estimate.
+- [ ] Có Priority và Phase.
+
+**E. Cấu hình GitHub Projects**
+
+- [ ] Có View Table – WBS Detail.
+- [ ] Có View Board – Kanban Board.
+- [ ] Có View Roadmap – Project Roadmap.
+- [ ] Kiểm tra dữ liệu giữa Issues, WBS, RACI và Timeline.
+
+### 12.13. Kết luận
+
+Việc ánh xạ WBS, RACI và Timeline từ Task 01 sang GitHub Projects đảm bảo các gói công việc thuộc phạm vi dự án được quản lý thống nhất và có thể theo dõi trực tiếp.
+
+Thông qua cơ chế ánh xạ 1-1 giữa WBS cấp 3 và GitHub Issues, nhóm xác định rõ người chịu trách nhiệm, sản phẩm bàn giao, thời gian thực hiện, mức độ ưu tiên và điều kiện nghiệm thu cho từng nhiệm vụ.
+
+Ba khung nhìn Table, Board và Roadmap hỗ trợ quản lý danh mục công việc, kiểm soát trạng thái thực hiện và theo dõi tiến độ tổng thể trong suốt 12 tuần.
+
+**Kết luận:** Nhiệm vụ 2.3 tạo cầu nối giữa kế hoạch phạm vi, trách nhiệm và tiến độ trong Task 01 với công cụ quản lý thực tế GitHub Projects, góp phần đảm bảo tính minh bạch, khả năng kiểm soát và hạn chế phát sinh ngoài phạm vi dự án.
