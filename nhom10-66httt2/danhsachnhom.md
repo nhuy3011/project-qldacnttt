@@ -3,9 +3,9 @@
 ## 1. Thông Tin Chung
 
 - **Tên nhóm:**  `nhom10-66httt2`
-- **Tên lớp học phần:** [Điền mã hoặc tên lớp học phần Quản Lý Dự Án CNTT]
-- **Tên đề tài / dự án:** [Điền tên đề tài đồ án / dự án CNTT]
-- **Giảng viên hướng dẫn:** Đỗ Oanh Cường
+- **Tên lớp học phần:** Quản lý dự án CNTT
+- **Tên đề tài / dự án:** 
+
 
 ---
 
