@@ -20,7 +20,7 @@
 | **1.1** | Lập Tổng quan, Mục tiêu SMART & Stakeholders | [`#1`](https://github.com/nhuy3011/project-qldacnttt/issues/1) | `[Cập nhật Milestone]` | `Thanhvan1109206` *(Ngô Thị Thanh Vân)* | `8.0` | `[YYYY-MM-DD]` | `2026-12-01` | — | `[Cập nhật]` |
 | **1.2** | Xây dựng Tuyên bố phạm vi (`In/Out-of-Scope`) | [`#2`](https://github.com/nhuy3011/project-qldacnttt/issues/2) | `[Cập nhật Milestone]` | `levietdu2006-bit` *(Lê Việt Du)* | `7.5` | `[YYYY-MM-DD]` | `2026-12-02` | `Depends on #1` | `[Cập nhật]` |
 | **1.3** | Phân rã WBS 3 cấp & Từ điển WBS | [`#3`](https://github.com/nhuy3011/project-qldacnttt/issues/3) | `[Cập nhật Milestone]` | `dieung100206` *(Nguyễn Thị Diệu)* | `8.0` | `[YYYY-MM-DD]` | `2026-12-04` | `Depends on #2` | `[Cập nhật]` |
-| **1.4** | Lập Ma trận RACI & Quy trình kiểm soát phạm vi | [`#4`](https://github.com/nhuy3011/project-qldacnttt/issues/4) | `Mốc 0 — Khởi tạo` | `nguyennhang416` *(Nguyễn Thị Hằng)* | `8.0` | `2026-12-05` | `2026-12-08` | `Depends on #3` | `In Review` |
+| **1.4** | Lập Ma trận RACI & Quy trình kiểm soát phạm vi | [`#4`](https://github.com/nhuy3011/project-qldacnttt/issues/4) | `Mốc 0 — Khởi tạo` | `nguyennhang416` *(Nguyễn Thị Hằng)* | `8.0` | `2026-12-05` | `2026-12-08` | `Depends on #3` | `Done` |
 | **2.1** | Thu thập & lọc dữ liệu Giải tích một biến (`train`/`val`/`test`) | `[#id — Vân điền]` | `Mốc 1 — Tuần 4` | `[Thanhvan1109206]` | `11.0` | `[YYYY-MM-DD]` | `[YYYY-MM-DD]` | `Depends on #2` | `[Todo]` |
 | **2.2** | Chuẩn hóa bài toán & đáp án LaTeX (`\boxed{...}`) | `[#id — Vân điền]` | `Mốc 1 — Tuần 4` | `[Thanhvan1109206]` | `13.0` | `[YYYY-MM-DD]` | `[YYYY-MM-DD]` | `Depends on #2.1, #3.1` | `[Todo]` |
 | **2.3** | Xây dựng bộ sinh bài toán Giải tích bằng SymPy | `[#id — Vân điền]` | `Mốc 1 — Tuần 4` | `[Thanhvan1109206]` | `12.0` | `[YYYY-MM-DD]` | `[YYYY-MM-DD]` | `Depends on #2.1, #3.1` | `[Todo]` |
@@ -55,3 +55,11 @@ Tuân thủ mục 12.10 của `01_cau_hinh_github_project.md` và mục 3.3 củ
 - `WBS 4.7` (`REQ-18`): Tiền huấn luyện LLM từ đầu (*Pre-training from scratch*)
 - `WBS 6.3` (`REQ-24`): Đóng gói dịch vụ REST API (FastAPI + Docker)
 - `WBS 6.4` (`REQ-25`): Nền tảng SaaS đa người dùng, phân quyền & thanh toán
+
+---
+
+## Phần 3. Nhật Ký Cập Nhật Trạng Thái Ánh Xạ
+
+| Ngày cập nhật | Mã WBS / Issue | Nội dung thay đổi | Người cập nhật |
+| :---: | :---: | :--- | :--- |
+| `2026-12-12` | `WBS 1.4` ([`#4`](https://github.com/nhuy3011/project-qldacnttt/issues/4)) | Chuyển trạng thái từ `In Review` sang `Done` sau khi nghiệm thu tài liệu `04_raci_va_kiem_soat_pham_vi.md`. | `nguyennhang416` |
