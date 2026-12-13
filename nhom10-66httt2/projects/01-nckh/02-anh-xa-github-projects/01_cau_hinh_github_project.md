@@ -264,10 +264,10 @@ Cơ cấu bao gồm:
 
 | Mã Issue | Mã WBS | Người phụ trách | Phân loại |
 | :---: | :---: | :--- | :--- |
-| T-01 | 1.1 | Nguyễn Thị Như Ý | Lõi |
-| T-02 | 1.2 | Nguyễn Thị Như Ý | Lõi |
-| T-03 | 1.3 | Nguyễn Thị Như Ý | Lõi |
-| T-04 | 1.4 | Nguyễn Thị Như Ý | Lõi |
+| T-01 | 1.1 | Ngô Thị Thanh Vân | Lõi |
+| T-02 | 1.2 | Lê Việt Du | Lõi |
+| T-03 | 1.3 | Nguyễn Thị Diệu | Lõi |
+| T-04 | 1.4 | Nguyễn Thị Hằng | Lõi |
 | T-05 | 2.1 | Ngô Thị Thanh Vân | Lõi |
 | T-06 | 2.2 | Ngô Thị Thanh Vân | Lõi |
 | T-07 | 2.3 | Ngô Thị Thanh Vân | Lõi |
