@@ -107,32 +107,72 @@ Nhóm đã thực hiện đầy đủ vòng đời quy chuẩn **`Todo → In Pr
 
 ---
 
-## Phần C. Báo Cáo Xử Lý Tình Huống Change Request `[CR-01]`
+## Phần C. BÁO CÁO XỬ LÝ TÌNH HUỐNG CHANGE REQUEST [CR-01]
 
-### C.1. Thông tin hồ sơ Change Request `[CR-01]` & Liên kết Issue
+### C.1. Thông tin yêu cầu thay đổi
 
-- **Mã yêu cầu thay đổi:** `[CR-01]` *(tương ứng `CR-001` trên `Scope Change Log` của `04_raci_va_kiem_soat_pham_vi.md`)*
-- **GitHub Issue liên kết trực tiếp:**
-  - **Issue được đề xuất kích hoạt:** [Issue `#17` — `[WBS-4.6] RL đa lượt tương tác công cụ (Multi-turn Tool RL)`](https://github.com/nhuy3011/project-qldacnttt/issues/17)
-  - **Issue tiền nhiệm phụ thuộc (`Depends on`):** [Issue `#16` — `[WBS-4.4] Huấn luyện RLVR (GRPO/PPO) với SymPy Verifier`](https://github.com/nhuy3011/project-qldacnttt/issues/16)
-  - **Hạng mục bị từ chối/giữ nguyên loại trừ để bù trừ nguồn lực (*Trade-off*):** `WBS 6.3` (`REQ-24` — Đóng gói dịch vụ REST API `FastAPI + Docker`, không tạo Issue thực thi)
-- **Người đề xuất:** Nguyễn Thị Diệu (`dieung100206` — Kỹ sư Huấn luyện LLM & RLVR)
-- **Phân loại mức độ (theo mục 4.2 của `04_raci`):** **Mức 2 — Thay đổi trung bình (*Moderate*)** *(kích hoạt gói `[DỰ PHÒNG]` đã có sẵn trong đường cơ sở, không đụng chạm 7 gói `[NGOÀI PV]` bị cấm và không thay đổi mục tiêu SMART)*.
+Trong quá trình triển khai dự án **"Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua học tăng cường (RL) và SymPy"**, nhóm mô phỏng một tình huống phát sinh yêu cầu thay đổi phạm vi (Scope Creep).
 
-### C.2. Bối cảnh phát sinh tình huống `[CR-01]`
+- **Mã yêu cầu:** CR-01
+- **Tên yêu cầu:** Phát triển ứng dụng di động Android/iOS hỗ trợ giải bài toán Giải tích bằng LLM.
+- **Người đề xuất:** Thành viên dự án.
+- **Người xem xét:** Ý – Nhóm trưởng/Project Manager.
+- **Phân loại:** Change Request – Yêu cầu thay đổi phạm vi.
+- **Kết quả xử lý:** Từ chối (Rejected).
 
-Tại thời điểm kết thúc **Mốc 2 (Cuối Tuần 8)**, sau khi hoàn thành huấn luyện RLVR đơn lượt tại [Issue `#16`](https://github.com/nhuy3011/project-qldacnttt/issues/16) (`WBS 4.4`), kết quả đánh giá sơ bộ cho thấy:
-- Mô hình đã hội tụ tốt về chiến lược giải toán Giải tích, nhưng vẫn còn **~12% lỗi cú pháp lời gọi `<sympy>` hoặc lỗi phân tích biểu thức ở lượt sinh đầu tiên**, làm chỉ số **Pass@1** chưa bứt phá ổn định qua ngưỡng cam kết **`+10% đến +15%`** so với Baseline.
-- Đồng thời, có đề xuất phụ xem xét làm thêm REST API (`WBS 6.3`) để tích hợp ngoài.
-- Do đó, người phụ trách mảng `ML/RL` (`dieung100206`) gửi yêu cầu **`[CR-01]`** đề nghị kích hoạt gói dự phòng [Issue `#17`](https://github.com/nhuy3011/project-qldacnttt/issues/17) (`WBS 4.6`, tối đa $N = 3$ lượt tự sửa lỗi theo phản hồi từ Sandbox `#12`), đồng thời giữ nguyên loại trừ `WBS 6.3` để bảo toàn quỹ thời gian và GPU cho Ablation Study (`#19`).
+**Mô tả yêu cầu phát sinh:**
 
-### C.3. Quy trình xử lý 6 bước & Đánh giá tác động đa chiều
+Một thành viên đề xuất mở rộng sản phẩm nghiên cứu bằng cách phát triển ứng dụng di động trên hai nền tảng Android và iOS. Ứng dụng cho phép người dùng nhập bài toán Giải tích, gửi yêu cầu đến mô hình LLM, hiển thị lời giải và các bước lập luận toán học, đồng thời tích hợp SymPy để kiểm tra kết quả.
 
-| Bước quy trình (`04_raci`) | Nội dung thực hiện đối với `[CR-01]` trên GitHub Projects | Kết quả / Minh chứng |
-| :--- | :--- | :--- |
-| **1. Đề xuất CR** | `dieung100206` mở đề xuất `[CR-01]` trực tiếp trên [Issue `#17`](https://github.com/nhuy3011/project-qldacnttt/issues/17), đính kèm số liệu lỗi cú pháp ~12% từ kết quả đánh giá của `#16`. | Nêu rõ hiện trạng, lý do và giới hạn tối đa $N = 3$ lượt tự sửa lỗi. |
-| **2. Tiếp nhận & Phân loại** | PM `nhuy3011` tiếp nhận, gắn thêm nhãn `type:change-request` và phân loại **Mức 2 (*Moderate*)** theo quy tắc CCB. | Không cần nâng lên Mức 3 vì `WBS 4.6` là gói `[DỰ PHÒNG]` hợp lệ. |
-| **3. Đánh giá tác động 4 chiều** | - **Chất lượng & Verifier:** Cải thiện trực tiếp tỷ lệ *Tool Error* lượt đầu mà không làm sai lệch `Symbolic Verifier` (`#10`) hay gây *reward hacking*.<br>- **Hạ tầng 1–2 GPU (24GB–80GB):** Tái sử dụng checkpoint LoRA từ `#16`, thời gian chạy tăng ~3 ngày (~`10–12 GPU-hours` dự phòng), **không vượt VRAM**.<br>- **Tiến độ & Giờ công (`12 tuần`):** Cần thêm **`10.0 h`** (`Diệu 5.0 h`, `Du 4.0 h`, `Hằng 1.0 h`) trong Tuần 9–10; nằm gọn trong **quỹ giờ dư tự nhiên GĐ3 (`27.0 h`)** và hoàn thành trước `Code Freeze` (Tuần 11).<br>- **Trade-off chống Scope Creep:** Từ chối mở `WBS 6.3` (`FastAPI + Docker`) và chưa kích hoạt đồng thời cả `2.4` + `6.2` để tập trung cho Ablation (`#19`). | Đạt 4/4 ngưỡng an toàn tài nguyên của Task 03 (`Utilization ≤ 100%`). |
-| **4. Thẩm định & Phê duyệt (CCB)** | Biểu quyết CCB nhóm gồm `nhuy3011` (PM) cùng 4 thành viên (`Thanhvan1109206`, `levietdu2006-bit`, `dieung100206`, `nguyennhang416`). | **Chấp thuận (`Approved`)** kích hoạt Issue `#17`; **Từ chối** `WBS 6.3`. |
-| **5. Cập nhật Baseline & GitHub Projects** | - Trên [Issue `#17`](https://github.com/nhuy3011/project-qldacnttt/issues/17): chuyển `Status` từ `Backlog` → `Todo` / `In Progress`; nâng `Priority` từ `priority:low` → `priority:medium`; gắn nhãn `type:change-request`; bổ sung `levietdu2006-bit` phối hợp `R` cùng `dieung100206`; cập nhật `Start Date`/`Target Date` vào Tuần 9–10.<br>- Ghi nhận dòng `CR-001` vào `Scope Change Log` (`04_raci`) và cập nhật `02_bang_anh_xa_wbs_issues.md`. | Đồng bộ 100% giữa GitHub Projects, Task 01 và Task 03. |
-| **6. Triển khai, Kiểm thử & Đóng CR** | Thực thi Multi-turn Tool RL trên nhánh `nhom10-66httt2`, kiểm thử qua pipeline `#18`, đưa kết quả đối chứng vào Ablation `#19` và chuyển `#17` qua `In Review → Done` trước `Mốc 3` (Tuần 11). | Đóng `[CR-01]`, đảm bảo KPI **Pass@1 +10% đến +15%** cho `D3` và `D4`. |
+Đây là yêu cầu mới chưa được đề cập trong phạm vi và cấu trúc phân rã công việc (WBS) ban đầu của dự án.
+
+### C.2. Phân tích tác động của yêu cầu thay đổi
+
+Sau khi tiếp nhận yêu cầu CR-01, nhóm tiến hành đánh giá tác động trên ba phương diện:
+
+| Yếu tố | Tác động |
+|---|---|
+| Phạm vi (WBS) | Phát sinh các công việc mới như phân tích yêu cầu, thiết kế giao diện, lập trình ứng dụng Android/iOS, tích hợp LLM và SymPy, kiểm thử ứng dụng. |
+| Tiến độ | Ước tính cần bổ sung khoảng 2–3 tuần, có nguy cơ ảnh hưởng đến các mốc Milestone và thời hạn hoàn thành dự án 12 tuần. |
+| Nhân lực | Cần bổ sung nhân lực có chuyên môn phát triển ứng dụng di động; làm tăng khối lượng công việc và ảnh hưởng đến việc phân bổ nhiệm vụ hiện tại của các thành viên. |
+
+Qua phân tích, nhóm nhận thấy yêu cầu CR-01 có mức độ ảnh hưởng đáng kể đến kế hoạch thực hiện và không phù hợp với nguồn lực hiện có.
+
+### C.3. Phương án xử lý và quyết định của nhóm trưởng
+
+Sau khi xem xét các tác động, nhóm trưởng/Project Manager quyết định:
+
+**TỪ CHỐI (REJECTED) yêu cầu CR-01 trong giai đoạn hiện tại.**
+
+**Cơ sở đưa ra quyết định:**
+
+- Yêu cầu phát triển ứng dụng di động nằm ngoài phạm vi dự án đã được thống nhất và phê duyệt.
+- Việc bổ sung chức năng làm phát sinh nhiều gói công việc WBS mới.
+- Nhóm chưa có kế hoạch nhân lực và thời gian phù hợp để triển khai.
+- Có nguy cơ ảnh hưởng đến mục tiêu nghiên cứu cốt lõi và tiến độ hoàn thành dự án.
+
+**Các hành động kiểm soát được thực hiện:**
+
+1. Tạo Issue mới trên repository Fork với tiêu đề `[CR-01] Phát triển ứng dụng di động Android/iOS hỗ trợ giải bài toán Giải tích bằng LLM`.
+2. Gắn nhãn `type:change-request` để phân loại yêu cầu thay đổi.
+3. Gắn nhãn `out-of-scope` để xác định yêu cầu nằm ngoài phạm vi dự án.
+4. Nhóm trưởng đưa ra quyết định từ chối và ghi rõ lý do trong phần bình luận của Issue.
+5. Đóng Issue với trạng thái `Closed as not planned`.
+6. Giữ nguyên WBS, Estimate và Target Date đã được phê duyệt, không bổ sung công việc triển khai ứng dụng di động vào kế hoạch hiện tại.
+
+Yêu cầu được ghi nhận như một định hướng có thể xem xét trong giai đoạn phát triển tiếp theo.
+
+### C.4. Kết quả xử lý
+
+Yêu cầu thay đổi CR-01 đã được nhóm tiếp nhận, phân tích tác động, xem xét và đưa ra quyết định theo quy trình kiểm soát thay đổi phạm vi đã đề xuất tại Task 01.
+
+Kết quả cuối cùng: **Từ chối yêu cầu thay đổi và đóng Issue với trạng thái Closed as not planned.**
+
+Việc xử lý CR-01 giúp nhóm kiểm soát phạm vi dự án, hạn chế tình trạng Scope Creep, tránh phát sinh công việc ngoài kế hoạch và đảm bảo tập trung nguồn lực vào các mục tiêu nghiên cứu đã được phê duyệt.
+
+**Minh chứng thực hiện trên GitHub:**
+
+- **Issue CR-01:** [Xem yêu cầu thay đổi CR-01](https://github.com/nhuy3011/project-qldacnttt/issues/25)
+- **Người phê duyệt:** Ý – Nhóm trưởng/Project Manager.
+- **Kết quả:** Rejected – Closed as not planned.
+
