@@ -19,7 +19,7 @@
 | :---: | :--- | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **1.1** | Lập Tổng quan, Mục tiêu SMART & Stakeholders | [`#1`](https://github.com/nhuy3011/project-qldacnttt/issues/1) | `GD1-Khởi tạo và nền tảng` | `Thanhvan1109206` *(Ngô Thị Thanh Vân)* | `7.0` | `2026-12-12` | `2026-12-13` | — | `Done` |
 | **1.2** | Xây dựng Tuyên bố phạm vi (`In/Out-of-Scope`) | [`#2`](https://github.com/nhuy3011/project-qldacnttt/issues/2) | `[Cập nhật Milestone]` | `levietdu2006-bit` *(Lê Việt Du)* | `7.5` | `[YYYY-MM-DD]` | `2026-12-02` | `Depends on #1` | `[Cập nhật]` |
-| **1.3** | Phân rã WBS 3 cấp & Từ điển WBS | [`#3`](https://github.com/nhuy3011/project-qldacnttt/issues/3) | `[Cập nhật Milestone]` | `dieung100206` *(Nguyễn Thị Diệu)* | `8.0` | `[YYYY-MM-DD]` | `2026-12-04` | `Depends on #2` | `[Cập nhật]` |
+| **1.3** | Phân rã WBS 3 cấp & Từ điển WBS | [`#3`](https://github.com/nhuy3011/project-qldacnttt/issues/3) | `GD1-Khởi tạo và nền tảng` | `dieung100206` *(Nguyễn Thị Diệu)* | `8.0` | `2026-12-12` | `2026-12-13` | `Depends on #2` | `Done` |
 | **1.4** | Lập Ma trận RACI & Quy trình kiểm soát phạm vi | [`#4`](https://github.com/nhuy3011/project-qldacnttt/issues/4) | `Mốc 0 — Khởi tạo` | `nguyennhang416` *(Nguyễn Thị Hằng)* | `8.0` | `2026-12-12` | `2026-12-13` | `Depends on #3` | `In review` |
 | **2.1** | Thu thập & lọc dữ liệu Giải tích một biến (`train`/`val`/`test`) | `[#id — Vân điền]` | `Mốc 1 — Tuần 4` | `[Thanhvan1109206]` | `11.0` | `[YYYY-MM-DD]` | `[YYYY-MM-DD]` | `Depends on #2` | `[Todo]` |
 | **2.2** | Chuẩn hóa bài toán & đáp án LaTeX (`\boxed{...}`) | `[#id — Vân điền]` | `Mốc 1 — Tuần 4` | `[Thanhvan1109206]` | `13.0` | `[YYYY-MM-DD]` | `[YYYY-MM-DD]` | `Depends on #2.1, #3.1` | `[Todo]` |
