@@ -71,7 +71,7 @@ Toàn bộ các gói công việc WBS Cấp 3 (`T-01`–`T-24`) và nhóm công 
 | **`T-21`** (`#21`) | `6.1` | `REQ-22` | Tái lập & theo dõi thực nghiệm (`Config, Seed, Log`) | Nguyễn Thị Như Ý | 11 | 16 | 21 | **16.00** | 1.67 | 2.78 | 0.63 | — | **Tương tự (xuyên suốt 11 tuần):** Chuẩn hóa cấu hình YAML/JSON, ghim `requirements.txt`, cố định seed và duy trì logging W&B/TensorBoard cho toàn nhóm. |
 | **`T-23`** (`#23`) | `7.1` | `REQ-26` | Tài liệu kỹ thuật & hướng dẫn tái lập (`README.md`) | Nguyễn Thị Như Ý | 15 | 19 | 26 | **19.50** | 1.83 | 3.36 | 0.56 | — | **Tương tự + Kiểm chứng tái lập:** Viết tài liệu cài đặt, sơ đồ kiến trúc, hướng dẫn chạy dữ liệu/train/eval và chạy thử quy trình tái lập từ đầu trên môi trường sạch. |
 | **`T-24`** (`#24`) | `7.2` | `REQ-27` | Báo cáo khoa học tổng kết & Slide bảo vệ đồ án | Nguyễn Thị Như Ý | 33 | 37 | 44 | **37.50** | 1.83 | 3.36 | 0.29 | — | **Chuyên gia nội bộ (cả 5 thành viên):** Biên soạn báo cáo tổng kết, vẽ biểu đồ thực nghiệm, đối chiếu đồng nhất 100% số liệu `D4`–`D6`, thiết kế Slide bảo vệ. |
-| **CỘNG (21 LÕI)** | `1.1`–`7.2` | — | **Tổng giờ công các gói WBS lõi (`[LÕI]`)** | **Cả 5 TV** | **218** | **295** | **421** | **302.50** | **8.94** | **79.97** | — | **7 gói ⚠️** | **$\sigma_{\text{LÕI}} = \sqrt{79.97} = 8.94\text{ h}$** *(cộng phương sai; không cộng thẳng $\sigma_i$)*. |
+| **CỘNG (21 LÕI)** | `1.1`–`7.2` | — | **Tổng giờ công các gói WBS lõi (`[LÕI]`)** | **Cả 5 TV** | **213** | **292** | **434** | **302.50** | **8.94** | **79.97** | — | **7 gói ⚠️** | **$\sigma_{\text{LÕI}} = \sqrt{79.97} = 8.94\text{ h}$** *(cộng phương sai; không cộng thẳng $\sigma_i$)*. |
 
 ---
 
@@ -90,22 +90,39 @@ Theo tiêu chí `C02` và `C11` trong `04_checklist_kiem_tra_uoc_luong.md`, các
 
 ---
 
-## Phần 4. Tổng Hợp Đường Cơ Sở Giờ Công, Quỹ Dự Phòng (15%) & Chi Phí Quy Đổi
+## Phần 4. Tổng Hợp Bottom-Up, Khoảng Tin Cậy, Z-Score, Dự Phòng (15%) & Chi Phí Quy Đổi
 
-### 4.1. Bảng tổng hợp PERT toàn dự án (Tách riêng dòng Dự phòng `15%` — `C08`)
+### 4.1. Bảng tổng hợp Bottom-Up theo Nhóm WBS / Milestone (`C06`, `P06`)
 
-| Thành phần ước lượng | Số hạng mục | Giá trị kỳ vọng `E` (person-hours) | Phương sai `Σ σ²` | Độ lệch chuẩn `σ` (h) | Khoảng tin cậy `E ± 1σ` (68.26%) | Khoảng tin cậy `E ± 2σ` (95.44%) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. Tổng các gói WBS lõi (`[LÕI]`)** | 21 | **302.50** | 79.97 | 8.94 | `[293.56, 311.44]` | `[284.62, 320.38]` |
-| **2. Tổng Công việc ẩn & Giờ khắc phục SPOF** | 5 | **82.50** | 9.75 | 3.12 | `[79.38, 85.62]` | `[76.26, 88.74]` |
-| **TỔNG ĐƯỜNG CƠ SỞ (`E_cơ sở = 1 + 2`)** | **26** | **385.00** | **89.72** | **9.47** | **`[375.53, 394.47]`** | **`[366.06, 403.94]`** |
-| **3. Quỹ dự phòng rủi ro (`Contingency Reserve = 15%`)** *(dòng riêng)* | — | **57.75** | — | — | — | — |
-| **TỔNG GIỜ CÔNG KẾ HOẠCH (`E_cơ sở × 1.15`)** | — | **442.75** | — | — | — | — |
-| **Quỹ giờ khả dụng toàn nhóm (`Capacity` từ tệp `01`, `FF = 0.75`)** | 5 TV × 12 tuần | **468.00** | — | — | **Dư đệm an toàn:** `+25.25 h` | **Utilization (kể cả dự phòng):** `94.60%` |
+| Nhóm WBS | Tên Milestone / Giai đoạn | Số gói | Tổng `O` | Tổng `M` | Tổng `P` | Tổng `E` (h) | Tổng phương sai $\sum V_i$ | $\sigma_{\text{nhóm}} = \sqrt{\sum V_i}$ | Nhận xét rủi ro |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `1.x` (`1.1`–`1.4`) | Khởi tạo & Quản trị phạm vi (Mốc 0) | 4 | 24 | 31 | 41 | **31.50** | 2.03 | 1.42 | Thấp — tài liệu quản trị chuẩn hóa |
+| `2.x` (`2.1`–`2.3`) | Dữ liệu Giải tích & Bộ sinh SymPy (Mốc 1) | 3 | 22 | 34 | 58 | **36.00** | 12.67 | 3.56 | **Cao** — 2 gói `⚠️` (`2.1`, `2.3`) lọc/sinh mẫu |
+| `3.x` (`3.1`–`3.4`) | Cầu nối SymPy & Sandbox cô lập (Mốc 1) | 4 | 25 | 35 | 63 | **38.00** | 11.94 | 3.46 | **Cao** — 2 gói `⚠️` (`3.2`, `3.4`) biến thể LaTeX & OS |
+| `4.x` (`4.1`–`4.4`) | Baseline, Cold-start SFT, Reward & RLVR (Mốc 2) | 4 | 42 | 61 | 98 | **64.00** | 24.83 | 4.98 | **Rất cao** — đường găng GPU (`4.2`, `4.4`) |
+| `5.x` (`5.1`–`5.3`) | Đánh giá tự động, Ablation & Phân tích lỗi (Mốc 3) | 3 | 41 | 59 | 83 | **60.00** | 19.00 | 4.36 | **Cao** — gói `5.2` (5 cấu hình Ablation) |
+| `6.1` & `7.x` | Tái lập (`W&B`), Tài liệu & Báo cáo bảo vệ (Tuần 12) | 3 | 59 | 72 | 91 | **73.00** | 9.50 | 3.08 | Trung bình — khối lượng lớn nhưng ổn định |
+| **Cộng 21 gói `[LÕI]`** | **Tổng hợp toàn bộ 21 gói WBS Cấp 3** | **21** | **213** | **292** | **434** | **302.50** | **79.97** | **8.94** | **7 gói `⚠️`** *(làm tròn phương sai chính xác)* |
+| **Ẩn + SPOF** | **4 nhóm công việc ẩn + `SPOF-K4/K5`** | **5** | **65** | **81** | **106** | **82.50** | **9.75** | **3.12** | Ổn định, phân bổ đều 12 tuần |
+| **TỔNG CƠ SỞ** | **Baseline Effort (`100% In-Scope`)** | **26** | **278** | **373** | **540** | **385.00** | **89.72** | **9.47** | $\sigma_{\text{cơ sở}} = \sqrt{89.72} = 9.47\text{ h}$ |
+| **Dự phòng (`15%`)** | **Contingency Reserve (`0.15 × 385.00`)** | — | — | — | — | **57.75** | — | — | Tách riêng để ứng phó 7 gói `⚠️` & GPU |
+| **TỔNG KẾ HOẠCH** | **Baseline + Dự phòng `15%`** | **26** | — | — | — | **442.75** | — | — | Dư **+25.25 h** so với Capacity `468.00 h` |
 
-> **Kết luận toán học về tính khả thi:** Ngay cả ở cận trên `+2σ` (`403.94 h` với độ tin cậy `95.44%`) hay khi cộng đủ **15% quỹ dự phòng rủi ro** (`442.75 h`), tổng nhu cầu giờ công vẫn **nhỏ hơn quỹ giờ khả dụng thực tế `468.00 person-hours`** (`dư 25.25 h`).
+### 4.2. Bảng tổng hợp PERT, Khoảng tin cậy (68% / 95% / 99.7%) & Chỉ số Z-Score
 
-### 4.2. Tổng hợp phân bổ giờ công & chi phí nhân công quy đổi giả định theo thành viên
+| Thành phần ước lượng | Số hạng mục | Giá trị kỳ vọng `E` (h) | Phương sai `Σ σ²` | Độ lệch chuẩn `σ` (h) | Khoảng tin cậy `E ± 1σ` (68.26%) | Khoảng tin cậy `E ± 2σ` (95.44%) | Khoảng tin cậy `E ± 3σ` (99.73%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1. Tổng các gói WBS lõi (`[LÕI]`)** | 21 | **302.50** | 79.97 | 8.94 | `[293.56, 311.44]` | `[284.62, 320.38]` | `[275.68, 329.32]` |
+| **2. Tổng Công việc ẩn & Giờ khắc phục SPOF** | 5 | **82.50** | 9.75 | 3.12 | `[79.38, 85.62]` | `[76.26, 88.74]` | `[73.14, 91.86]` |
+| **TỔNG ĐƯỜNG CƠ SỞ (`E_cơ sở = 1 + 2`)** | **26** | **385.00** | **89.72** | **9.47** | **`[375.53, 394.47]`** | **`[366.06, 403.94]`** | **`[356.59, 413.41]`** |
+| **3. Quỹ dự phòng rủi ro (`Contingency Reserve = 15%`)** | — | **57.75** | — | — | — | — | — |
+| **TỔNG GIỜ CÔNG KẾ HOẠCH (`E_cơ sở × 1.15`)** | — | **442.75** | — | — | **Available Hours:** `468.00 h` | **Dư đệm an toàn:** `+25.25 h` | **Utilization:** `94.60%` |
+
+- **Phân tích xác suất hoàn thành trong quỹ giờ khả dụng ($Z$-score):**
+  $$Z = \frac{T_{\text{khả dụng}} - E_{\text{cơ sở}}}{\sigma_{\text{cơ sở}}} = \frac{468.00 - 385.00}{9.47} = +8.76 \implies P(X \le 468.00\text{ h}) > 99.99\%$$
+- **Kết luận toán học về tính khả thi:** Ngay cả ở cận trên `+3σ` (`413.41 h` với độ tin cậy `99.73%`) hay khi cộng đủ **15% quỹ dự phòng rủi ro** (`442.75 h`), tổng nhu cầu giờ công vẫn **nhỏ hơn quỹ giờ khả dụng thực tế `468.00 person-hours`** (`dư 25.25 h`).
+
+### 4.3. Tổng hợp phân bổ giờ công & chi phí nhân công quy đổi giả định theo thành viên
 
 Áp dụng phân bổ sau cân bằng từ `03_danh_gia_va_can_bang_nguon_luc.md` (Bảng 3.3) và đơn giá nhân công giả định từ `01_co_cau_va_nang_luc_nguon_luc.md` (mục 4.3) — phục vụ đối chiếu với `05_du_toan_chi_phi_va_ha_tang.md`:
 
@@ -143,10 +160,21 @@ Tuân thủ tiêu chí `C03` của `04_checklist_kiem_tra_uoc_luong.md`, **7 gó
 
 ---
 
-## Phần 6. Tổng Hợp Các Gói Có Độ Bất Định Cao (`⚠️`) & Đối Chiếu Đồng Bộ (`C13`)
+## Phần 6. Danh Sách Gói Rủi Ro Cao (`⚠️`), Biện Pháp Giảm Thiểu & Đồng Bộ (`C13`)
 
-1. **Danh sách 7 gói `[LÕI]` + 1 gói `[DỰ PHÒNG]` vượt ngưỡng cảnh báo (`σ ≥ 2.00 h` hoặc `(P − O)/E ≥ 0.80`):**
-   - `2.1` (`T-05`, $\sigma = 2.33\text{ h}$), `2.3` (`T-07`, $\sigma = 2.33\text{ h}$), `3.2` (`T-10`, $\sigma = 2.50\text{ h}$), `3.4` (`T-12`, $\sigma = 2.00\text{ h}$), `4.2` (`T-14`, $\sigma = 2.83\text{ h}$), `4.4` (`T-16`, $\sigma = 3.50\text{ h}$), `5.2` (`T-19`, $\sigma = 3.67\text{ h}$), và gói dự phòng `4.6` (`T-17`, $\sigma = 2.00\text{ h}$).
-   - Các biện pháp giảm thiểu rủi ro và kế hoạch cân bằng tải cho toàn bộ 7 gói lõi trên đã được lập chi tiết ở Phần 3 và mục 4.2 của `03_danh_gia_va_can_bang_nguon_luc.md`.
-2. **Quy tắc cập nhật GitHub Projects (`C13`):**
-   - Trường `Estimate` của 24 thẻ `T-01`–`T-24` trên GitHub Projects nhập đúng bằng giá trị **`E`** tương ứng trong Phần 2 (`T-01`–`T-24` trừ 3 gói dự phòng) và Phần 5.1 (3 gói dự phòng gắn nhãn `Dự phòng` với ngày bắt đầu từ Tuần 9); không cộng tách lặp phần `An-1`–`An-4` vào thẻ nhiệm vụ kỹ thuật.
+### 6.1. Chi tiết 7 gói `[LÕI]` + 1 gói `[DỰ PHÒNG]` vượt ngưỡng (`σ ≥ 2.00 h` hoặc `(P − O)/E ≥ 0.80`)
+
+| Mã WBS | Issue | `P − O` (h) | `σ` (h) | Nguyên nhân bất định chính | Biện pháp kiểm soát / Giảm thiểu (đồng bộ tệp `03`) |
+| :---: | :---: | ---: | ---: | :--- | :--- |
+| `5.2` | `#19` | 22 | **3.67** | Phụ thuộc thời gian chạy GPU 5 cấu hình Ablation & kết quả `4.4` | Viết sẵn script tổng hợp từ Tuần 8; chạy trước cấu hình Baseline/SFT. |
+| `4.4` | `#16` | 21 | **3.50** | Tốc độ sinh rollout RLVR chậm, hội tụ reward và nguy cơ OOM VRAM | Dùng QLoRA + *gradient checkpointing*; Ý hỗ trợ thiết lập YAML & log W&B. |
+| `4.2` | `#14` | 17 | **2.83** | Tỷ lệ tuân thủ gọi tool `<sympy>` chưa đạt `> 90%` phải lặp dữ liệu | Kéo sớm 3.5 h chuẩn bị prompt tool-call sang cuối Tuần 4; kiểm tra validator. |
+| `3.2` | `#10` | 15 | **2.50** | Các biến thể biểu thức LaTeX phức tạp gây *false negative* | Kết hợp `sympy.simplify` + kiểm tra số học đa điểm; bổ sung unit test. |
+| `2.1` | `#05` | 14 | **2.33** | Nguồn mở thiếu mục Calculus riêng; nguy cơ *data leakage* giữa tập | Ý hỗ trợ viết script kiểm tra trùng lặp/leakage ngay GĐ1 (`L02`). |
+| `2.3` | `#07` | 14 | **2.33** | Cần tinh chỉnh độ khó template sinh & lọc trùng tuyệt đối với `test` | Chốt đủ mẫu tối thiểu ở Mốc 1; dời 2.0 h biến thể nâng cao sang Tuần 5 (`L01`). |
+| `3.4` | `#12` | 12 | **2.00** | Khác biệt hành vi tiến trình `subprocess` trên Windows / Linux | Khóa `timeout 2–5s`, chặn `os`/`sys`/mạng; Hằng viết bộ unit test (`L05`). |
+| `4.6` *(DP)* | `#17` | 12 | **2.00** | Mở rộng vòng lặp multi-turn tool RL có thể tăng thời gian rollout | Chỉ kích hoạt sau Mốc 2 qua Change Request Mức 2 khi `4.4` đã ổn định. |
+
+### 6.2. Quy tắc cập nhật GitHub Projects (`C13`)
+
+- Trường `Estimate` của 24 thẻ `T-01`–`T-24` trên GitHub Projects nhập đúng bằng giá trị **`E`** tương ứng trong Phần 2 (`T-01`–`T-24` trừ 3 gói dự phòng) và Phần 5.1 (3 gói dự phòng gắn nhãn `Dự phòng` với ngày bắt đầu từ Tuần 9); không cộng tách lặp phần `An-1`–`An-4` vào thẻ nhiệm vụ kỹ thuật.
