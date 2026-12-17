@@ -10,7 +10,7 @@
   - `../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md` (In-Scope / Out-of-Scope, `D1`–`D6`, ràng buộc 1–2 GPU)
   - `../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md` (WBS 3 cấp — 24 gói thực thi, 7 gói [NGOÀI PV])
   - `../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md` (Ma trận RACI, quy trình CR)
-  - `../02-anh-xa-github-projects/01_phan_tich_va_liet_ke_nhiem_vu.md` (Nhiệm vụ `T-01`–`T-24`, Milestones)
+  - `../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md` & `../02-anh-xa-github-projects/03_phan_cong_va_can_bang_tai.md` (Nhiệm vụ `T-01`–`T-24`, `Estimate`, `Start/Target Date`, Milestones)
   - Tệp `01` của Task 03 — Cơ cấu nguồn lực (RBS), Ma trận kỹ năng & Quỹ thời gian khả dụng
   - `02_bang_uoc_luong_pert_wbs.md` · `03_danh_gia_va_can_bang_nguon_luc.md` · `05_du_toan_chi_phi_va_ha_tang.md`
 
@@ -57,7 +57,7 @@ Checklist này dùng để nhóm **tự kiểm tra (Self-Audit)** toàn bộ k�
 
 - [x] **C01.** 100% gói công việc WBS Cấp 3 (In-Scope) và GitHub Issues tương ứng đều có dòng ước lượng nguồn lực (không bỏ sót gói nào).
   - **Minh chứng:** Bảng PERT trong `02_bang_uoc_luong_pert_wbs.md` có đủ **24 dòng** ứng với 24 nhiệm vụ `T-01`–`T-24`, ánh xạ 1–1 với **24 gói thực thi** của WBS: **21 gói [LÕI]** (`1.1`–`1.4`, `2.1`–`2.3`, `3.1`–`3.4`, `4.1`–`4.4`, `5.1`–`5.3`, `6.1`, `7.1`, `7.2`) và **3 gói [DỰ PHÒNG]** (`2.4`, `4.6`, `6.2`).
-  - **Vị trí đối chiếu:** `03_wbs_phan_ra_cong_viec.md` — Phần 4 (Phân công & lịch theo gói); `01_phan_tich_va_liet_ke_nhiem_vu.md` (danh sách `T-01`–`T-24`); GitHub Projects (24 Issues).
+  - **Vị trí đối chiếu:** `03_wbs_phan_ra_cong_viec.md` — Phần 4 (Phân công & lịch theo gói); `02_bang_anh_xa_wbs_issues.md` (danh sách 24 gói `T-01`–`T-24`); GitHub Projects (24 Issues).
   - **Cách tự kiểm:** Đếm số dòng bảng PERT = 24; mỗi dòng có đủ mã WBS, mã `REQ` (trừ nhóm `1.x`), mã `T-xx` và số Issue.
   - **Ghi chú:** 3 gói [DỰ PHÒNG] được ước lượng ở **khối riêng (có điều kiện)**, chỉ cộng vào Demand khi được kích hoạt tại Mốc 2, để không làm phình đường cơ sở giờ công.
 
@@ -193,27 +193,27 @@ Checklist này dùng để nhóm **tự kiểm tra (Self-Audit)** toàn bộ k�
 ### Nhóm D — Kiểm tra tính đồng bộ với GitHub Projects và kỷ luật Git
 
 - [x] **C13.** Trường `Estimate` và `Start Date`/`Target Date` trên **GitHub Projects** (Task 02) đã được cập nhật khớp với kết quả PERT sau cân bằng tải.
-  - **Minh chứng:** 24 Issues (`T-01`–`T-24`) trên GitHub Projects có trường `Estimate` = giá trị `E` (giờ, làm tròn 1 chữ số) và `Start Date` / `Target Date` khớp lịch **sau cân bằng** trong `03`; Milestones trùng Mốc 1 (Tuần 4), Mốc 2 (Tuần 8), Mốc 3 / Code Freeze (Tuần 11). 3 Issues [DỰ PHÒNG] (`2.4`, `4.6`, `6.2`) gắn nhãn *Dự phòng*, ngày bắt đầu từ Tuần 9.
-  - **Cách tự kiểm:** Xuất view dạng Table của Project, đối chiếu từng dòng với bảng PERT `02`; chụp ảnh màn hình đính kèm vào `03` hoặc báo cáo.
-  - **Vị trí đối chiếu:** GitHub Projects của nhóm (view Table & Roadmap); `02`; `03`.
+  - **Minh chứng:** 24 Issues (`T-01`–`T-24`) trong `02_bang_anh_xa_wbs_issues.md` và `03_phan_cong_va_can_bang_tai.md` đã đồng bộ trường `Estimate` = giá trị `E` (tổng `390.0 h` cho 21 gói lõi + `35.0 h` cho 3 gói dự phòng) và `Start Date` / `Target Date` cụ thể khớp lịch **sau cân bằng** trong `03_danh_gia_va_can_bang_nguon_luc.md`; Milestones trùng Mốc 0 (`2026-12-13`), Mốc 1 (Tuần 4 — `2026-12-27`), Mốc 2 (Tuần 8 — `2027-01-24`), Mốc 3 / Code Freeze (Tuần 11 — `2027-02-14`) và Bảo vệ (Tuần 12 — `2027-02-20`). 3 Issues [DỰ PHÒNG] (`2.4`, `4.6`, `6.2`) đặt `Backlog`, ngày bắt đầu từ Tuần 9 (`2027-01-25`).
+  - **Cách tự kiểm:** Đối chiếu bảng `02_bang_anh_xa_wbs_issues.md` với bảng PERT `02_bang_uoc_luong_pert_wbs.md` và cập nhật lại `Estimate`, `Start Date` / `Target Date` trên GitHub Projects web view (`01 - WBS Chi tiết` & `03 - Roadmap Lịch trình`).
+  - **Vị trí đối chiếu:** `../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md`, `../02-anh-xa-github-projects/03_phan_cong_va_can_bang_tai.md`, ảnh chụp `../02-anh-xa-github-projects/images/table_view.png.png`, `roadmap_view.png.png`; `02`; `03`.
 
 - [x] **C14.** 100% thành viên có tên trong `danhsachnhom.md` tự tham gia ước lượng phần việc của mình và có ít nhất **01 commit** mang mã `[task03]` từ tài khoản GitHub cá nhân.
-  - **Minh chứng:** Mỗi thành viên tự điền `O/M/P` cho các gói mình giữ `A` (theo RACI), và commit từ tài khoản cá nhân:
+  - **Minh chứng:** Mỗi thành viên tự điền `O/M/P` cho các gói mình giữ `A` (theo RACI), và commit từ tài khoản cá nhân trên nhánh `nhom10-66httt2`:
 
-    | Thành viên | Mã SV | Phần tự ước lượng (giữ `A`) | Commit `[task03]` (hash / link) |
+    | Thành viên | Mã SV | Phần tự ước lượng (giữ `A`) | Commit `[task03]` (hash / thông điệp) |
     | :--- | :-: | :--- | :--- |
-    | Nguyễn Thị Như Ý | `2451160856` | `1.1`–`1.4`, `6.1`, `7.1`, `7.2` + tệp `01`, `04` | `________` |
-    | Ngô Thị Thanh Vân | `2451160849` | `2.1`–`2.4` | `________` |
-    | Lê Việt Du | `2451160759` | `3.1`–`3.4` | `________` |
-    | Nguyễn Thị Diệu | `2451160756` | `4.1`–`4.4`, `4.6` | `________` |
-    | Nguyễn Thị Hằng | `2451160772` | `5.1`–`5.3`, `6.2` | `________` |
+    | Nguyễn Thị Như Ý | `2451160856` | `1.1`–`1.4`, `6.1`, `7.1`, `7.2` + tệp `01`, `04`, `05` | `42628ce`, `6f7624c`, `95150f8` |
+    | Ngô Thị Thanh Vân | `2451160849` | `2.1`–`2.4` + tệp `03` | `c920b7b`, `a7231c5`, `ac9693a`, `854d883` |
+    | Lê Việt Du | `2451160759` | `3.1`–`3.4` + tệp `02` | `9bfcd4d` |
+    | Nguyễn Thị Diệu | `2451160756` | `4.1`–`4.4`, `4.6` + tệp `04` | `aba04c0` |
+    | Nguyễn Thị Hằng | `2451160772` | `5.1`–`5.3`, `6.2` + tệp `01`, `02` | `7fc3a47`, `c7db267` (`[task03-pert]`), `7ac1049` (`[task03-pert]`) |
 
   - **Cách tự kiểm:** `git log --oneline --author="<email>" --grep="\[task03\]"` cho từng thành viên trên nhánh `nhom10-66httt2`.
 
 - [x] **C15.** Không commit vào nhánh `main`, không sửa tệp gốc (`README.md`, `.gitignore`, `_template_nhom/`), không đẩy tệp rác (`~$*`, `*.zip`, `node_modules/`...).
   - **Minh chứng & cách tự kiểm:**
     - `git log main --grep="\[task03\]"` → không có kết quả (mọi commit nằm trên nhánh `nhom10-66httt2`).
-    - `git diff --name-only main...nhom10-66httt2` → chỉ chứa tệp trong thư mục nhóm; không có `README.md` gốc, `.gitignore`, `_template_nhom/`.
+    - `git diff --name-only main...nhom10-66httt2` → chỉ chứa tệp trong thư mục nhóm `nhom10-66httt2/`; không sửa `README.md` gốc ở thư mục root repo, `.gitignore`, `_template_nhom/`.
     - `git ls-files | grep -E '~\$|\.zip$|node_modules/|\.safetensors$|\.bin$'` → rỗng (kể cả trọng số mô hình, theo tệp `01` mục 4.1).
   - **Vị trí đối chiếu:** Lịch sử commit và Pull Request của nhánh `nhom10-66httt2`.
 

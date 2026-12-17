@@ -77,8 +77,8 @@ nhom10-66httt2/
         │
         └── 02-anh-xa-github-projects/
             ├── 01_cau_hinh_github_project.md
-            ├── 01_phan_tich_va_liet_ke_nhiem_vu.md
-            └── ...
+            ├── 02_bang_anh_xa_wbs_issues.md
+            └── 03_phan_cong_va_can_bang_tai.md
 ```
 
 ---

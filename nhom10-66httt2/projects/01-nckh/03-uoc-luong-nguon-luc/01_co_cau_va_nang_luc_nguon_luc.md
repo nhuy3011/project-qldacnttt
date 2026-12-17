@@ -11,7 +11,7 @@
   - `../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md` (Phạm vi In-Scope/Out-of-Scope, Deliverables `D1`–`D6`, Ràng buộc 1–2 GPU)
   - `../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md` (Cây WBS 3 cấp — 24 gói thực thi & 7 gói ngoài phạm vi)
   - `../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md` (Ma trận RACI)
-  - `../02-anh-xa-github-projects/01_phan_tich_va_liet_ke_nhiem_vu.md` (24 nhiệm vụ `T-01`–`T-24` & Milestones)
+  - `../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md` & `../02-anh-xa-github-projects/03_phan_cong_va_can_bang_tai.md` (24 nhiệm vụ/Issues `T-01`–`T-24` & Milestones)
 
 ---
 
@@ -61,7 +61,7 @@ Nhằm phục vụ ước lượng Bottom-Up + PERT cho 100% gói công việc W
 
 ### 2.1. Danh sách nhân sự và vai trò kép trong dự án
 
-Để đảm bảo thống nhất giữa hồ sơ môn học ([danhsachnhom.md](file:///d:/nhom10_qlda/qlda_nhom10_branch/nhom10-66httt2/danhsachnhom.md)) và phân công kỹ thuật NCKH ([04_raci_va_kiem_soat_pham_vi.md](file:///d:/nhom10_qlda/qlda_nhom10_branch/nhom10-66httt2/projects/01-nckh/01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)):
+Để đảm bảo thống nhất giữa hồ sơ môn học ([danhsachnhom.md](../../../danhsachnhom.md)) và phân công kỹ thuật NCKH ([04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)):
 
 | STT | Họ và tên | Mã SV | Vai trò hồ sơ nhóm | Vai trò kỹ thuật NCKH | Nhóm WBS giữ quyền `A` |
 | :-: | :--- | :---: | :--- | :--- | :--- |

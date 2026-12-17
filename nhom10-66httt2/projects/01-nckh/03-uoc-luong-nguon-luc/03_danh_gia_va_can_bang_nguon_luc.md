@@ -4,13 +4,13 @@
 - **Tên đề tài NCKH:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu (*Enhancing Calculus Mathematical Reasoning of Large Language Models via Reinforcement Learning and Symbolic Computation*)
 - **Người phụ trách chính:** Ngô Thị Thanh Vân (`Data / BA`) — phối hợp rà soát: Nguyễn Thị Như Ý (`PM`), Lê Việt Du (`SymPy`), Nguyễn Thị Diệu (`ML/RL`), Nguyễn Thị Hằng (`QA/Scope`)
 - **Tài liệu đầu vào tham chiếu:**
-  - [01_co_cau_va_nang_luc_nguon_luc.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md) (Cơ cấu RBS, Skill Matrix `K1`–`K7`, Quỹ giờ khả dụng `630.0 h` với `Focus Factor = 0.75`)
-  - [04_checklist_kiem_tra_uoc_luong.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/03-uoc-luong-nguon-luc/04_checklist_kiem_tra_uoc_luong.md) (Checklist 15 tiêu chí `C01`–`C15`)
-  - [03_wbs_phan_ra_cong_viec.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md) & [04_raci_va_kiem_soat_pham_vi.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)
-  - [01_phan_tich_va_liet_ke_nhiem_vu.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/02-anh-xa-github-projects/01_phan_tich_va_liet_ke_nhiem_vu.md) (24 nhiệm vụ `T-01`–`T-24` & Milestones)
+  - [01_co_cau_va_nang_luc_nguon_luc.md](01_co_cau_va_nang_luc_nguon_luc.md) (Cơ cấu RBS, Skill Matrix `K1`–`K7`, Quỹ giờ khả dụng `630.0 h` với `Focus Factor = 0.75`)
+  - [04_checklist_kiem_tra_uoc_luong.md](04_checklist_kiem_tra_uoc_luong.md) (Checklist 15 tiêu chí `C01`–`C15`)
+  - [03_wbs_phan_ra_cong_viec.md](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md) & [04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)
+  - [02_bang_anh_xa_wbs_issues.md](../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md) & [03_phan_cong_va_can_bang_tai.md](../02-anh-xa-github-projects/03_phan_cong_va_can_bang_tai.md) (24 nhiệm vụ/Issues `T-01`–`T-24` & Milestones)
   - Các tệp đồng bộ cùng thư mục: `02_bang_uoc_luong_pert_wbs.md` *(đối chiếu PERT `O, M, P, E, σ`)* và `05_du_toan_chi_phi_va_ha_tang.md` *(đối chiếu giờ GPU & ngân sách)*
 
-> **Ghi chú đồng bộ số liệu:** Toàn bộ số liệu giờ công kỳ vọng (`E`) trong tài liệu này đã được rà soát điều chỉnh cân bằng và đồng bộ **100%** hai chiều với [02_bang_uoc_luong_pert_wbs.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md), [05_du_toan_chi_phi_va_ha_tang.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/03-uoc-luong-nguon-luc/05_du_toan_chi_phi_va_ha_tang.md), [02_bang_anh_xa_wbs_issues.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md) và [03_phan_cong_va_can_bang_tai.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/02-anh-xa-github-projects/03_phan_cong_va_can_bang_tai.md) *(giữ nguyên 4 gói `WBS 1.1`–`1.4` đã hoàn thành)*.
+> **Ghi chú đồng bộ số liệu:** Toàn bộ số liệu giờ công kỳ vọng (`E`) trong tài liệu này đã được rà soát điều chỉnh cân bằng và đồng bộ **100%** hai chiều với [02_bang_uoc_luong_pert_wbs.md](02_bang_uoc_luong_pert_wbs.md), [05_du_toan_chi_phi_va_ha_tang.md](05_du_toan_chi_phi_va_ha_tang.md), [02_bang_anh_xa_wbs_issues.md](../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md) và [03_phan_cong_va_can_bang_tai.md](../02-anh-xa-github-projects/03_phan_cong_va_can_bang_tai.md) *(giữ nguyên 4 gói `WBS 1.1`–`1.4` đã hoàn thành)*.
 
 ---
 
@@ -44,7 +44,7 @@ Phương án phân bổ nguồn lực chỉ được nghiệm thu khi thỏa mã
 
 ## Phần 2. Đánh Giá Tải Nguồn Lực Trước Khi Cân Bằng (Baseline Initial Load)
 
-Khi gán giờ công kỳ vọng `E` trực tiếp theo vai trò chính (`A/R` mặc định ở [04_raci_va_kiem_soat_pham_vi.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)) và đặt toàn bộ nhiệm vụ đúng vào khung tuần danh nghĩa, tổng nhu cầu giờ công cơ sở là **`500.0 person-hours`** *(chưa gồm 15% dự phòng)*, nhưng phân bố **lệch mạnh** theo giai đoạn và chênh lệch giờ giữa người ít nhất (`89.0 h`) và nhiều nhất (`111.0 h`) lên tới **`24.72%` (> 20%)**:
+Khi gán giờ công kỳ vọng `E` trực tiếp theo vai trò chính (`A/R` mặc định ở [04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)) và đặt toàn bộ nhiệm vụ đúng vào khung tuần danh nghĩa, tổng nhu cầu giờ công cơ sở là **`500.0 person-hours`** *(chưa gồm 15% dự phòng)*, nhưng phân bố **lệch mạnh** theo giai đoạn và chênh lệch giờ giữa người ít nhất (`89.0 h`) và nhiều nhất (`111.0 h`) lên tới **`24.72%` (> 20%)**:
 
 ### 2.1. Bảng Demand vs. Capacity trước cân bằng (Theo thành viên & giai đoạn)
 
@@ -161,7 +161,7 @@ Theo quy tắc `C01` và `C10`, 3 gói `[DỰ PHÒNG]` chỉ được xem xét k
 
 ### 4.1. Phương án khắc phục Skill Gap & Single Point of Failure (`C11`)
 
-Đối chiếu với Ma trận kỹ năng (`K1`–`K7`) trong [01_co_cau_va_nang_luc_nguon_luc.md](file:///d:/QLDACNTT/project-qldacnttt/nhom10-66httt2/projects/01-nckh/03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md), dự án có **2 điểm nghẽn nhân sự (SPOF)** cần xử lý bắt buộc:
+Đối chiếu với Ma trận kỹ năng (`K1`–`K7`) trong [01_co_cau_va_nang_luc_nguon_luc.md](01_co_cau_va_nang_luc_nguon_luc.md), dự án có **2 điểm nghẽn nhân sự (SPOF)** cần xử lý bắt buộc:
 
 | Kỹ năng | Yêu cầu gói việc | Người đạt chuẩn hiện tại | Mức rủi ro | Phương án khắc phục cụ thể (đã cộng giờ vào Bảng 3.3) |
 | :--- | :---: | :--- | :---: | :--- |

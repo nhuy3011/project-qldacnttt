@@ -9,7 +9,7 @@
   - `../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md` (In-Scope / Out-of-Scope, Deliverables `D1`–`D6`, ràng buộc 1–2 GPU)
   - `../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md` (WBS 3 cấp — 24 gói thực thi & 7 gói ngoài phạm vi)
   - `../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md` (Ma trận RACI)
-  - `../02-anh-xa-github-projects/01_phan_tich_va_liet_ke_nhiem_vu.md` (24 nhiệm vụ `T-01`–`T-24` & Milestones)
+  - `../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md` & `../02-anh-xa-github-projects/03_phan_cong_va_can_bang_tai.md` (24 nhiệm vụ/Issues `T-01`–`T-24` & Milestones)
   - `01_co_cau_va_nang_luc_nguon_luc.md` (RBS, Skill Matrix `K1`–`K7`, Quỹ giờ khả dụng `630.0 h`, đơn giá quy đổi & dự phòng 15%)
   - `03_danh_gia_va_can_bang_nguon_luc.md` (Đánh giá tải, cân bằng nguồn lực & xử lý SPOF)
   - `04_checklist_kiem_tra_uoc_luong.md` (Self-Audit 15 tiêu chí `C01`–`C15`)
@@ -46,7 +46,7 @@ Toàn bộ các gói công việc WBS Cấp 3 (`T-01`–`T-24`) và nhóm công 
 
 ## Phần 2. Bảng Ước Lượng PERT Chi Tiết Theo WBS Cấp 3 (21 Gói `[LÕI]` — `D1` đến `D6`)
 
-*(Người giữ quyền `A` chịu trách nhiệm đưa ra bộ số `O/M/P` cho mảng mình phụ trách, có tham vấn người giữ `C` và đối chiếu kỹ năng `K1`–`K7`. Cột `T-xx` ánh xạ 1–1 sang 24 nhiệm vụ/Issues trong `01_phan_tich_va_liet_ke_nhiem_vu.md`.)*
+*(Người giữ quyền `A` chịu trách nhiệm đưa ra bộ số `O/M/P` cho mảng mình phụ trách, có tham vấn người giữ `C` và đối chiếu kỹ năng `K1`–`K7`. Cột `T-xx` ánh xạ 1–1 sang 24 nhiệm vụ/Issues trong `../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md`.)*
 
 | Mã NV / Issue | Mã WBS | Mã REQ | Tên gói công việc | Phụ trách GitHub (`R` / `A`) | `O` (h) | `M` (h) | `P` (h) | `E` (h) | `σ` (h) | `σ²` | `(P−O)/E` | Cảnh báo | Cơ sở ước lượng (*Basis of Estimates*) |
 | :---: | :---: | :---: | :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :--- |
