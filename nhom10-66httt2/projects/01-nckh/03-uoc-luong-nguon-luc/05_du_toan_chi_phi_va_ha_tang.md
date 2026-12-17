@@ -35,9 +35,9 @@ Tài liệu này xác định và lượng hóa toàn bộ chi phí cần thiế
 | Thời gian dự án | 12 tuần | 3 giai đoạn, mỗi giai đoạn 4 tuần |
 | Số thành viên | 5 người | Nhóm `nhom10-66httt2` |
 | Focus Factor | `0.75` | Đã áp dụng tại tệp `01` |
-| Tổng giờ công cơ sở | `369.00 h` | Sau cân bằng nguồn lực |
-| Quỹ dự phòng giờ công | `15% = 55.35 h` | Tách riêng |
-| Tổng giờ công kể cả dự phòng | `424.35 h` | Không vượt Capacity 468 h |
+| Tổng giờ công cơ sở | `500.00 h` | Sau cân bằng nguồn lực |
+| Quỹ dự phòng giờ công | `15% = 75.00 h` | Tách riêng |
+| Tổng giờ công kể cả dự phòng | `575.00 h` | Không vượt Capacity 630 h |
 | Hạ tầng GPU mục tiêu | 1–2 GPU | VRAM 24GB–80GB |
 | Dung lượng lưu trữ | 50–100 GB | Google Drive / HuggingFace Hub |
 | Tỷ lệ dự phòng ngân sách | `15%` | Áp dụng cho chi phí trực tiếp |
@@ -72,34 +72,34 @@ Sử dụng kết quả phân bổ sau cân bằng tại `03_danh_gia_va_can_ban
 
 | STT | Thành viên | Vai trò | Giờ công `E` (h) | Đơn giá (VNĐ/h) | Thành tiền (VNĐ) |
 | :-: | :--- | :--- | ---: | ---: | ---: |
-| 1 | Nguyễn Thị Như Ý | PM | 68.50 | 80.000 | 5.480.000 |
-| 2 | Ngô Thị Thanh Vân | Data | 69.00 | 70.000 | 4.830.000 |
-| 3 | Lê Việt Du | SymPy | 73.50 | 80.000 | 5.880.000 |
-| 4 | Nguyễn Thị Diệu | ML/RL | 81.00 | 80.000 | 6.480.000 |
-| 5 | Nguyễn Thị Hằng | QA/Scope | 77.00 | 70.000 | 5.390.000 |
-| | **TỔNG CỘNG** | **5 thành viên** | **369.00** | — | **28.060.000** |
+| 1 | Nguyễn Thị Như Ý | PM | 95.00 | 80.000 | 7.600.000 |
+| 2 | Ngô Thị Thanh Vân | Data | 94.00 | 70.000 | 6.580.000 |
+| 3 | Lê Việt Du | SymPy | 100.50 | 80.000 | 8.040.000 |
+| 4 | Nguyễn Thị Diệu | ML/RL | 106.50 | 80.000 | 8.520.000 |
+| 5 | Nguyễn Thị Hằng | QA/Scope | 104.00 | 70.000 | 7.280.000 |
+| | **TỔNG CỘNG** | **5 thành viên** | **500.00** | — | **38.020.000** |
 
 ### 2.3. Quỹ dự phòng chi phí nhân công
 
 Theo quy định `Contingency Reserve = 15%`:
 
 ```text
-Chi phí nhân công cơ sở = 28.060.000 VNĐ
+Chi phí nhân công cơ sở = 38.020.000 VNĐ
 
 Chi phí dự phòng nhân công
-= 28.060.000 × 15%
-= 4.209.000 VNĐ
+= 38.020.000 × 15%
+= 5.703.000 VNĐ
 
 Tổng chi phí nhân công kể cả dự phòng
-= 28.060.000 + 4.209.000
-= 32.269.000 VNĐ
+= 38.020.000 + 5.703.000
+= 43.723.000 VNĐ
 ```
 
 | Khoản mục | Giờ công | Chi phí (VNĐ) |
 | :--- | ---: | ---: |
-| Nhân công cơ sở | 369.00 h | 28.060.000 |
-| Dự phòng nhân công (15%) | 55.35 h | 4.209.000 |
-| **TỔNG NHÂN CÔNG** | **424.35 h** | **32.269.000** |
+| Nhân công cơ sở | 500.00 h | 38.020.000 |
+| Dự phòng nhân công (15%) | 75.00 h | 5.703.000 |
+| **TỔNG NHÂN CÔNG** | **575.00 h** | **43.723.000** |
 
 > Chi phí nhân công là chi phí kinh tế quy đổi để phục vụ thực hành quản lý dự án CNTT, không đồng nghĩa nhóm phải trả lương thực tế cho các thành viên.
 
@@ -264,17 +264,17 @@ Tổng ngân sách trực tiếp
 
 | STT | Nhóm chi phí | Chi phí cơ sở | Dự phòng 15% | Tổng cộng |
 | :-: | :--- | ---: | ---: | ---: |
-| 1 | Nhân công quy đổi | 28.060.000 | 4.209.000 | 32.269.000 |
+| 1 | Nhân công quy đổi | 38.020.000 | 5.703.000 | 43.723.000 |
 | 2 | Hạ tầng Cloud GPU | 600.000 | 90.000 | 690.000 |
 | 3 | In ấn và tài liệu | 200.000 | 30.000 | 230.000 |
 | 4 | Phần mềm, dữ liệu, lưu trữ | 0 | 0 | 0 |
-| | **TỔNG CỘNG** | **28.860.000** | **4.329.000** | **33.189.000 VNĐ** |
+| | **TỔNG CỘNG** | **38.820.000** | **5.823.000** | **44.643.000 VNĐ** |
 
 **Kết quả dự toán:**
 
-- Tổng chi phí nhân công quy đổi kể cả dự phòng: **32.269.000 VNĐ**.
+- Tổng chi phí nhân công quy đổi kể cả dự phòng: **43.723.000 VNĐ**.
 - Tổng ngân sách tiền mặt dự kiến kể cả dự phòng: **920.000 VNĐ**.
-- Tổng chi phí kinh tế toàn dự án kể cả dự phòng: **33.189.000 VNĐ**.
+- Tổng chi phí kinh tế toàn dự án kể cả dự phòng: **44.643.000 VNĐ**.
 
 *Lưu ý: Chi phí nhân công là giá trị quy đổi phục vụ quản trị dự án, không phải khoản chi tiền mặt. Bảng tổng hợp không cộng trùng quỹ dự phòng.*
 
@@ -286,7 +286,7 @@ Tổng ngân sách trực tiếp
 
 | Tiêu chí | Kết quả đánh giá | Nhận xét |
 | :--- | :--- | :--- |
-| Nhân lực | Đạt | 369,00 giờ công cơ sở, sau dự phòng là 424,35 giờ, thấp hơn Capacity 468 giờ |
+| Nhân lực | Đạt | 500,00 giờ công cơ sở, sau dự phòng là 575,00 giờ, thấp hơn Capacity 630 giờ |
 | Phần cứng | Đạt có điều kiện | Cần được cấp 1–2 GPU VRAM 24–80GB hoặc có phương án Cloud |
 | Phần mềm | Đạt | Các công cụ chính ưu tiên mã nguồn mở |
 | Dữ liệu | Đạt có điều kiện | Kết hợp dữ liệu công khai và bộ sinh SymPy |
@@ -317,11 +317,11 @@ Nhóm trưởng Nguyễn Thị Như Ý chịu trách nhiệm theo dõi ngân sá
 
 ## Phần 7. Kết Luận
 
-Qua quá trình dự toán, nhóm xác định tổng chi phí kinh tế quy đổi của đề tài trong 12 tuần là **33.189.000 VNĐ**, đã bao gồm 15% dự phòng cho nhân công và chi phí trực tiếp.
+Qua quá trình dự toán, nhóm xác định tổng chi phí kinh tế quy đổi của đề tài trong 12 tuần là **44.643.000 VNĐ**, đã bao gồm 15% dự phòng cho nhân công và chi phí trực tiếp.
 
 Trong đó:
 
-- Chi phí nhân công quy đổi: 32.269.000 VNĐ.
+- Chi phí nhân công quy đổi: 43.723.000 VNĐ.
 - Ngân sách tiền mặt dự kiến: 920.000 VNĐ.
 - Nhu cầu GPU cơ sở: 120 GPU-hours.
 - GPU Cloud dự phòng: tối đa 20 GPU-hours.

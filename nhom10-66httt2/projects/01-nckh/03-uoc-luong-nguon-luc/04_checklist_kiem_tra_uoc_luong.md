@@ -74,7 +74,7 @@ Checklist này dùng để nhóm **tự kiểm tra (Self-Audit)** toàn bộ k�
     | Review chéo tài liệu/PR, cập nhật GitHub Projects | Dòng riêng |
     | Viết báo cáo NCKH & slide bảo vệ, tổng duyệt | Gói `7.1`, `7.2` + dòng tổng duyệt Tuần 12 |
 
-  - **Vị trí đối chiếu:** `02_bang_uoc_luong_pert_wbs.md` — mục Công việc ẩn; tệp `01` — Phần 3 (tổng kết Capacity đã nêu rõ 468.0 h bao gồm họp tuần, sửa lỗi, viết báo cáo).
+  - **Vị trí đối chiếu:** `02_bang_uoc_luong_pert_wbs.md` — mục Công việc ẩn; tệp `01` — Phần 3 (tổng kết Capacity đã nêu rõ 630.0 h bao gồm họp tuần, sửa lỗi, viết báo cáo).
 
 - [x] **C03.** Tuyệt đối không đưa hạng mục thuộc danh sách **Out-of-Scope** (Task 01) vào bảng ước lượng.
   - **Minh chứng:** Bảng PERT **không có** dòng nào cho 7 gói [NGOÀI PV]:
@@ -139,7 +139,7 @@ Checklist này dùng để nhóm **tự kiểm tra (Self-Audit)** toàn bộ k�
 
 - [x] **C08.** Quỹ giờ làm việc áp dụng hệ số hiệu suất thực tế (`Focus Factor` 0.70–0.80), không giả định năng suất 100%; khoản **dự phòng rủi ro (10%–20%)** được tách thành dòng riêng, không giấu đệm tùy tiện.
   - **Minh chứng:**
-    - `Focus Factor = 0.75` (trong khung 0.70–0.80), áp dụng đồng nhất cho cả 5 thành viên và 3 giai đoạn: `Gross 624 h × 0.75 = 468.0 person-hours`.
+    - `Focus Factor = 0.75` (trong khung 0.70–0.80), áp dụng đồng nhất cho cả 5 thành viên và 3 giai đoạn: `Gross 840 h × 0.75 = 630.0 person-hours`.
     - `Contingency Reserve = 15%` (trong khung 10–20%), là **dòng riêng** ở cuối bảng PERT (`02`) và cuối bảng dự toán (`05`); các giá trị `O/M/P` từng gói **không** cộng sẵn đệm.
   - **Vị trí đối chiếu:** Tệp `01` mục 3.1 (3), bảng 3.2, mục 4.3; `02` (dòng Dự phòng 15%); `05` (dòng Dự phòng 15%).
 
@@ -147,18 +147,18 @@ Checklist này dùng để nhóm **tự kiểm tra (Self-Audit)** toàn bộ k�
 
 - [x] **C09.** Quỹ giờ khả dụng (`Available Hours`) của từng thành viên đã trừ lịch học chính khóa, lịch thi giữa kỳ/cuối kỳ và lịch bận cá nhân.
   - **Minh chứng:** Tệp `01` mục 3.1 nêu rõ giờ rảnh/tuần đã trừ lịch học, bài tập học phần khác và sinh hoạt cá nhân; quỹ giờ chia 3 giai đoạn:
-    - **Giai đoạn 2 (Tuần 5–8):** giảm giờ do trùng thi giữa kỳ (Ý 10→8, Vân 12→8, Du 12→10, Hằng 12→10 h/tuần); riêng Diệu giữ 12 h/tuần vì là đường găng RLVR (Mốc 2).
-    - **Giai đoạn 3 (Tuần 9–12):** điều chỉnh theo lịch ôn thi cuối kỳ (Vân 8, Du 8, Diệu 10 h/tuần); Ý và Hằng tăng lên 12 h/tuần do đảm nhận báo cáo, slide (`7.2`), Ablation và phân tích lỗi (`5.2`, `5.3`).
+    - **Giai đoạn 2 (Tuần 5–8):** giảm giờ do trùng thi giữa kỳ (Ý 14→11, Vân 16→11, Du 16→14, Hằng 16→14 h/tuần); riêng Diệu giữ 16 h/tuần vì là đường găng RLVR (Mốc 2).
+    - **Giai đoạn 3 (Tuần 9–12):** điều chỉnh theo lịch ôn thi cuối kỳ (Vân 11, Du 11, Diệu 13 h/tuần); Ý và Hằng tăng lên 15–16 h/tuần do đảm nhận báo cáo, slide (`7.2`), Ablation và phân tích lỗi (`5.2`, `5.3`).
   - **Kết quả đối chiếu số học (đã kiểm tra lại):**
 
     | Thành viên | GĐ1 | GĐ2 | GĐ3 | Tổng Available |
     | :--- | :-: | :-: | :-: | :-: |
-    | Nguyễn Thị Như Ý | 30.0 | 24.0 | 36.0 | **90.0 h** |
-    | Ngô Thị Thanh Vân | 36.0 | 24.0 | 24.0 | **84.0 h** |
-    | Lê Việt Du | 36.0 | 30.0 | 24.0 | **90.0 h** |
-    | Nguyễn Thị Diệu | 36.0 | 36.0 | 30.0 | **102.0 h** |
-    | Nguyễn Thị Hằng | 36.0 | 30.0 | 36.0 | **102.0 h** |
-    | **Tổng** | **174.0** | **144.0** | **150.0** | **468.0 h** |
+    | Nguyễn Thị Như Ý | 42.0 | 33.0 | 45.0 | **120.0 h** |
+    | Ngô Thị Thanh Vân | 48.0 | 33.0 | 33.0 | **114.0 h** |
+    | Lê Việt Du | 48.0 | 42.0 | 33.0 | **123.0 h** |
+    | Nguyễn Thị Diệu | 48.0 | 48.0 | 39.0 | **135.0 h** |
+    | Nguyễn Thị Hằng | 48.0 | 42.0 | 48.0 | **138.0 h** |
+    | **Tổng** | **234.0** | **198.0** | **198.0** | **630.0 h** |
 
   - **Vị trí đối chiếu:** Tệp `01` mục 3.1, bảng 3.2.
 
@@ -167,7 +167,7 @@ Checklist này dùng để nhóm **tự kiểm tra (Self-Audit)** toàn bộ k�
   - **Điều kiện đạt (đã kiểm tra trong `03`):**
     1. `Utilization_i ≤ 100%` với cả 5 thành viên **sau** cân bằng tải.
     2. `max(Utilization) − min(Utilization) ≤ 20` điểm phần trăm.
-    3. Cấp toàn nhóm: `Σ E × 1.15 (kể cả dự phòng 15%) ≤ 468.0 h`.
+    3. Cấp toàn nhóm: `Σ E × 1.15 (kể cả dự phòng 15%) ≤ 630.0 h`.
     4. Kiểm tra theo **từng giai đoạn**, không chỉ tổng 12 tuần — đặc biệt Diệu ở GĐ2 (Tuần 5–8, gói `4.2`–`4.4`) và Hằng ở GĐ3 (gói `5.2`, `5.3`).
   - **Minh chứng:** Bảng *Demand vs. Capacity* trước/sau cân bằng và bảng các biện pháp cân bằng (dịch lịch trong độ trễ cho phép, chuyển phần `R` sang người có cùng kỹ năng ≥ 3) trong `03_danh_gia_va_can_bang_nguon_luc.md`.
   - **Vị trí đối chiếu:** `03` (Bảng Utilization theo thành viên và theo giai đoạn).

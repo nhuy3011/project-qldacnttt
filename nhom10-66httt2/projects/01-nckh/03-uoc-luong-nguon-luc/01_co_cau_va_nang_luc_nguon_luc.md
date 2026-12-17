@@ -121,14 +121,14 @@ Quỹ giờ khả dụng (Available Hours) = Gross Hours × Focus_Factor (0.75)
 
 | Thành viên (Vai trò) | Giai đoạn 1: Tuần 1–4 (4 tuần)<br>*Gross / Available (×0.75)* | Giai đoạn 2: Tuần 5–8 (4 tuần)<br>*Gross / Available (×0.75)* | Giai đoạn 3: Tuần 9–12 (4 tuần)<br>*Gross / Available (×0.75)* | Tổng 12 tuần (Gross) | **Tổng Quỹ giờ khả dụng (Available Hours)** |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Nguyễn Thị Như Ý** (`PM`) | 10 h/tuần × 4 = 40 h → **30.0 h** | 8 h/tuần × 4 = 32 h → **24.0 h** | 12 h/tuần × 4 = 48 h → **36.0 h** | 120 h | **90.0 h** |
-| **Ngô Thị Thanh Vân** (`Data`) | 12 h/tuần × 4 = 48 h → **36.0 h** | 8 h/tuần × 4 = 32 h → **24.0 h** | 8 h/tuần × 4 = 32 h → **24.0 h** | 112 h | **84.0 h** |
-| **Lê Việt Du** (`SymPy`) | 12 h/tuần × 4 = 48 h → **36.0 h** | 10 h/tuần × 4 = 40 h → **30.0 h** | 8 h/tuần × 4 = 32 h → **24.0 h** | 120 h | **90.0 h** |
-| **Nguyễn Thị Diệu** (`ML/RL`) | 12 h/tuần × 4 = 48 h → **36.0 h** | 12 h/tuần × 4 = 48 h → **36.0 h** | 10 h/tuần × 4 = 40 h → **30.0 h** | 136 h | **102.0 h** |
-| **Nguyễn Thị Hằng** (`QA/Scope`) | 12 h/tuần × 4 = 48 h → **36.0 h** | 10 h/tuần × 4 = 40 h → **30.0 h** | 12 h/tuần × 4 = 48 h → **36.0 h** | 136 h | **102.0 h** |
-| **TỔNG CỘNG TOÀN NHÓM** | **174.0 h** | **144.0 h** | **150.0 h** | **624 h** | **468.0 person-hours** |
+| **Nguyễn Thị Như Ý** (`PM`) | 14 h/tuần × 4 = 56 h → **42.0 h** | 11 h/tuần × 4 = 44 h → **33.0 h** | 15 h/tuần × 4 = 60 h → **45.0 h** | 160 h | **120.0 h** |
+| **Ngô Thị Thanh Vân** (`Data`) | 16 h/tuần × 4 = 64 h → **48.0 h** | 11 h/tuần × 4 = 44 h → **33.0 h** | 11 h/tuần × 4 = 44 h → **33.0 h** | 152 h | **114.0 h** |
+| **Lê Việt Du** (`SymPy`) | 16 h/tuần × 4 = 64 h → **48.0 h** | 14 h/tuần × 4 = 56 h → **42.0 h** | 11 h/tuần × 4 = 44 h → **33.0 h** | 164 h | **123.0 h** |
+| **Nguyễn Thị Diệu** (`ML/RL`) | 16 h/tuần × 4 = 64 h → **48.0 h** | 16 h/tuần × 4 = 64 h → **48.0 h** | 13 h/tuần × 4 = 52 h → **39.0 h** | 180 h | **135.0 h** |
+| **Nguyễn Thị Hằng** (`QA/Scope`) | 16 h/tuần × 4 = 64 h → **48.0 h** | 14 h/tuần × 4 = 56 h → **42.0 h** | 16 h/tuần × 4 = 64 h → **48.0 h** | 184 h | **138.0 h** |
+| **TỔNG CỘNG TOÀN NHÓM** | **234.0 h** | **198.0 h** | **198.0 h** | **840 h** | **630.0 person-hours** |
 
-> **Tổng kết công suất cung ứng (Capacity):** Tổng quỹ thời gian thực tế toàn nhóm có thể cam kết cho 24 nhiệm vụ (`T-01`–`T-24`, bao gồm các công việc ẩn như họp tuần, sửa lỗi, viết báo cáo) là **468.0 giờ công** trong 12 tuần (trung bình **39.0 giờ công/tuần** cho cả 5 thành viên).
+> **Tổng kết công suất cung ứng (Capacity):** Tổng quỹ thời gian thực tế toàn nhóm có thể cam kết cho 24 nhiệm vụ (`T-01`–`T-24`, bao gồm các công việc ẩn như họp tuần, sửa lỗi, viết báo cáo) là **630.0 giờ công** trong 12 tuần (trung bình **52.5 giờ công/tuần** cho cả 5 thành viên).
 
 ---
 
@@ -165,7 +165,7 @@ Quỹ giờ khả dụng (Available Hours) = Gross Hours × Focus_Factor (0.75)
 
 ---
 
-> **Kết nối bước tiếp theo:** Toàn bộ số liệu về **4 nhóm RBS**, **Skill Matrix (1–5)** và **Quỹ giờ khả dụng thực tế (468.0 person-hours)** trong tài liệu này là đầu vào trực tiếp cho:
+> **Kết nối bước tiếp theo:** Toàn bộ số liệu về **4 nhóm RBS**, **Skill Matrix (1–5)** và **Quỹ giờ khả dụng thực tế (630.0 person-hours)** trong tài liệu này là đầu vào trực tiếp cho:
 > 1. `02_bang_uoc_luong_pert_wbs.md` (ước lượng `O, M, P, E, sigma` cho 24 nhiệm vụ `T-01`–`T-24` + công việc ẩn),
 > 2. `05_du_toan_chi_phi_va_ha_tang.md` (chi tiết giờ GPU, lưu trữ và dự toán ngân sách + 15% dự phòng), và
-> 3. `03_danh_gia_va_can_bang_nguon_luc.md` (đối chiếu Demand vs. Capacity `468.0 h`, xử lý quá tải nếu `Utilization > 100%` và khắc phục SPOF ở kỹ năng `K4`, `K5`).
+> 3. `03_danh_gia_va_can_bang_nguon_luc.md` (đối chiếu Demand vs. Capacity `630.0 h`, xử lý quá tải nếu `Utilization > 100%` và khắc phục SPOF ở kỹ năng `K4`, `K5`).
