@@ -132,3 +132,42 @@ gantt
 - [ ] Phân tích **Fast Tracking** (song song hóa các cặp gói công việc trên đường găng và mức rủi ro *rework*).
 - [ ] Phân tích **Crashing** (bổ sung giờ/tài nguyên GPU hoặc điều chuyển nhân lực để rút ngắn thời lượng gói găng và đánh giá chi phí tăng thêm).
 - [ ] Tổng hợp phương án rút ngắn tiến độ tối ưu giữ nguyên mốc **Code Freeze (`2027-02-14`)** và **Bảo vệ (`2027-02-20`)**.
+## Phần 3. Tối Ưu Tiến Độ – Nén Tiến Độ (Fast Tracking & Crashing)
+
+*(Phần này do **Nguyễn Thị Diệu** phụ trách thực hiện theo phân công Task 04 của nhóm.)*
+
+### 3.1. Phân tích phương án Fast Tracking (Song song hóa các gói trên đường găng)
+
+Kỹ thuật **Fast Tracking** rút ngắn tổng thời gian lịch bằng cách cho phép các cặp công việc vốn chạy nối tiếp (`FS`) chuyển sang chạy **gối đầu song song (`SS` / Lead)** mà **không làm tăng chi phí trực tiếp**, nhưng có thể phát sinh rủi ro **làm lại (*rework*)**.
+
+| Cặp gói áp dụng | Trạng thái gốc | Phương án Fast Tracking (Gối đầu) | Số ngày rút ngắn | Rủi ro *Rework* & Biện pháp kiểm soát |
+| :--- | :---: | :--- | :---: | :--- |
+| **`4.2` → `4.4`** *(Cold-start SFT → RLVR)* | `FS + 0` (`4.4` chờ `4.2` xong ngày `01-04`) | **Gối đầu `2 ngày` (`FS − 2`):** Thiết lập trước môi trường `TRL/veRL`, YAML config và kiểm thử rollout trên checkpoint SFT trung gian từ `2027-01-03`. | **2 ngày** | **Trung bình:** Nếu checkpoint cuối thay đổi cấu trúc prompt `<sympy>`, phải chỉnh lại parser. *Kiểm soát:* Khóa chuẩn thẻ `<sympy>` ngay từ `3.3` (`2026-12-25`). |
+| **`4.4` → `5.2`** *(RLVR → Ablation Study)* | `FS − 6` (đã kéo sớm `L10`) | **Đẩy sớm chạy cấu hình Baseline/SFT:** Viết script eval tự động và chạy trước 2/5 cấu hình (Zero-shot, SFT) ngay trong lúc `4.4` đang huấn luyện vòng cuối RLVR. | **2–3 ngày** | **Thấp:** Chỉ chạy lại nếu bộ `test` thay đổi. *Kiểm soát:* Đóng băng tập `test` tại **Mốc 1 (`2026-12-27`)**. |
+| **`5.2` → `5.3`** *(Ablation → Phân tích lỗi)* | `FS − 4` (`02-04` → `02-14`) | **Phân tích cuốn chiếu theo từng cấu hình:** Khi có kết quả JSON của cấu hình 1–3, Hằng & Vân phân loại ngay 4 nhóm lỗi điển hình trước khi `5.2` chạy xong cấu hình 5. | **2 ngày** | **Thấp–TB:** Kết luận tỷ lệ lỗi tổng thể có thể lệch nhẹ khi thêm cấu hình cuối. *Kiểm soát:* Dùng script thống kê tự động cập nhật lại bảng tổng hợp ngày `02-08`. |
+
+- **Tổng hiệu quả Fast Tracking tiềm năng:** Có thể tiết kiệm thêm **`4–6 ngày lịch`** nếu một trong các gói `4.2`, `4.4`, `5.2` phát sinh trễ nhẹ mà **không phát sinh thêm chi phí tiền mặt (`0 VNĐ`)**.
+
+### 3.2. Phân tích phương án Crashing (Bổ sung nguồn lực & đánh giá chi phí tăng thêm)
+
+Kỹ thuật **Crashing** bổ sung **giờ công nhân sự** (đơn giá quy đổi `80.000 VNĐ/h` cho PM/ML-RL/SymPy và `70.000 VNĐ/h` cho Data/QA theo `05_du_toan_chi_phi_va_ha_tang.md`) hoặc **thuê thêm Cloud GPU** (đơn giá giả định **`30.000 VNĐ/GPU-hour`** trong ngân sách dự phòng `600.000 VNĐ / 20 GPU-hours`) để trực tiếp rút ngắn thời lượng các gói găng rủi ro cao:
+
+| Gói găng mục tiêu | Thời lượng gốc | Thời lượng sau Crash | Ngày rút được | Biện pháp Crashing cụ thể | Chi phí tăng thêm dự kiến (VNĐ) |
+| :---: | :---: | :---: | :---: | :--- | ---: |
+| **`4.2`** *(Cold-start SFT)* | `11 ngày` | `9 ngày` | **2 ngày** | Thuê **+4 GPU-hours** Cloud (tránh chờ hàng đợi Lab) + **+4 h** hỗ trợ từ Du (`4 × 80.000`). | `4 × 30.000 + 4 × 80.000` = **440.000 VNĐ** |
+| **`4.4`** *(RLVR GRPO/PPO)* | `20 ngày` | `17 ngày` | **3 ngày** | Thuê **+10 GPU-hours** Cloud (chạy song song 2 GPU tốc độ rollout gấp đôi) + **+6 h** pair-work Diệu & Du (`6 × 80.000`). | `10 × 30.000 + 6 × 80.000` = **780.000 VNĐ** |
+| **`5.2`** *(Ablation Study)* | `20 ngày` | `17 ngày` | **3 ngày** | Thuê **+6 GPU-hours** Cloud chạy song song 5 cấu hình đối chứng + **+5 h** hỗ trợ tổng hợp từ Hằng/Vân (`5 × 70.000`). | `6 × 30.000 + 5 × 70.000` = **530.000 VNĐ** |
+| **`5.3`** *(Phân tích lỗi)* | `11 ngày` | `9 ngày` | **2 ngày** | Tăng cường **+6 h** nhân lực chia đều cho Ý (`2 h × 80k`), Vân (`2 h × 70k`), Hằng (`2 h × 70k`). | `160.000 + 280.000` = **440.000 VNĐ** |
+| **TỔNG TỐI ĐA (nếu Crash toàn bộ)** | — | — | **Tối đa 10 ngày** | Sử dụng đúng **20 GPU-hours** dự phòng (`600.000 VNĐ` tiền mặt) + `21 h` nhân công quy đổi (`1.590.000 VNĐ`). | **2.190.000 VNĐ** *(trong đó **600.000 VNĐ** tiền mặt)* |
+
+> **Lưu ý hạch toán:** Khoản **600.000 VNĐ** thuê 20 GPU-hours **đã nằm sẵn trong quỹ dự phòng GPU** tại `05_du_toan_chi_phi_va_ha_tang.md` mục 3.3, còn `21 h` nhân công tăng thêm vẫn nằm gọn trong **quỹ dự phòng `75.00 h` (15%)** của `02_bang_uoc_luong_pert_wbs.md`.
+
+### 3.3. Tổng hợp phương án rút ngắn tiến độ tối ưu (Giữ vững Code Freeze & Bảo vệ)
+
+Để vừa đảm bảo **chất lượng thực nghiệm**, vừa **tối thiểu hóa chi phí tiền mặt**, nhóm thống nhất lộ trình nén tiến độ theo thứ tự ưu tiên **3 bậc**:
+
+1. **Bậc 1 — Ưu tiên Fast Tracking (0 VNĐ tiền mặt):** Áp dụng mặc định gối đầu **`4.2 → 4.4`**, **`4.4 → 5.2`** và **`5.2 → 5.3`** để tạo đệm an toàn tự nhiên, bảo đảm không phải cắt giảm số lượng cấu hình Ablation.
+2. **Bậc 2 — Crashing cục bộ khi phát sinh trễ trên GPU (`4.4` hoặc `5.2`):** Chỉ kích hoạt thuê **6–10 GPU-hours Cloud (`180.000 – 300.000 VNĐ`)** nếu tốc độ rollout RLVR chậm hơn dự kiến quá 2 ngày sau `2027-01-12` (giữa GĐ2) nhằm giữ vững **Mốc 2 (`2027-01-24`)**.
+3. **Bậc 3 — Ngưỡng bảo vệ cứng cho 2 mốc chốt:**
+   - **Code Freeze (`2027-02-14`):** Tuyệt đối không mở thêm gói dự phòng (`2.4`, `4.6`, `6.2`) sau `2027-01-25` nếu `4.4` trễ quá 2 ngày; ưu tiên chốt đủ 5 cấu hình Ablation `5.2` và tài liệu `7.1`.
+   - **Bảo vệ Tuần 12 (`2027-02-20`):** Nhờ khung báo cáo `7.2` đã được soạn trước từ `2027-01-15` (`L13`), nhóm luôn có trọn **6 ngày (`02-15` → `02-20`)** sau Code Freeze để rà soát số liệu `D4`–`D6`, thiết kế slide và tổng duyệt thuyết trình.

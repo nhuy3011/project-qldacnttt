@@ -218,3 +218,45 @@ Vì dự án triển khai song song 2 khối nền tảng (`D1` dữ liệu & `D
 ## Phần 5. Phân Tích Xác Suất Hoàn Thành Tiến Độ (Z-Score) *(Phần phụ trách của Nguyễn Thị Diệu)*
 
 > **Ghi chú bàn giao nội bộ:** Phần 1–4 (CPM, tính `ES, EF, LS, LF, TF, FF`, vẽ mạng PDM và xác định Đường găng) đã được **Lê Việt Du** hoàn thành đồng bộ theo phân công Task 04. **Nguyễn Thị Diệu** tiếp tục bổ sung phần tính **`Z-score`** (xác suất hoàn thành dự án trong mốc 84 ngày / 12 tuần dựa trên độ lệch chuẩn các công việc găng) tại mục này.
+### 5.1. Cách tính đơn giản
+
+Mục tiêu của phần này là kiểm tra xem **nhóm có chắc chắn làm xong kịp hạn 12 tuần hay không**:
+
+- **Thời gian dự kiến hiện tại:** **82 ngày** (từ `2026-12-01` đến `2027-02-20`, ngày bảo vệ).
+- **Hạn chót mục tiêu (12 tuần):** **84 ngày** (dư **2 ngày** đệm an toàn).
+- **Độ dao động (rủi ro trễ) trên đường găng:** Lấy phương sai ($\sigma^2$) của các việc trên đường găng cộng lại rồi lấy căn bậc 2 để ra độ lệch chuẩn ($\sigma$) theo **giờ**. Sau đó chia cho năng suất làm việc trung bình của cả nhóm là **7.68 giờ/ngày** (theo File 01) để đổi sang **ngày**.
+- **Chỉ số Z-score:** Lấy **(Hạn chót − Thời gian dự kiến)** chia cho **độ lệch chuẩn theo ngày**. Số dư càng lớn so với mức dao động thì khả năng kịp hạn càng cao.
+
+### 5.2. Bảng rủi ro các công việc trên đường găng
+
+*(Số liệu lấy từ File 02 của Task 03 và File 01 của Task 04.)*
+
+| Mã WBS | Issue | Tên công việc | Số ngày | `O` (h) | `M` (h) | `P` (h) | `E` (h) | Độ lệch `σ` (h) | Phương sai `σ²` | Mức rủi ro |
+| :---: | :---: | :--- | :---: | :-: | :-: | :-: | :-: | :-: | :-: | :---: |
+| `1.1` | `#1` | Tổng quan, Mục tiêu SMART & Stakeholders | 1 | 6 | 8 | 10 | 8.00 | 0.67 | 0.44 | Thấp |
+| `1.2` | `#2` | Tuyên bố phạm vi (`In/Out-of-Scope`) | 2 | 6 | 7 | 11 | 7.50 | 0.83 | 0.69 | Thấp |
+| `1.3` | `#3` | Phân rã WBS 3 cấp & Từ điển WBS | 2 | 6 | 8 | 10 | 8.00 | 0.67 | 0.44 | Thấp |
+| `1.4` | `#4` | Ma trận RACI & Kiểm soát phạm vi | 2 | 6 | 8 | 10 | 8.00 | 0.67 | 0.44 | Thấp |
+| `2.1` | `#5` | Thu thập & lọc dữ liệu Giải tích một biến | 8 | 12 | 19 | 32 | 20.00 | 3.33 | 11.11 | **Cao ⚠️** |
+| `2.2` | `#6` | Chuẩn hóa bài toán & đáp án LaTeX | 11 | 17 | 22 | 27 | 22.00 | 1.67 | 2.78 | TB |
+| **`4.2`** | `#14` | **Huấn luyện Cold-start SFT (`LoRA/QLoRA`)** | **11** | 11 | 17 | 29 | 18.00 | **3.00** | **9.00** | **Rất cao ⚠️** |
+| **`4.4`** | `#16` | **Huấn luyện RLVR (`GRPO/PPO`) với SymPy** | **20** | 14 | 21 | 34 | 22.00 | **3.33** | **11.11** | **Rất cao ⚠️** |
+| **`5.2`** | `#19` | **Thực nghiệm Ablation Study (5 cấu hình)** | **20** | 18 | 29 | 46 | 30.00 | **4.67** | **21.78** | **Rất cao ⚠️** |
+| **`5.3`** | `#20` | **Phân tích định tính lỗi & tình huống** | **11** | 19 | 24 | 29 | 24.00 | 1.67 | 2.78 | TB |
+| `7.2` | `#24` | Báo cáo khoa học tổng kết & Slide bảo vệ | 37 | 36 | 41 | 46 | 41.00 | 1.67 | 2.78 | TB |
+| **TỔNG** | **11 gói** | **Chuỗi đường găng (`1.1 → 7.2`)** | **82 ngày** | — | — | — | **208.50** | **7.96** | **63.35** | **4 gói chính** |
+
+- **Độ lệch chuẩn đường găng (theo giờ):** $\sqrt{63.35} \approx \mathbf{7.96\text{ giờ}}$.
+- **Đổi sang ngày lịch:** $7.96 / 7.68 \approx \mathbf{1.04\text{ ngày}}$.
+- *Điểm cần chú ý:* Riêng 4 gói **`4.2`, `4.4`, `5.2`, `5.3`** chiếm tới **70.5%** tổng rủi ro (`44.67 / 63.35`), chủ yếu vì phụ thuộc thời gian chạy GPU và quá trình huấn luyện mô hình.
+
+### 5.3. Bảng kết quả khả năng kịp hạn
+
+| Mốc thời gian cần hoàn thành | Số ngày dư | Z-score | Khả năng kịp hạn | Đánh giá |
+| :--- | :---: | :---: | :---: | :--- |
+| **82 ngày** (`2027-02-20` — Ngày bảo vệ) | `0 ngày` | **0.00** | **50.00%** | Không có ngày dư, dễ bị động nếu trễ nhẹ |
+| **83 ngày** (`2027-02-21` — Trễ 1 ngày) | `+1 ngày` | **+0.96** | **83.15%** | Khá an toàn |
+| **84 ngày** (`2027-02-22` — Đúng 12 tuần) | `+2 ngày` | **+1.92** | **97.26%** | **Rất chắc chắn** |
+| **85 ngày** (`2027-02-23` — Trễ 3 ngày) | `+3 ngày` | **+2.88** | **99.80%** | Gần như chắc chắn |
+
+> **Kết luận:** Nhóm có **97.26%** khả năng hoàn thành dự án trong khung **12 tuần (84 ngày)**. Tuy nhiên, vì ngày bảo vệ rơi đúng vào **ngày 82** (khả năng kịp tự nhiên là **50%**), nhóm vẫn cần làm gối đầu (Fast Tracking) và chuẩn bị sẵn phương án thuê thêm GPU (Crashing) ở **File 03** để chắc chắn giữ đúng mốc **Code Freeze (`2027-02-14`)** và **Bảo vệ (`2027-02-20`)**.
