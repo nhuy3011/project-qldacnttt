@@ -232,3 +232,29 @@ Checklist này dùng để nhóm **tự kiểm tra (Self-Audit)** toàn bộ k�
 
 ---
 
+## Phần 4. Nhật ký rà soát FINAL-01 – Đợt 04 (28/12/2026)
+
+Tham chiếu [Issue FINAL-01 #26](https://github.com/nhuy3011/project-qldacnttt/issues/26). Đây là kết quả tự rà soát hồ sơ và kiểm tra phép tính, không phải nhận xét đã được giảng viên xác nhận, không phải số liệu thực chi/thực nghiệm.
+
+| Nội dung | Kết quả kiểm chứng |
+| --- | --- |
+| PERT 29 dòng (21 lõi + 3 dự phòng + 5 nhóm ẩn/SPOF) | Thỏa O ≤ M ≤ P; tính lại E, σ, σ² và (P−O)/E đều khớp sai số làm tròn. 390 h lõi + 97 h ẩn + 13 h SPOF = 500 h; 35 h dự phòng tách riêng; 7 gói ngoài phạm vi 0 h. |
+| Tổng hợp phương sai | Lõi 119,89 h², ẩn/SPOF 11,89 h²; tổng 131,78 h², σ = 11,48 h (giả định độc lập). Z effort = 11,32, không phải Z đường găng. |
+| WBS ↔ Estimate | 24/24 dòng bảng ánh xạ Task 02 khớp E của PERT: 425 h = 390 lõi + 35 dự phòng. Không nhập 110 h ẩn/SPOF hoặc 75 h reserve lần nữa vào 24 Issue. |
+| Capacity và cân bằng | 840 × 0,75 = 630 h; 500/630 = 79,37%; 575/630 = 91,27%; đệm 55 h. Cộng lại 26 dòng bảng 3.3: Ý 95 h, Vân 94 h, Du 100,5 h, Diệu 106,5 h, Hằng 104 h; không đổi phân bổ kế hoạch. Vân GĐ1 chỉ dư 1 h. |
+| RBS, GPU | 5 laptop Core i7, RAM 16 GB, lưu trữ 512 GB/máy theo PM xác nhận. GPU/VRAM chưa kiểm kê. Nhu cầu 120 GPU-hours, thuê tối đa 20 GPU-hours từ phần thiếu, không cộng thành 140. C12 còn điều kiện pilot, quota, giấy phép, lịch cấp phát. |
+| Chi phí Task 03 | Nhân công cơ sở 38.020.000 đ; trực tiếp 800.000 đ; tổng trước dự phòng 38.820.000 đ; 15% = 5.823.000 đ; tổng 44.643.000 đ, tiền mặt kế hoạch 920.000 đ. |
+| BAC cuối kỳ (đề BTL trang 4) | 500 h × 200.000 đ/h + 800.000 đ = 100.800.000 đ; dự phòng 10% = 10.080.000 đ; BAC = 110.880.000 đ. Không cộng 75 h dự phòng nhân lực vào BAC lần nữa. |
+
+### Commit sửa lỗi đã kiểm chứng nội dung
+
+| Tệp | Commit (SHA) | Nội dung |
+| --- | --- | --- |
+| 01 | [52eed33](https://github.com/nhuy3011/project-qldacnttt/commit/52eed33ed6bcb3481143f72290a22fd5cda3cd43) | Cấu hình laptop, giả định capacity |
+| 02 | [2650fa2](https://github.com/nhuy3011/project-qldacnttt/commit/2650fa234db5ed096960e11716f38a6676fe156b) | Điều kiện độc lập, xấp xỉ chuẩn và phân biệt Z effort/schedule |
+| 03 | [004bdd9](https://github.com/nhuy3011/project-qldacnttt/commit/004bdd9e5ecdd5a38d5a09108e6c58d34167d82b) | Dự phòng quản lý tập trung, điều kiện khả thi GPU |
+| 04 | [73d0136](https://github.com/nhuy3011/project-qldacnttt/commit/73d0136a56404630dd0cfc854f88ccd29411ad72) | C12 đạt có điều kiện, phân biệt kiểm chứng kế hoạch và nghiệm thu |
+| 05 | [611c080](https://github.com/nhuy3011/project-qldacnttt/commit/611c0804f36bddfd35c01f86674d39236dfe4438) | Khử nhầm lẫn GPU và đối chiếu BAC BTL |
+| 06 | [ced77db](https://github.com/nhuy3011/project-qldacnttt/commit/ced77db63bc2b4dcdac2fbe8a9e7f1c1fe7a734e) | RBS thiết bị và hai cơ sở ngân sách |
+
+Cần làm tiếp ở đợt CPM: kiểm tra chi tiết phân bổ đa giai đoạn, lệch ngày/quan hệ PDM, float, đường găng và Z-score thời lượng; tổng hợp nhật ký vào tệp 01 cuối kỳ. Không đổi Scope/Schedule baseline, không tự kích hoạt 3 gói dự phòng và không chuyển Done trước nghiệm thu.
