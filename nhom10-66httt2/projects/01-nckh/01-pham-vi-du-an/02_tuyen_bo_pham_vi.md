@@ -8,10 +8,10 @@
 - **Hạ tầng tính toán mục tiêu:** 1–2 GPU nghiên cứu (VRAM 24GB–80GB)
 - **Đường cơ sở phạm vi:** Scope Baseline v1.0 (`CR-000`)
 - **Bộ tài liệu phạm vi đồng bộ:**
-  - `danhsachnhom.md` (Danh sách 5 thành viên, mã sinh viên và vai trò)
-  - `01_tong_quan_va_muc_tieu.md` (Tổng quan bài toán, Mục tiêu SMART `OBJ-01`–`OBJ-04` & Stakeholders)
-  - `03_wbs_phan_ra_cong_viec.md` (Cây WBS 3 cấp — 31 gói công việc & Từ điển WBS)
-  - `04_raci_va_kiem_soat_pham_vi.md` (Ma trận RACI `REQ-01`–`REQ-27` & Quy trình Change Control)
+  - [danhsachnhom.md](../../../danhsachnhom.md) (Danh sách 5 thành viên, mã sinh viên và vai trò)
+  - [01_tong_quan_va_muc_tieu.md](01_tong_quan_va_muc_tieu.md) (Tổng quan bài toán, Mục tiêu SMART `OBJ-01`–`OBJ-04` & Stakeholders)
+  - [03_wbs_phan_ra_cong_viec.md](03_wbs_phan_ra_cong_viec.md) (Cây WBS 3 cấp — 31 gói công việc & Từ điển WBS)
+  - [04_raci_va_kiem_soat_pham_vi.md](04_raci_va_kiem_soat_pham_vi.md) (Ma trận RACI `REQ-01`–`REQ-27` & Quy trình Change Control)
 
 ---
 
@@ -31,6 +31,8 @@ Dự án giải quyết bài toán trên bằng kiến trúc kết hợp **Học
 Theo `03_wbs_phan_ra_cong_viec.md` và `04_raci_va_kiem_soat_pham_vi.md`, phạm vi dự án được phân tách tường minh thành **3 vùng ranh giới** để phòng ngừa *Scope Creep*:
 
 ### 2.1. Trong Phạm Vi Lõi (`[LÕI]` / In-Scope — 21 gói WBS bắt buộc)
+
+**Cấu thành 21 gói lõi:** 4 gói khởi tạo và quản trị phạm vi (`1.1`–`1.4`, không gán mã REQ kỹ thuật) + 17 gói kỹ thuật thuộc `REQ-01`–`REQ-27`. Các gói `1.1`–`1.4` bàn giao bộ tài liệu phạm vi `01`–`04`, chốt tại Mốc 0; không tính thành sản phẩm kỹ thuật bổ sung ngoài `D1`–`D6`.
 
 1. **Phạm vi kiến thức toán Giải tích một biến (mức THPT nâng cao & Đại học năm nhất):**
    - Giới hạn hàm số và tính liên tục (*Limits & Continuity*).
@@ -63,9 +65,11 @@ Các hạng mục dưới đây mang tính giá trị gia tăng, **không** đư
 | `4.6` | `REQ-17` | Học tăng cường đa lượt tương tác công cụ (*Multi-turn Tool RL*, tối đa $N$ lượt) | Ưu tiên kích hoạt nếu RLVR đơn lượt còn lỗi cú pháp lượt đầu khiến `Pass@1` chưa đạt ngưỡng `+10%–15%`. |
 | `6.2` | `REQ-23` | Giao diện Web Demo nội bộ nhẹ (Gradio / Streamlit hiển thị LaTeX & lời gọi SymPy) | Chỉ triển khai nếu không kích hoạt đồng thời cả `REQ-04` và `REQ-17`. |
 
+Gói `6.2` là đầu ra demo nội bộ dự phòng, không phải Deliverable bắt buộc trong `D1`–`D6`. Không thay đổi mốc nghiệm thu lõi của `D1`/`D3` khi chưa có CR được duyệt.
+
 ### 2.3. Ngoài Phạm Vi (`[NGOÀI PV]` / Out-of-Scope — 7 gói loại trừ)
 
-Để đảm bảo tính khả thi trong 12 tuần với 5 thành viên và 1–2 GPU, dự án **loại trừ hoàn toàn** các nội dung sau (mọi đề xuất đưa vào đều bị chặn theo mục 3.3 của `04_raci_va_kiem_soat_pham_vi.md`):
+Để đảm bảo tính khả thi trong 12 tuần với 5 thành viên và 1–2 GPU, dự án **loại trừ khỏi baseline hiện tại** các nội dung sau. Hạng mục `CR` chỉ được xem xét theo cấp thẩm quyền nêu trong bảng và quy trình tại mục 4.2 của `04_raci_va_kiem_soat_pham_vi.md`; hạng mục `Won't` không triển khai trong kỳ dự án 12 tuần:
 
 | STT | Hạng mục ngoài phạm vi | Mã WBS / REQ | Phân loại kiểm soát | Lý do loại trừ |
 | :-: | :--- | :---: | :---: | :--- |
@@ -83,9 +87,9 @@ Các hạng mục dưới đây mang tính giá trị gia tăng, **không** đư
 
 | Mã SP | Sản phẩm bàn giao (*Deliverable*) | Gói WBS đóng góp & Người giữ `A` | Mô tả chi tiết đầu ra | Tiêu chí nghiệm thu (*Acceptance Criteria*) | Thời hạn nghiệm thu |
 | :-: | :--- | :--- | :--- | :--- | :---: |
-| **D1** | **Bộ dữ liệu Giải tích chuẩn hóa** | `2.1`, `2.2`, `2.3` *(và `2.4` nếu kích hoạt)*<br>**`A`:** Ngô Thị Thanh Vân | Tập dữ liệu huấn luyện/kiểm thử (`train`/`val`/`test`) và bộ sinh dữ liệu SymPy theo 4 chủ đề Giải tích một biến, định dạng LaTeX `\boxed{...}`. | - Đạt **2.000–5.000+ mẫu** chuẩn hóa và **$\ge 3.000$ mẫu** từ generator SymPy (không trùng `test`).<br>- Phân tách `train`/`val`/`test` không rò rỉ dữ liệu (*data leakage*).<br>- Tỷ lệ parse LaTeX đạt **> 95%** toàn tập và **100% hợp lệ** trên tập `test`. | **Mốc 1**<br>(Cuối Tuần 4) |
+| **D1** | **Bộ dữ liệu Giải tích chuẩn hóa** | `2.1`, `2.2`, `2.3` *(và `2.4` nếu kích hoạt)*<br>**`A`:** Ngô Thị Thanh Vân | Tập dữ liệu huấn luyện/kiểm thử (`train`/`val`/`test`) và bộ sinh dữ liệu SymPy theo 4 chủ đề Giải tích một biến, định dạng LaTeX `\boxed{...}`. | - Đạt **2.000–5.000+ mẫu** chuẩn hóa và **$\ge 3.000$ mẫu** từ generator SymPy (không trùng `test`).<br>- Phân tách `train`/`val`/`test` không rò rỉ dữ liệu (*data leakage*).<br>- Tỷ lệ parse LaTeX đạt **> 95%** toàn tập và **100% hợp lệ** trên tập `test`. | **Mốc 1**<br>(Cuối Tuần 4, phần lõi); `2.4` nếu được duyệt thực hiện Tuần 9–10 |
 | **D2** | **Cầu nối Tính toán ký hiệu & Sandbox SymPy** | `3.1`, `3.2`, `3.3`, `3.4`<br>**`A`:** Lê Việt Du | Module chuyển đổi $\text{LaTeX} \rightarrow \text{SymPy}$, *Symbolic Verifier*, chuẩn giao diện Tool-use (`<sympy>` / JSON) và Sandbox thực thi cô lập. | - Vượt qua toàn bộ *unit test* tương đương ký hiệu & số học (xử lý được các biến thể như `\frac{1}{2}x \equiv \frac{x}{2}`), hạn chế *false negative*.<br>- Sandbox khóa *timeout* **2–5 giây**, giới hạn RAM, chặn truy cập OS/mạng/file, không làm treo pipeline khi gặp vòng lặp vô hạn hoặc lỗi cú pháp. | **Mốc 1**<br>(Cuối Tuần 4) |
-| **D3** | **Pipeline huấn luyện RLVR & Mô hình sau tinh chỉnh** | `4.1`, `4.2`, `4.3`, `4.4` *(và `4.6` nếu kích hoạt)*<br>**`A`:** Nguyễn Thị Diệu | Cấu hình Baseline 3B–7B, mã nguồn & checkpoint Cold-start SFT, module Reward Function đa thành phần, pipeline RLVR (GRPO/PPO) và adapter/checkpoint tối ưu. | - Cold-start SFT tuân thủ định dạng gọi công cụ **> 90%**.<br>- Reward Function chạy ổn định theo batch, có kiểm soát chống *reward hacking*.<br>- Pipeline RLVR chạy hoàn tất trên **1–2 GPU** không tràn VRAM (OOM), hội tụ ổn định, lưu đủ checkpoint/adapter, cấu hình siêu tham số và *reward logs*. | **Mốc 2**<br>(Cuối Tuần 8) |
+| **D3** | **Pipeline huấn luyện RLVR & Mô hình sau tinh chỉnh** | `4.1`, `4.2`, `4.3`, `4.4` *(và `4.6` nếu kích hoạt)*<br>**`A`:** Nguyễn Thị Diệu | Cấu hình Baseline 3B–7B, mã nguồn & checkpoint Cold-start SFT, module Reward Function đa thành phần, pipeline RLVR (GRPO/PPO) và adapter/checkpoint tối ưu. | - Cold-start SFT tuân thủ định dạng gọi công cụ **> 90%**.<br>- Reward Function chạy ổn định theo batch, có kiểm soát chống *reward hacking*.<br>- Pipeline RLVR chạy hoàn tất trên **1–2 GPU** không tràn VRAM (OOM), hội tụ ổn định, lưu đủ checkpoint/adapter, cấu hình siêu tham số và *reward logs*. | **Mốc 2**<br>(Cuối Tuần 8, phần lõi); `4.6` nếu được duyệt thực hiện Tuần 9–10 |
 | **D4** | **Bộ đánh giá tự động & Kết quả thực nghiệm** | `4.1` (`A`: Diệu), `5.1`, `5.2`, `5.3`<br>**`A`:** Nguyễn Thị Hằng | Script đánh giá tự động đa chỉ số, bảng số liệu Ablation Study (5 cấu hình) và báo cáo phân tích lỗi định tính / *case study*. | - Script chạy bằng một lệnh xuất JSON/CSV cho chỉ số **Pass@1**, tỷ lệ lỗi gọi tool và tỷ lệ timeout Sandbox.<br>- Đủ **5 cấu hình Ablation Study** theo từng chủ đề Giải tích kèm phân tích lỗi trước/sau RL.<br>- Mô hình **RL + Tính toán ký hiệu** đạt **Pass@1 cao hơn Baseline tối thiểu +10% đến +15%** trên tập kiểm thử Giải tích. | **Mốc 3**<br>(Cuối Tuần 11) |
 | **D5** | **Báo cáo NCKH & Tài liệu hướng dẫn tái lập** | `6.1`, `7.1`, `7.2`<br>**`A`:** Nguyễn Thị Như Ý | Hệ thống cấu hình tái lập (YAML/JSON, seed, `requirements.txt`, log W&B/TB), `README.md`, sơ đồ kiến trúc và Báo cáo tổng kết NCKH (PDF/MD). | - Báo cáo trình bày đầy đủ cơ sở lý thuyết, kiến trúc RLVR + SymPy, kết quả thực nghiệm và hạn chế.<br>- Người đánh giá có thể cài đặt môi trường và chạy tái lập quy trình đánh giá dựa trên `README.md` và cấu hình đi kèm.<br>- Đóng băng mã nguồn (**Code Freeze**) tại cuối Tuần 11. | **Mốc 3**<br>(Tuần 11) → Hoàn chỉnh **Tuần 12** |
 | **D6** | **Slide bảo vệ đồ án** | `7.2`<br>**`A`:** Nguyễn Thị Như Ý | Bộ slide thuyết trình tóm tắt bài toán, kiến trúc giải pháp, thực nghiệm Ablation, phân tích lỗi và hướng phát triển. | - Cấu trúc khoa học mạch lạc, sẵn sàng trình bày và phản biện.<br>- Mọi bảng biểu, số liệu trên Slide **đồng nhất 100%** với Kết quả thực nghiệm (`D4`) và Báo cáo (`D5`). | **Tuần 12**<br>(Bảo vệ) |
