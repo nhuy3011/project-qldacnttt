@@ -101,7 +101,7 @@ Nhóm áp dụng kết hợp **Resource Leveling** *(chuyển phần thực thi 
 | **Lê Việt Du** (`SymPy`) | 45.0 / 48.0 (`93.8%`) | 32.0 / 42.0 (`76.2%`) | 23.5 / 33.0 (`71.2%`) | **100.5** | 123.0 | **81.71%** | ✅ Hết quá tải GĐ1 |
 | **Nguyễn Thị Diệu** (`ML/RL`) | 41.0 / 48.0 (`85.4%`) | 39.0 / 48.0 (`81.2%`) | 26.5 / 39.0 (`67.9%`) | **106.5** | 135.0 | **78.89%** | ✅ Hết quá tải GĐ2 |
 | **Nguyễn Thị Hằng** (`QA/Scope`) | 40.0 / 48.0 (`83.3%`) | 29.0 / 42.0 (`69.0%`) | 35.0 / 48.0 (`72.9%`) | **104.0** | 138.0 | **75.36%** | ✅ Hết quá tải GĐ3 |
-| **TỔNG CƠ SỞ (`21` gói Lõi + Ẩn + SPOF)** | **207.5 / 234.0 (`88.7%`)** | **146.0 / 198.0 (`73.7%`)** | **146.5 / 198.0 (`74.0%`)** | **500.0** | **630.0** | **79.37%** | ✅ **Đạt 4/4 ngưỡng `C10`** |
+| **TỔNG CƠ SỞ (`21` gói Lõi + Ẩn + SPOF)** | **207.5 / 234.0 (`88.7%`)** | **146.0 / 198.0 (`73.7%`)** | **146.5 / 198.0 (`74.0%`)** | **500.0** | **630.0** | **79.37%** | ✅ **Đạt 4/4 ngưỡng `C10` trên kế hoạch cơ sở** |
 | **Quỹ dự phòng rủi ro (`15%`)** *(tách dòng riêng)* | — | — | — | **75.00** | — | `+11.90%` | ✅ Tách riêng đúng `C08` |
 | **TỔNG CỘNG KỂ CẢ DỰ PHÒNG (`× 1.15`)** | — | — | — | **575.00** | **630.0** | **91.27%** | ✅ **Còn đệm `55.00 h` toàn nhóm** |
 
@@ -110,6 +110,8 @@ Nhóm áp dụng kết hợp **Resource Leveling** *(chuyển phần thực thi 
 - **Điều kiện 2 (Chênh lệch Utilization `≤ 20%`):** $\max(\text{Util}) - \min(\text{Util}) = 82.46\% - 75.36\% = \mathbf{7.10}$ điểm phần trăm ($\le 20\%$).
 - **Điều kiện 3 (Chênh lệch giờ công tuyệt đối `≤ 20%`):** Người ít nhất (`Vân: 94.0 h`, chiếm `18.80%`) và nhiều nhất (`Diệu: 106.5 h`, chiếm `21.30%`) chênh nhau $(106.5 - 94.0)/94.0 = \mathbf{13.30\%} \le 20\%$ (tính theo max là $\mathbf{11.74\%} \le 20\%$; chênh lệch tỷ trọng phần trăm chỉ `2.50` điểm phần trăm).
 - **Điều kiện 4 (Bao gồm 15% dự phòng):** $500.0 \times 1.15 = \mathbf{575.00\text{ h}} \le 630.0\text{ h}$ (còn dư **55.00 h** làm vùng an toàn cho cả nhóm).
+
+Quỹ dự phòng 75 h được quản lý tập trung, không chia đều thêm 15% cho mỗi người/giai đoạn: Vân GĐ1 chỉ còn 1 h, Du GĐ1 còn 3 h. Chỉ giải ngân thời gian khi kiểm tra lại kỹ năng, tải cá nhân và float; không dùng 55 h đệm tổng làm bằng chứng mọi giai đoạn còn dư. Các dòng đa giai đoạn trong bảng 3.3 chưa ghi đủ phân rã theo người; bảng 3.2 là kế hoạch tổng hợp theo GĐ, cần đối chiếu lịch/CPM ở đợt tiếp theo.
 
 ### 3.3. Bảng phân bổ giờ công chi tiết sau cân bằng (Khớp 100% PERT `02` & GitHub Projects)
 
@@ -191,11 +193,11 @@ Theo tiêu chí cảnh báo trong `04_checklist_kiem_tra_uoc_luong.md` (`σ ≥ 
    - Khảo sát thực tế cho thấy bộ `MATH` không có chủ đề *Calculus* riêng (gần nhất là *Precalculus*), còn module calculus của `DeepMind Mathematics` chủ yếu là bài đạo hàm. Vì vậy, kết hợp lọc từ nguồn công khai với **bộ sinh SymPy (`2.3` / `REQ-03`, $\ge 3.000$ mẫu)** là hoàn toàn khả thi và đảm bảo độ phủ đủ 4 nhóm chủ đề In-Scope.
    - Rủi ro đánh giá lệch (*synthetic bias*) được kiểm soát bằng quy tắc: tập `test` ưu tiên các bài toán chuẩn từ nguồn thật/đã hiệu đính và kiểm tra loại trùng tuyệt đối với dữ liệu sinh.
 2. **Khả thi hạ tầng tính toán (GPU & Lưu trữ):**
-   - **Phân tách vai trò phần cứng:** 5 laptop cá nhân (RAM 8–16 GB) chỉ xử lý code, dữ liệu, unit test và tài liệu; không chạy fine-tune local.
-   - **Cụm 1–2 GPU (VRAM 24GB–80GB):** Hoàn toàn đáp ứng được mô hình **3B–7B** khi dùng **QLoRA (4-bit) / LoRA + gradient checkpointing + vLLM** cho sinh mẫu RLVR.
+   - **Phân tách vai trò phần cứng:** 5 laptop cá nhân (Core i7, RAM 16 GB, lưu trữ 512 GB/máy theo PM xác nhận; GPU/VRAM chưa kiểm kê) chỉ xử lý code, dữ liệu, unit test và tài liệu; không chạy fine-tune local.
+   - **Cụm 1–2 GPU (VRAM 24GB–80GB):** Là cấu hình mục tiêu, khả thi có điều kiện với **3B–7B**, QLoRA/LoRA và gradient checkpointing. Cần xác nhận lịch Lab, chạy pilot, đo VRAM, throughput/rollout và GPU-hours trước khi kết luận.
    - **Dự phòng miễn phí khi quá tải Lab/Server:** Tận dụng **Kaggle GPU (30 giờ/tuần/tài khoản)** và **Google Colab** để chạy test pipeline, Cold-start SFT hoặc đánh giá tách batch cho `5.1`/`5.2`, kết hợp lưu checkpoint định kỳ lên Google Drive / HuggingFace Hub (`50–100 GB`).
 3. **Khả thi chi phí & bản quyền (`0đ` phần mềm):**
-   - 100% mô hình nền (`Qwen2.5-Math` / `Llama-3` 3B–7B), thư viện (`PyTorch`, `TRL`/`veRL`, `SymPy`, `latex2sympy2`) và công cụ theo dõi (`W&B Academic`/`TensorBoard`) đều là mã nguồn mở, **0 VNĐ phí bản quyền**, không dùng API LLM thương mại trả phí cho lõi RLVR. Phần dự toán quy đổi giờ công và ngân sách thuê GPU dự phòng + 15% dự phòng được chi tiết hóa ở `05_du_toan_chi_phi_va_ha_tang.md`.
+   - Mô hình nền, thư viện và công cụ theo dõi được dự toán **0 VNĐ** theo giả định phiên bản/giấy phép và hạn mức miễn phí phù hợp; cần kiểm tra điều khoản từng công cụ/mô hình trước sử dụng, không dùng API LLM thương mại trả phí cho lõi RLVR. Phần dự toán quy đổi giờ công và ngân sách thuê GPU dự phòng + 15% dự phòng được chi tiết hóa ở `05_du_toan_chi_phi_va_ha_tang.md`.
 
 ### 5.2. Kế hoạch đồng bộ kết quả sau cân bằng lên GitHub Projects (`C13`)
 
