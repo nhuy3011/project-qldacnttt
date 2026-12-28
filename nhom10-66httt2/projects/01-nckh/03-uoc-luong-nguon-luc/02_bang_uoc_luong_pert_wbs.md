@@ -28,7 +28,7 @@ Toàn bộ các gói công việc WBS Cấp 3 (`T-01`–`T-24`) và nhóm công 
   - `P` *(Pessimistic)*: Thời gian trong điều kiện bất lợi (gặp lỗi kỹ thuật, dữ liệu bẩn, hội tụ chậm).
 - **Giá trị kỳ vọng và độ lệch chuẩn từng gói:**
   $$E_i = \frac{O_i + 4M_i + P_i}{6}, \qquad \sigma_i = \frac{P_i - O_i}{6}$$
-- **Tổng hợp toàn dự án (cộng phương sai theo phân phối PERT, không cộng trực tiếp `σ_i`):**
+- **Tổng hợp toàn dự án (giả định các biến effort độc lập; cộng phương sai, không cộng trực tiếp `σ_i`; nếu có tương quan cần xét hiệp phương sai):**
   $$E_{\text{cơ sở}} = \sum_{i} E_i, \qquad \sigma_{\text{cơ sở}} = \sqrt{\sum_{i} \sigma_i^2}$$
 
 ### 1.2. Ngưỡng cảnh báo độ bất định cao (`C06`) & Quy tắc phân tách phạm vi (`C01`, `C03`, `C08`)
@@ -118,9 +118,9 @@ Theo tiêu chí `C02` và `C11` trong `04_checklist_kiem_tra_uoc_luong.md`, các
 | **3. Quỹ dự phòng rủi ro (`Contingency Reserve = 15%`)** | — | **75.00** | — | — | — | — | — |
 | **TỔNG GIỜ CÔNG KẾ HOẠCH (`E_cơ sở × 1.15`)** | — | **575.00** | — | — | **Available Hours:** `630.00 h` | **Dư đệm an toàn:** `+55.00 h` | **Utilization:** `91.27%` |
 
-- **Phân tích xác suất hoàn thành trong quỹ giờ khả dụng ($Z$-score):**
+- **Phân tích minh họa xác suất tổng effort nằm trong quỹ giờ khả dụng ($Z$-score; giả định độc lập và xấp xỉ chuẩn):**
   $$Z = \frac{T_{\text{khả dụng}} - E_{\text{cơ sở}}}{\sigma_{\text{cơ sở}}} = \frac{630.00 - 500.00}{11.48} = +11.32 \implies P(X \le 630.00\text{ h}) > 99.99\%$$
-- **Kết luận toán học về tính khả thi:** Ngay cả ở cận trên `+3σ` (`534.44 h` với độ tin cậy `99.73%`) hay khi cộng đủ **15% quỹ dự phòng rủi ro** (`575.00 h`), tổng nhu cầu giờ công vẫn **nhỏ hơn quỹ giờ khả dụng thực tế `630.00 person-hours`** (`dư 55.00 h`).
+- **Kết luận về công suất theo giả định:** Ngay cả ở cận trên `+3σ` (`534.44 h` với độ tin cậy `99.73%`) hay khi cộng đủ **15% quỹ dự phòng rủi ro** (`575.00 h`), tổng nhu cầu giờ công vẫn **nhỏ hơn quỹ giờ khả dụng thực tế `630.00 person-hours`** (`dư 55.00 h`). Đây là đánh giá effort tổng hợp, không phải xác suất hoàn thành theo ngày; Z-score lịch dự án phải dùng thời lượng trên đường găng và giả định của Task 04. Các khoảng E ± kσ là xấp xỉ, không phải cam kết xác suất thực tế.
 
 ### 4.3. Tổng hợp phân bổ giờ công & chi phí nhân công quy đổi giả định theo thành viên
 
