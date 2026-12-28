@@ -42,12 +42,12 @@ Checklist này dùng để nhóm **tự kiểm tra (Self-Audit)** toàn bộ k�
 | `C09` | Quỹ giờ đã trừ lịch học, lịch thi, lịch cá nhân | C | ✅ Đạt | Tệp `01` mục 3.1, 3.2 | Nguyễn Thị Hằng |
 | `C10` | Không ai `Utilization > 100%`, chênh lệch `≤ 20%` | C | ✅ Đạt | `03` (Bảng Demand vs. Capacity) | Nguyễn Thị Như Ý |
 | `C11` | Skill Matrix, Skill Gap, SPOF & phương án | C | ✅ Đạt | Tệp `01` Phần 2; `03` (Mục SPOF) | Nguyễn Thị Như Ý |
-| `C12` | Khả thi dữ liệu, phần cứng/Cloud, chi phí & dự phòng | C | ✅ Đạt | Tệp `01` Phần 4; `05` | Lê Việt Du, Ngô Thị Thanh Vân |
+| `C12` | Khả thi dữ liệu, phần cứng/Cloud, chi phí & dự phòng | C | ⚠️ Đạt có điều kiện | Tệp `01` Phần 4; `05` | Lê Việt Du, Ngô Thị Thanh Vân |
 | `C13` | `Estimate`, `Start/Target Date` trên GitHub Projects khớp PERT | D | ✅ Đạt | GitHub Projects (Task 02) | Nguyễn Thị Hằng |
 | `C14` | 5/5 thành viên tham gia ước lượng & có commit `[task03]` | D | ✅ Đạt | Lịch sử commit nhánh `nhom10-66httt2` | Nguyễn Thị Như Ý |
 | `C15` | Kỷ luật Git (không commit `main`, không sửa tệp gốc, không tệp rác) | D | ✅ Đạt | `git log`, `git status`, PR | Lê Việt Du |
 
-**Kết luận chung:** **15/15** tiêu chí đạt — bộ hồ sơ Task 03 đủ điều kiện nộp.
+**Kết luận rà soát FINAL-01, đợt 04 (28/12/2026):** 14 tiêu chí được ghi nhận đạt theo checklist Task 03, C12 đạt có điều kiện; chưa coi đây là nghiệm thu cuối kỳ. C09 dựa trên quỹ giờ kế hoạch, C13 khớp Estimate 24/24 (lịch/phụ thuộc kiểm tra ở đợt CPM), C14 có lịch sử commit ghi tên 5 thành viên nhưng các commit cũ của PM chưa liên kết GitHub author; không suy ra giờ công thực tế.
 
 ---
 
@@ -183,9 +183,9 @@ Checklist này dùng để nhóm **tự kiểm tra (Self-Audit)** toàn bộ k�
 
   - **Vị trí đối chiếu:** Tệp `01` Phần 2 (ghi chú "Nhận diện sớm"); `03` (Mục SPOF, Pair Work, Backup, quỹ giờ tự học — đã cộng vào Demand ở `02`).
 
-- [x] **C12.** Đã đánh giá tính khả thi của dữ liệu, cấu hình phần cứng/Cloud và chi phí; có phương án dự phòng miễn phí/khả thi nếu vượt hạn mức.
-  - **Phần cứng / Cloud:** 5 laptop (RAM 8–16GB) không đủ để fine-tune → chỉ dùng cho dữ liệu, unit test, tài liệu; cụm 1–2 GPU (24–80GB) cho SFT/RLVR/Ablation, bắt buộc 3B–7B + LoRA/QLoRA + gradient checkpointing; dự phòng Kaggle (~30 giờ GPU/tuần/tài khoản) và Google Colab, lưu checkpoint định kỳ lên Google Drive / HuggingFace Hub (tệp `01` mục 4.1).
-  - **Phần mềm:** 100% mã nguồn mở, 0 VNĐ bản quyền; không dùng API LLM trả phí cho lõi RLVR (tệp `01` mục 4.2).
+- [ ] **C12.** (Đạt có điều kiện: cần xác nhận GPU, pilot và quota/giấy phép; chưa nghiệm thu khả thi kỹ thuật.) Đã đánh giá tính khả thi của dữ liệu, cấu hình phần cứng/Cloud và chi phí; có phương án dự phòng miễn phí/khả thi nếu vượt hạn mức.
+  - **Phần cứng / Cloud:** 5 laptop (Core i7, RAM 16 GB, lưu trữ 512 GB/máy theo PM xác nhận; GPU/VRAM chưa kiểm kê) không được phân bổ fine-tune lõi → chỉ dùng cho dữ liệu, unit test, tài liệu; cụm 1–2 GPU (24–80GB) cho SFT/RLVR/Ablation, bắt buộc 3B–7B + LoRA/QLoRA + gradient checkpointing; dự phòng Kaggle (~30 giờ GPU/tuần/tài khoản) và Google Colab, lưu checkpoint định kỳ lên Google Drive / HuggingFace Hub (tệp `01` mục 4.1).
+  - **Phần mềm:** dự toán 0 VNĐ theo giả định giấy phép và hạn mức miễn phí phù hợp; không dùng API LLM trả phí cho lõi RLVR (tệp `01` mục 4.2).
   - **Dữ liệu:** Đã đánh giá nguồn cung dữ liệu Giải tích: bộ `MATH` không có chủ đề Calculus riêng (gần nhất là *Precalculus*), và module calculus của `DeepMind Mathematics` chủ yếu là bài đạo hàm. Vì vậy **bộ sinh SymPy (`2.3` / `REQ-03`, ≥ 3.000 mẫu) là nguồn chính** cho Tích phân, Giới hạn, Chuỗi, PTVP cấp 1; dữ liệu công khai được lọc bổ sung. Phương án dự phòng: nếu nguồn công khai sau lọc < 2.000 mẫu thì tăng tỷ trọng dữ liệu sinh, nhưng tập `test` vẫn ưu tiên bài thật để tránh đánh giá lệch.
   - **Chi phí:** Đơn giá nhân công quy đổi (PM, ML/RL, SymPy: 80.000 VNĐ/giờ; Data, QA: 70.000 VNĐ/giờ), chi phí Cloud GPU bổ sung và in ấn, dự phòng 15% (tệp `01` mục 4.3; `05`).
   - **Vị trí đối chiếu:** Tệp `01` Phần 4; `05_du_toan_chi_phi_va_ha_tang.md` (giờ GPU theo gói `4.1`, `4.2`, `4.4`, `5.2`, so với hạn mức Lab/Kaggle).
