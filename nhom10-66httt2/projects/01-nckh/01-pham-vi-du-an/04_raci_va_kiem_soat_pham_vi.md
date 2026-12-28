@@ -75,11 +75,11 @@
 | **5.1** | `REQ-19` | Xây dựng pipeline đánh giá tự động đa chỉ số (`Pass@1`, `Tool Error`, tỷ lệ timeout Sandbox) | `D4` | In-Scope | I | C | C | C | **A/R** | I | Script đánh giá xuất JSON/CSV một lệnh |
 | **5.2** | `REQ-20` | Thực nghiệm Ablation Study (5 cấu hình đối chứng RL & SymPy) | `D4` | In-Scope | C | I | C | R | **A/R** | C | Bảng số liệu định lượng (`Pass@1` tăng +10–15%) |
 | **5.3** | `REQ-21` | Phân tích định tính lỗi và nghiên cứu tình huống (Error & Case Analysis) | `D4` | In-Scope | C | R | R | R | **A/R** | I | Phân loại lỗi & bộ ví dụ đối chiếu trước/sau RL |
-| **6.1** | `REQ-22` | Đảm bảo khả năng tái lập và theo dõi thực nghiệm (Config, Seed, Log) | `D5` | In-Scope | **A** | R | R | R | R | I | File YAML/JSON, `requirements.txt`, log W&B/TB |
+| **6.1** | `REQ-22` | Đảm bảo khả năng tái lập và theo dõi thực nghiệm (Config, Seed, Log) | `D5` | In-Scope | **A/R** | R | R | R | R | I | File YAML/JSON, `requirements.txt`, log W&B/TB |
 | **6.2** | `REQ-23` | Xây dựng giao diện Web Demo tương tác (Gradio / Streamlit) | — | Dự phòng / Mở rộng | C | I | C | C | **A/R** | I | Web Demo hiển thị LaTeX/KaTeX & lời gọi SymPy |
 | **6.3** | `REQ-24` | Đóng gói dịch vụ REST API (FastAPI + Docker) | — | Ngoài phạm vi *(CR)* | **A** | — | C | I | C | — | *Chỉ thực hiện nếu Web Demo xong sớm và có CR* |
 | **6.4** | `REQ-25` | Xây dựng nền tảng SaaS đa người dùng, phân quyền và thanh toán | — | Ngoài phạm vi *(Won't)* | **A** | — | — | — | C | I | *Loại trừ theo mục 2.3 của `02_tuyen_bo_pham_vi.md`* |
-| **7.1** | `REQ-26` | Soạn thảo tài liệu kỹ thuật và hướng dẫn sử dụng mã nguồn | `D5` | In-Scope | **A** | R | R | R | R | I | `README.md`, sơ đồ kiến trúc & hướng dẫn chạy |
+| **7.1** | `REQ-26` | Soạn thảo tài liệu kỹ thuật và hướng dẫn sử dụng mã nguồn | `D5` | In-Scope | **A/R** | R | R | R | R | I | `README.md`, sơ đồ kiến trúc & hướng dẫn chạy |
 | **7.2** | `REQ-27` | Hoàn thiện báo cáo khoa học tổng kết và Slide bảo vệ đồ án | `D5`, `D6` | In-Scope | **A/R** | R | R | R | R | C | Báo cáo tổng kết (PDF/MD) & Slide thuyết trình |
 
 > **Ghi chú ký hiệu trạng thái:**
@@ -87,7 +87,7 @@
 > - **Dự phòng / Mở rộng:** Hạng mục có giá trị gia tăng (`REQ-04`, `REQ-17`, `REQ-23`), chỉ triển khai sau Mốc 2 khi đáp ứng điều kiện tại Scope Statement và CR Mức 2 được duyệt.
 > - **Ngoài phạm vi (`CR` / `Won't`):** Không thực hiện trong baseline hiện tại; nhóm `CR` chỉ xem xét theo đúng cấp ở Phần 4; nhóm `Won't` không triển khai trong kỳ dự án.
 
-**Đối chiếu phân công khởi tạo:** Assignee chính trên [Issue #1](https://github.com/nhuy3011/project-qldacnttt/issues/1) là Vân (`1.1`), [Issue #2](https://github.com/nhuy3011/project-qldacnttt/issues/2) là Du (`1.2`), [Issue #3](https://github.com/nhuy3011/project-qldacnttt/issues/3) là Diệu (`1.3`), [Issue #4](https://github.com/nhuy3011/project-qldacnttt/issues/4) là Hằng (`1.4`). Các Assignee chính này được ghi là `R`; PM giữ `A` cho cả 4 gói. Các `R` phối hợp đã có được giữ nguyên. Việc gán Issue không tự xác nhận mức đóng góp thực tế.
+**Đối chiếu phân công khởi tạo:** Assignee chính trên [Issue #1](https://github.com/nhuy3011/project-qldacnttt/issues/1) là Vân (`1.1`), [Issue #2](https://github.com/nhuy3011/project-qldacnttt/issues/2) là Du (`1.2`), [Issue #3](https://github.com/nhuy3011/project-qldacnttt/issues/3) là Diệu (`1.3`), [Issue #4](https://github.com/nhuy3011/project-qldacnttt/issues/4) là Hằng (`1.4`). Các Assignee chính này được ghi là `R`; PM giữ `A` cho cả 4 gói. Các `R` phối hợp đã có được giữ nguyên. PM cũng là Assignee chính của [Issue #21](https://github.com/nhuy3011/project-qldacnttt/issues/21) (`6.1`) và [Issue #23](https://github.com/nhuy3011/project-qldacnttt/issues/23) (`7.1`), nên ghi `A/R` tại hai gói này. Việc gán Issue không tự xác nhận mức đóng góp thực tế.
 
 ### 2.2. Bảng tổng hợp phân bổ tải trách nhiệm theo thành viên (Scope Load Balance)
 
@@ -95,7 +95,7 @@ Thống kê trên **24 gói công việc In-Scope & Dự phòng/Mở rộng** (l
 
 | Thành viên (Vai trò) | Số lần giữ `A` | Số lần giữ `R` (bao gồm `A/R`) | Số lần tham vấn (`C`) | Trọng tâm trách nhiệm chính |
 | :--- | :---: | :---: | :---: | :--- |
-| **Nguyễn Thị Như Ý** (`PM`) | 7 | 2 | 9 | Quản trị phạm vi, tái lập, tài liệu tổng hợp, báo cáo & slide (`D5`, `D6`) |
+| **Nguyễn Thị Như Ý** (`PM`) | 7 | 4 | 9 | Quản trị phạm vi, tái lập, tài liệu tổng hợp, báo cáo & slide (`D5`, `D6`) |
 | **Ngô Thị Thanh Vân** (`Data`) | 4 | 10 | 6 | Thu thập dữ liệu Giải tích, chuẩn hóa LaTeX & bộ sinh SymPy (`D1`) |
 | **Lê Việt Du** (`SymPy`) | 4 | 14 | 8 | Parser $\text{LaTeX} \leftrightarrow \text{SymPy}$, Verifier, Tool-use & Sandbox (`D2`) |
 | **Nguyễn Thị Diệu** (`ML/RL`) | 5 | 12 | 11 | Baseline LLM, Cold-start SFT, Reward Function & RLVR (`D3`) |
@@ -223,4 +223,4 @@ Khi đánh giá một Change Request (CR), nhóm bắt buộc phân tích đủ 
 
 > `CR-001` ở mục 4.4 chỉ là ví dụ minh họa, không phải CR đã được duyệt. `CR-01` / #25 là tình huống mô phỏng đã thực hiện trên GitHub.
 
-**Hiệu chỉnh hồ sơ (28/12/2026, [FINAL-01 / #26](https://github.com/nhuy3011/project-qldacnttt/issues/26)):** Đối chiếu mã WBS/REQ, phân loại phạm vi, vai trò R của Issue #1/#2, bộ đếm RACI và cổng mốc. Đây là hiệu chỉnh tính nhất quán của tài liệu; không kích hoạt gói dự phòng, không thêm/bớt gói, không thay đổi KPI, người giữ A hay lịch baseline gốc. PM kiểm tra khi nghiệm thu FINAL-01.
+**Hiệu chỉnh hồ sơ (28/12/2026, [FINAL-01 / #26](https://github.com/nhuy3011/project-qldacnttt/issues/26)):** Đối chiếu mã WBS/REQ, phân loại phạm vi, vai trò R của Issue #1/#2 và A/R của #21/#23, bộ đếm RACI và cổng mốc. Đây là hiệu chỉnh tính nhất quán của tài liệu; không kích hoạt gói dự phòng, không thêm/bớt gói, không thay đổi KPI, người giữ A hay lịch baseline gốc. PM kiểm tra khi nghiệm thu FINAL-01.
