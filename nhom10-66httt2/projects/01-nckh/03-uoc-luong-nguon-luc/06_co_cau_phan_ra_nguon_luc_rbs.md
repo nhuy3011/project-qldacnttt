@@ -42,7 +42,7 @@ flowchart TD
 | Mã RBS | Nhóm nguồn lực | Chỉ tiêu chính | Đầu mối quản lý đề xuất |
 | :---: | :--- | :--- | :--- |
 | 1 | Nhân lực | 5 thành viên, 630 giờ khả dụng, 500 giờ cơ sở | Ý |
-| 2 | Hạ tầng và thiết bị | 5 laptop; 120 GPU-hours nhu cầu; lưu trữ 50–100 GB | Diệu (GPU), Vân (dữ liệu) |
+| 2 | Hạ tầng và thiết bị | 5 laptop Core i7, RAM 16 GB, lưu trữ 512 GB/máy; 120 GPU-hours nhu cầu; lưu trữ 50–100 GB | Diệu (GPU), Vân (dữ liệu) |
 | 3 | Phần mềm, API và dữ liệu | Công cụ miễn phí/phù hợp giấy phép; mô hình 3B–7B; dữ liệu Giải tích | Du, Diệu, Vân, Hằng |
 | 4 | Ngân sách và dự phòng | Tiền mặt 920.000 VNĐ; chi phí kinh tế 44.643.000 VNĐ | Ý |
 
@@ -127,7 +127,7 @@ Tổng quỹ xử lý SPOF là 13 h (Du 5.5 h, Vân 2.5 h, Diệu 2.5 h, Hằng 
 
 | Mã RBS | Tài nguyên | Quy mô/cấu hình kế hoạch | Mục đích | Trạng thái và đầu mối |
 | :---: | :--- | :--- | :--- | :--- |
-| 2.1 | Laptop cá nhân | 5 máy; CPU đa nhân, RAM mục tiêu 8–16 GB, SSD mục tiêu ≥ 256 GB; GPU/VRAM kiểm kê theo từng máy | Code, dữ liệu, Unit Test, tài liệu; không bố trí fine-tune LLM lõi trên máy cá nhân | Tận dụng máy sẵn có; cấu hình chưa kiểm kê — cả nhóm |
+| 2.1 | Laptop cá nhân | 5 máy, mỗi máy Intel Core i7, RAM 16 GB, dung lượng lưu trữ 512 GB theo xác nhận của PM; mã CPU, loại ổ, GPU/VRAM chưa kiểm kê | Code, dữ liệu, Unit Test, tài liệu; không bố trí fine-tune LLM lõi trên máy cá nhân | Tận dụng máy sẵn có; chi phí mua mới 0 VNĐ; kiểm kê chi tiết — cả nhóm |
 | 2.2.1 | GPU Lab/Server | Mục tiêu 1–2 GPU, VRAM 24–80 GB/GPU tùy tài nguyên, ưu tiên đáp ứng nhu cầu 120 GPU-hours | Baseline, SFT, RLVR, Ablation | Chưa xác nhận cấp phát/lịch GPU — Diệu |
 | 2.2.2 | Kaggle Notebooks | Giả định kế hoạch tối đa 30 GPU-hours/tuần/tài khoản, loại GPU theo phiên | Chạy thử và bù thiếu GPU | Quota động, cần kiểm tra — Diệu |
 | 2.2.3 | Google Colab Free | GPU, VRAM, thời lượng phiên, quota theo cấp phát thực tế | Kiểm tra pipeline, batch nhỏ | Không bảo đảm cấp GPU — Diệu, Du |
@@ -135,7 +135,7 @@ Tổng quỹ xử lý SPOF là 13 h (Du 5.5 h, Vân 2.5 h, Diệu 2.5 h, Hằng 
 | 2.3.1 | Google Drive/Hugging Face Hub, lưu trữ Lab | Nhu cầu tổng 50–100 GB cho dữ liệu, model cache, adapter, checkpoint và log | Lưu trữ, sao lưu, tái lập | Nhu cầu ước lượng, không phải quota miễn phí được cấp — Vân, Diệu |
 | 2.3.2 | Quản trị dữ liệu hướng tệp | JSON/JSONL, CSV/Parquet, YAML, .safetensors; GitHub cho code/config; W&B/TensorBoard cho log | Quản lý phiên bản, dữ liệu, kết quả nghiên cứu | Không triển khai DBMS quan hệ hay SaaS đa người dùng trong lõi — Vân, Ý |
 
-CPU, RAM, GPU/VRAM của từng máy phải được kiểm kê trước khi triển khai. Dung lượng lưu trữ 50–100 GB là tổng nhu cầu dự kiến, có thể phân bổ giữa lưu trữ cục bộ/Lab và cloud; không mặc định một tài khoản miễn phí có đủ dung lượng.
+PM đã xác nhận cả 5 laptop Core i7, RAM 16 GB, lưu trữ 512 GB/máy. Cần kiểm kê thêm mã CPU, loại ổ, dung lượng trống và GPU/VRAM từng máy; không mặc định đủ khả năng fine-tune. Dung lượng lưu trữ 50–100 GB là tổng nhu cầu dự kiến, có thể phân bổ giữa lưu trữ cục bộ/Lab và cloud; không mặc định một tài khoản miễn phí có đủ dung lượng.
 
 ### 4.2. Nhu cầu GPU theo WBS (kế thừa tệp 05)
 
@@ -226,7 +226,7 @@ Dung lượng trong bảng là **ước lượng lập kế hoạch**, chưa ph�
 | **Tổng tiền mặt (4.3.2: dự phòng 120.000)** | **800.000** | **120.000** | **920.000** |
 | **Tổng chi phí kinh tế** | **38.820.000** | **5.823.000** | **44.643.000** |
 
-- Ngân sách tiền mặt chính thức theo đường cơ sở tệp 05 là **920.000 VNĐ**, không bao gồm nhân công quy đổi.
+- Ngân sách tiền mặt kế hoạch **Task 03** theo tệp 05 là **920.000 VNĐ**, không bao gồm nhân công quy đổi. BAC cuối kỳ theo đề CSE392 khác đơn giá/tỷ lệ dự phòng: 110.880.000 VNĐ (500 h × 200.000 VNĐ/h + 800.000 VNĐ, cộng 10%); xem tệp FINAL-03 và mục 6.4 tệp 05. Không cộng hai ngân sách.
 - 600.000 VNĐ thuê Cloud là khoản chi có điều kiện đã nằm trong chi phí trực tiếp cơ sở; chỉ phát sinh nếu thiếu GPU miễn phí. Khoản dự phòng 15% tách riêng, không cộng lại lần nữa khi tổng hợp.
 - Dự phòng nhân công 75 h và chi phí quy đổi 5.703.000 VNĐ tương ứng giả định tỷ lệ 15% trên cơ cấu đơn giá hiện tại; phải tính lại nếu phân bổ dự phòng thực tế khác cơ cấu này.
 - PM theo dõi chi thực tế, dự kiến chi đến hoàn thành và phần dự phòng còn lại; phát sinh vượt hạn mức/ảnh hưởng phạm vi phải trình Change Request.
