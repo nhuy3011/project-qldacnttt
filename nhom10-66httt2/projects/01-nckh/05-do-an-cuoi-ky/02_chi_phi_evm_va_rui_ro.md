@@ -350,3 +350,70 @@ print("All smoke assertions passed; not project evaluation.")
 ```
 
 Kết quả cuối: `All smoke assertions passed; not project evaluation.` Khi dùng trên hiện vật thật cần bổ sung đọc file an toàn, kiểm đáp án/parse và phát hiện biến thể, dùng SHA-256 của tệp test và Verifier thực, kiểm log lỗi/timeout; chỉ sau đó mới đánh giá gate.
+
+
+### 6.7. Cập nhật đợt 2 ngày 28/12/2026 – bộ kiểm tra hiện vật và đối chiếu baseline
+
+**Thay đổi tiến độ do PM:** khi đối chiếu Issue #34 (trường Target Date và timeline), PM đã cập nhật hạn từ 09/01/2027 thành **11/01/2027**; M_FINAL hiện có due date 14/01/2027. Giữ Start Date 28/12/2026, assignee @Thanhvan1109206 và nhãn risk:high. Các mốc 29–31/12 và 01–05/01 ở mục 6.4 vẫn là kế hoạch kiểm soát; cửa sổ đối chiếu cuối cùng được kéo đến 11/01 theo Target Date mới, không tự ý thay đổi lịch thực nghiệm NCKH M2/M3 hoặc xác nhận lịch bảo vệ chính thức.
+
+#### 6.7.1. Đối soát yêu cầu và hiện vật
+
+Đọc lại Scope Statement Task 01, mục D1/D2/D4/D5, Issue #34 và các Issue #5–#7, #9/#10/#12, #18/#19/#21, nhật ký PM #26; so sánh với Risk Register R02/R04/R05 ở mục 4. Nguồn phạm vi: [02_tuyen_bo_pham_vi.md](../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md), [bảng WBS](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md), [RACI](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md), [PM #26](https://github.com/nhuy3011/project-qldacnttt/issues/26). PM đã đối chiếu WBS/RACI nhưng baseline tổng thể chưa được nghiệm thu; không thay đổi BAC/PV hay phạm vi.
+
+| Nguồn/tiêu chí | Phương pháp triển khai mới | Kết quả/căn cứ hiện tại | Trách nhiệm thực hiện tiếp |
+|---|---|---|---|
+| R02, #29/#34 | Giữ P=4, I=5, P×I=20; trigger, phòng ngừa, ứng phó và dự phòng 1.800.000 đ như 4.3/6.2/6.4 | Đúng Risk Register; chưa có chứng cứ giảm rủi ro; không ghi AC/dùng dự phòng giả | Vân theo dõi; PM duyệt CR nếu kích hoạt |
+| D1 #5/#6/#7 | Đọc JSONL, kiểm tối thiểu 2.000 mẫu chuẩn hóa, ít nhất 3.000 mẫu generator có log parse/đáp án hợp lệ; 4 nhóm chủ đề, train/val/test, dạng boxed; parse >95% (95% không đạt), test 100%; phát hiện ID/bài trùng, nhóm/nguồn trùng chéo và generator lẫn test | Bộ kiểm tra đã chạy ca đối chứng; thiếu dataset, generator, parse/answer log và manifest thực; chưa có kết luận D1 | Vân chuẩn bị hiện vật; Du phối hợp parse/kiểm đáp án; Hằng review leakage |
+| D2 #9/#10/#12 | Đối chiếu log đủ ca tương đương, không tương đương, số học, biểu thức lỗi, miền/điểm kỳ dị, nguyên hàm; soát log sandbox giới hạn thời gian 2–5s, lỗi cú pháp, chặn file/OS/mạng, giới hạn bộ nhớ | Đã chạy 10 ca toán mẫu ở 6.3 và kiểm thử bộ đọc log; không chạy Verifier/sandbox của nhóm nên không kết luận đạt | Du cung cấp commit, test cases, log gốc và QA review |
+| D4 #18/#19 | Soát đủ 5 cấu hình Baseline/SFT/RL không tool/2 biến thể RLVR+SymPy; đúng test file SHA-256, ID/đáp án test khóa, cùng phiên bản Verifier/điều kiện generation, đủ cặp config-ID, cờ lỗi/timeout; chỉ sinh bảng KPI nếu mọi kiểm tra cấu trúc qua | Test checker phát hiện thiếu cặp, cặp trùng, test hash sai, điều kiện đánh giá khác; chưa có bản ghi benchmark thật | Hằng xuất log và QA; Diệu cung cấp config/seed/model; Vân kiểm test |
+| D5 #21 | Kiểm SHA-256 từng tệp, source commit, version parser/Verifier/generator/sandbox/eval, config, seed, nguồn dữ liệu, log URI, reviewer và lệnh tái lập | Kiểm thử phát hiện thay đổi byte không khớp manifest/JSON lỗi. Chưa có log gốc, chưa xác nhận provenance hoặc tái lập thực nghiệm | PM/QA đối soát minh chứng gốc và phiên bản |
+
+**Kiểm kê lại trước khi thêm công cụ:** tại HEAD [392a70a](https://github.com/nhuy3011/project-qldacnttt/commit/392a70ab2ea5d2df2097a2a5e0880fcf1bef6823), tree recursive không bị cắt, không thấy file dữ liệu/Verifier/log benchmark. Repository GitHub Actions artifacts trả về 0, Releases trả về rỗng; các Issue phụ thuộc #5/#6/#7/#9/#10/#12/#18/#19/#20/#21 đều mở và không có comment dẫn nguồn hiện vật. Kết quả này xác minh phạm vi kho/link được kiểm tra, không chứng minh ngoài GitHub không tồn tại dữ liệu. Issue #26 có cập nhật PM về đồng bộ WBS/RACI/Project chứ chưa xác nhận deliverable kỹ thuật. Không có thay đổi P/I.
+
+#### 6.7.2. Bộ kiểm tra chạy được và minh chứng thực hiện
+
+Đã commit trên nhánh nhóm với [f10f95b (Refs #34)](https://github.com/nhuy3011/project-qldacnttt/commit/f10f95b73b17b5d77f2670ed471092a8265439ed); 4 tệp hỗ trợ kiểm chứng, không thay thế 5 tài liệu Markdown chính:
+
+| Tệp | Mục đích |
+|---|---|
+| [audit_r02.py](audit_r02.py) | Kiểm tra gói hiện vật thật theo chuẩn trường đề xuất, xuất JSON với status PASS/FAIL/BLOCKED từng mục. Không thực thi biểu thức hoặc mã đầu vào. |
+| [test_audit_r02.py](test_audit_r02.py) | Tạo fixture tự động trong thư mục tạm, kiểm đường đi sạch/thiếu hiện vật và tình huống lỗi cố ý; không chứa dữ liệu nghiên cứu. |
+| [audit_r02_test.txt](audit_r02_test.txt) | Output thực của 16 ca đối chứng, chạy Python 3.12.16 ngày 28/12/2026. |
+| [audit_r02_missing.json](audit_r02_missing.json) | Output thực khi chạy với thư mục trống (không cấp artifact); status BLOCKED, 10 kiểm tra báo thiếu, metrics rỗng, exit code 2. Không phải audit dữ liệu thực. |
+
+**Kết quả đợt 2:** 16/16 kịch bản có kết quả đúng kỳ vọng: 1 gói fixture đầy đủ đạt READY_FOR_HUMAN_REVIEW; 1 gói thiếu báo BLOCKED; 14 kịch bản lỗi cố ý bị FAIL. Kiểm được schema, trùng/rò rỉ, parse đúng ngưỡng, generator lẫn test, thiếu log kiểm đáp án, test thay đổi, Verifier sai, timeout sai, benchmark thiếu/trùng/hash không đúng, config khác, SHA-256 manifest sai và JSON trùng khóa. Điều này chỉ xác nhận công cụ đọc/kiểm đối chứng hoạt động, không phải độ chính xác LLM hoặc tỷ lệ thành công của dataset/Verifier/sandbox nhóm. Fixture đầy đủ có 2.000/3.000 dòng cấu trúc giả định, không phải 2.000/3.000 câu toán hợp lệ thực sự, không dùng để báo D1 đạt.
+
+SHA-256 của mã đã chạy: audit_r02.py = `67146631f4413ca6f217569c8ab105334de9e52afdfe7f52c97db6f630b7fcb0`; test_audit_r02.py = `9e3384e5a22c669e4fb83e23cea6d4f0a899dd6c02b5dddb69469869c0a9b1d3`. Kết quả log SHA-256 = `3d7f4ed01350facfee13bc315f2fb490fe1253cb2e0669664f5f84daf921cad3`.
+
+#### 6.7.3. Hợp đồng hiện vật và hướng dẫn chạy lại
+
+Lưu bản xuất dữ liệu/log **được phép chia sẻ** trong thư mục bundle riêng; không commit dữ liệu bên thứ ba không có giấy phép, thông tin riêng tư, token hay checkpoint lớn vào kho công khai. Chuẩn dưới đây là adapter kiểm soát R02 đề xuất, không bắt nhóm đổi schema dữ liệu chính. Khi chuyển đổi, giữ file gốc, bản ánh xạ và nguồn/hash để QA truy vết; không tự điền cờ true để qua gate.
+
+| Tên trong bundle | Trường cần có (mỗi dòng JSONL là một object) |
+|---|---|
+| dataset.jsonl / generated.jsonl / test.jsonl | id, split, problem, answer, topic, source, group_id (chuỗi; answer bắt đầu bằng dạng boxed theo scope), topic dùng limit/derivative/integration/series_ode; generator chỉ train/val; test phải đúng toàn bộ bản ghi test trong dataset. |
+| parse.jsonl | corpus (dataset hoặc generated), id, parse_ok và answer_ok (Boolean lấy từ log/thẩm định thật), reason nếu một cờ false. |
+| verifier.jsonl | case_id, category, expected, actual; danh mục bắt buộc equivalent:equal, non_equivalent:different, numeric:equal, invalid:reject, domain:different, singularity:different, antiderivative:equal. |
+| sandbox.jsonl | case_id, category, expected, actual, elapsed_seconds; timeout:stopped, syntax:rejected, file/network/os:blocked, memory:limited. Phải có log thực và runtime/giới hạn bộ nhớ gốc; checker chấp nhận overhead tối đa 1s cho ca timeout (ngưỡng kiểm soát đề xuất, cần QA duyệt). |
+| benchmark.jsonl | config, id, test_hash (SHA-256 byte tệp test), correct, tool_error, timeout (Boolean); config alias baseline/sft/rl_no_tool/rl_sympy_a/rl_sympy_b. Hai alias cuối phải ánh xạ về cấu hình ML đã duyệt; mỗi cặp đúng 1 bản ghi. |
+| manifest.json | Object sha256 ánh xạ 7 filename thành SHA-256 byte gốc; sandbox_timeout_seconds (số 2–5); provenance gồm dataset_source, generator_version, parser_version, verifier_version, sandbox_version, eval_version, source_commit, reviewer, run_date, generator_seed, split_seed, reproduction_command, log_uri (chuỗi, source_commit/link minh chứng thật); configs chứa 5 alias, mỗi config object model, seed, generation, verifier_version (chuỗi; điều kiện sinh được mã hóa nhất quán, cùng verifier). |
+
+Chạy tại thư mục 05-do-an-cuoi-ky bằng Python 3.10+ (chỉ thư viện chuẩn):
+
+```bash
+python test_audit_r02.py
+python audit_r02.py /duong/dan/bundle > audit_r02_report.json
+```
+
+Exit 0 = READY_FOR_HUMAN_REVIEW (đủ kiểm tra cấu trúc, không tự nghiệm thu); exit 1 = FAIL (ghi rõ trigger, cách ly phiên bản và yêu cầu sửa/rerun); exit 2 = BLOCKED (thiếu tệp/hash; không tổng hợp metrics). Báo cáo chỉ cho số liệu Pass@1, tool-error, timeout theo tổng và chủ đề khi mọi kiểm tra cấu trúc qua; mẫu số giữ toàn bộ ID test, kể cả lỗi. Cải thiện báo cả điểm phần trăm và % tương đối, PM/QA xác nhận cách diễn giải +10–15% trước nghiệm thu. QA phải độc lập rà nguồn, đáp án/parse/near-duplicate toán học, review false-positive/negative, log sandbox, đối chiếu model output và tái chạy khi cần; checker không tự chạy pipeline và không chứng minh tương đương ngữ nghĩa hay nguồn log là thật. D1/D2/D4/D5 chỉ được kết luận đạt từ hiện vật gốc đã kiểm chứng.
+
+#### 6.7.4. Nhật ký và điểm quyết định bàn giao
+
+| Mốc rà soát | Trạng thái / hành động | Bằng chứng / quyết định |
+|---|---|---|
+| 28/12/2026 – đợt 2 | Xác minh chưa có dữ liệu/log mới trong nhánh/Actions/Releases/các issue; kiểm yêu cầu D1/D2/D4/D5, tiến độ do PM cập nhật; thử 16 ca đối chứng | Commit f10f95b, báo cáo missing và log test; giữ P=4, I=5, risk:high; không phát sinh tiền mặt, chưa duyệt CR |
+| 29–31/12 (kế hoạch) | Data và QA chuẩn bị nguồn D1, chạy audit, kiểm near-duplicate và đáp án trên dữ liệu thật | Chờ bundle thật; có lỗi thì cách ly và sửa; không dùng fixture làm minh chứng |
+| 01–05/01 (kế hoạch) | Du/QA cung cấp Verifier/sandbox log, chạy độc lập và khắc phục lỗi | Chờ artifact thật |
+| 06–11/01 (kế hoạch cập nhật) | Hằng/Diệu xác nhận benchmark, config, seed, log và frozen test; Vân đối chiếu report, báo PM blocker trước hạn | Nếu thực nghiệm NCKH chưa đến mốc và thiếu artifact, báo rõ giới hạn, đề nghị PM nghiệm thu phương án quản lý rủi ro có điều kiện; không tự xác nhận đạt KPI |
+
+**Kết luận báo PM:** phần phương án và công cụ ứng phó đã triển khai có tài liệu, commit, kiểm thử và nguồn đối chiếu rõ. Điều kiện kiểm tra thực tế D1/D2/D4 chưa hoàn thành do thiếu hiện vật; giữ #34 In Progress, không đánh dấu các mục nghiệm thu chưa đáp ứng hoặc chuyển Done. Đề nghị PM xác nhận nơi lưu các hiện vật và phân công owner bàn giao; nếu PM xác nhận phạm vi BTL chỉ nghiệm thu hồ sơ quản trị rủi ro, được đưa hồ sơ qua In Review với blocker được ghi công khai, không ghi số liệu thực nghiệm giả.
