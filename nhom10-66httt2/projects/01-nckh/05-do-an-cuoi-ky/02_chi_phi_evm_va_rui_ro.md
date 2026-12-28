@@ -206,10 +206,10 @@ Chỉ sử dụng quỹ theo trigger và CR đã duyệt; phần tiền mặt d�
 | D1a – độ đủ/đúng | Tối thiểu 2.000 mẫu chuẩn hóa (mục tiêu 2.000–5.000+); generator ≥3.000 mẫu hợp lệ; thống kê theo giới hạn, đạo hàm, tích phân, chuỗi/ODE theo phạm vi; trường bắt buộc không rỗng; parse toàn tập >95%, test 100% | Thiếu mẫu, sai nhãn, parse ≤95% hoặc test <100%: cách ly lô, sửa schema/đáp án, sinh bù, kiểm lại toàn bộ | Vân, #5/#6/#7; Du hỗ trợ | Manifest, số lượng từng nguồn/chủ đề/split, schema, log parse/reject và cách xử lý |
 | D1b – chống leakage | ID duy nhất; chuẩn hóa Unicode/NFC, khoảng trắng, biểu thức toán; SHA-256 nội dung; nhóm chung nguồn/template phải cùng split; không để bài hoặc biến thể tương đương train/val/test trùng; khóa test và split seed trước huấn luyện. Trùng chéo = 0 | Có ≥1 trùng hoặc nhóm lẫn split: tạm dừng train/eval, phân nhóm và chia lại, tạo hash mới, chạy lại mọi cấu hình bị ảnh hưởng; không chỉ xóa dự đoán xấu | Vân, #7; QA kiểm tra chéo | Báo cáo exact/near-duplicate, danh sách record cách ly, hash từng split, seed và version |
 | D2 – Verifier | Chạy unit test đúng/sai, dạng tương đương, miền xác định, điểm kỳ dị, hằng số tích phân; phải đạt toàn bộ tiêu chí đã duyệt. Sandbox timeout 2–5 giây theo cấu hình; chặn file/OS/network; không thực thi biểu thức không tin cậy trực tiếp | Bất kỳ false positive/negative, timeout ngoài kiểm soát hay truy cập không phép: khóa verifier/reward, tái kiểm thử regression, dùng phiên bản đã kiểm chứng | Du, #9/#10/#12; Vân cung cấp ca dữ liệu | Phiên bản Verifier/commit, test cases và log PASS/FAIL, cấu hình sandbox/timeout |
-| D4 – benchmark công bằng | 5 cấu hình theo scope D4: baseline, SFT, RLVR, tool-use và ablation theo đặc tả; tất cả dùng cùng danh sách ID và SHA-256 test, Verifier và điều kiện chấm đã khóa; seed/config rõ ràng; mỗi cấu hình có đúng 1 bản ghi trên mỗi ID, kể cả lỗi/timeout | Thiếu cấu hình, missing/duplicate ID, khác test hash/version, hoặc KPI không đạt: dừng công bố, chấm lại tất cả cấu hình liên quan, ghi nhận hạn chế; không bỏ mẫu khó | Hằng QA/Eval, #18–#20; Diệu ML #13–#16; Vân kiểm tra test | Bảng JSON/CSV dự đoán, hash, logs, script chấm, bảng KPI theo cấu hình |
+| D4 – benchmark công bằng | 5 cấu hình theo scope D4: Baseline, SFT, RL không tool, hai biến thể RLVR + SymPy (theo Task 01; tên/phiên bản biến thể phải được ML/QA khóa); tất cả dùng cùng danh sách ID và SHA-256 test, Verifier và điều kiện chấm đã khóa; seed/config rõ ràng; mỗi cấu hình có đúng 1 bản ghi trên mỗi ID, kể cả lỗi/timeout | Thiếu cấu hình, missing/duplicate ID, khác test hash/version, hoặc KPI không đạt: dừng công bố, chấm lại tất cả cấu hình liên quan, ghi nhận hạn chế; không bỏ mẫu khó | Hằng QA/Eval, #18–#20; Diệu ML #13–#16; Vân kiểm tra test | Bảng JSON/CSV dự đoán, hash, logs, script chấm, bảng KPI theo cấu hình |
 | D5 – tái lập | Lưu manifest, phiên bản model, tokenizer, Verifier, dependency, seed, tham số generation, config, log và commit; review chéo trước khi báo cáo | Thiếu hiện vật hoặc không lặp lại được: giữ kết quả ở trạng thái chưa xác minh, phục hồi phiên bản và rerun; báo PM | PM và QA, #21 | README chạy lại, manifest SHA-256, link commit/log, checklist review |
 
-**Quy ước benchmark:** N = số ID trong test đông cứng; Pass@1 = số lời giải đúng lần đầu/N × 100; tool error rate = số bài gặp lỗi tool/N × 100; sandbox timeout rate = số bài gặp timeout/N × 100. Lỗi/timeout không được loại khỏi mẫu số. Với mục tiêu cải thiện 10–15% so với baseline trong Task 01, báo cáo cả chênh lệch điểm phần trăm và cải thiện tương đối = (Pass@1 mới − Pass@1 baseline)/Pass@1 baseline × 100 khi baseline >0; nếu bằng 0, chỉ báo chênh lệch điểm phần trăm. PM/QA xác nhận cách diễn giải KPI trước khi nghiệm thu. Không ghi giá trị KPI khi chưa chạy đủ benchmark.
+**Quy ước benchmark:** N = số ID trong test đã khóa; Pass@1 = số lời giải đúng lần đầu/N × 100; tool error rate = số bài gặp lỗi tool/N × 100; sandbox timeout rate = số bài gặp timeout/N × 100. Lỗi/timeout không được loại khỏi mẫu số. Với mục tiêu cải thiện 10–15% so với baseline trong Task 01, báo cáo cả chênh lệch điểm phần trăm và cải thiện tương đối = (Pass@1 mới − Pass@1 baseline)/Pass@1 baseline × 100 khi baseline >0; nếu bằng 0, chỉ báo chênh lệch điểm phần trăm. PM/QA xác nhận cách diễn giải KPI trước khi nghiệm thu. Không ghi giá trị KPI khi chưa chạy đủ benchmark.
 
 ### 6.3. Kiểm thử khói phương pháp kiểm soát – thực hiện ngày 28/12/2026
 
@@ -257,3 +257,96 @@ Phương pháp lặp lại khi có dữ liệu thật:
 - [ ] QA/PM review chứng cứ, xác nhận mức rủi ro còn lại; chuyển In Review khi đủ minh chứng hoặc PM đồng ý nghiệm thu phương án quản trị với blocker công khai. Chỉ PM được chốt Done/đóng issue.
 
 **Trạng thái ngày 28/12/2026:** Đã có kế hoạch kiểm soát và minh chứng kiểm thử khói; #34 vẫn In Progress vì chưa có chứng cứ thực tế đáp ứng điều kiện nghiệm thu. Đề nghị PM xác nhận nơi lưu dữ liệu/log hiện có và điều phối các owner kỹ thuật, không kết luận dự án thực nghiệm đã hoàn thành.
+
+
+### 6.6. Mã kiểm thử khói có thể chạy lại
+
+Mã dưới đây đúng với các ca kiểm thử độc lập ở 6.3. Lưu thành `audit_r02_smoke.py` với UTF-8 và LF, cài SymPy 1.14.0, chạy `python audit_r02_smoke.py`. SHA-256 của script đã chạy: `c0fafc62c199d59a76268cf99bd297ac9d3b8237459cbcac137e797515b26959`. Các trường answer và correct của fixture chỉ dùng để kiểm tra cấu trúc, không phải đáp án hoặc dự đoán đã được thẩm định; hai biến thể RLVR + SymPy A/B là ID mẫu, không định nghĩa thêm cấu hình nghiên cứu. Script không nhận dữ liệu ngoài, không thay thế Verifier/sandbox thực.
+
+```python
+from collections import Counter, defaultdict
+import hashlib, json, unicodedata
+import sympy as sp
+from sympy.calculus.util import continuous_domain
+
+def fingerprint(s):
+    s = " ".join(unicodedata.normalize("NFC", s).split())
+    return hashlib.sha256(s.encode("utf-8")).hexdigest()
+
+def audit_split(rows):
+    ids = Counter()
+    keys = defaultdict(list)
+    groups = defaultdict(set)
+    bad = []
+    for i, r in enumerate(rows):
+        fields = ("id", "split", "problem", "answer", "topic", "source", "group_id")
+        if any(not isinstance(r.get(k), str) or not r[k].strip() for k in fields) or r["split"] not in ("train","val","test"):
+            bad.append(i)
+            continue
+        ids[r["id"]] += 1
+        keys[fingerprint(r["problem"])].append(r["split"])
+        groups[r["group_id"]].add(r["split"])
+    return {"malformed":len(bad),
+            "duplicate_ids":sum(n > 1 for n in ids.values()),
+            "duplicate_problem_keys":sum(len(v)>1 for v in keys.values()),
+            "cross_split_problem_keys":sum(len(set(v))>1 for v in keys.values()),
+            "cross_split_group_ids":sum(len(v)>1 for v in groups.values())}
+
+def check_benchmark(rows, frozen_ids, configs, test_hash):
+    frozen_ids = set(frozen_ids)
+    counts = Counter((r["config"], r["id"]) for r in rows)
+    expected = {(c, i) for c in configs for i in frozen_ids}
+    valid = all(isinstance(r.get("correct"), bool) and r.get("test_hash") == test_hash for r in rows)
+    good = bool(expected) and valid and set(counts)==expected and all(n==1 for n in counts.values())
+    return {"valid":good, "missing":len(expected-set(counts)),
+            "extra":len(set(counts)-expected), "duplicates":sum(n>1 for n in counts.values())}
+
+# Fixtures deliberately constructed for smoke testing, not project data.
+base = dict(answer="1",topic="derivative",source="fixture")
+good_rows = [dict(base,id="a",split="train",problem="d/dx x",group_id="g1"),
+             dict(base,id="b",split="val",problem="d/dx x^2",group_id="g2"),
+             dict(base,id="c",split="test",problem="d/dx x^3",group_id="g3")]
+good_report = audit_split(good_rows)
+bad_rows = good_rows + [dict(base,id="d",split="test",problem="d/dx   x",group_id="g1"),
+                       dict(base,id="e",split="train",problem="different",group_id="g3")]
+bad_report = audit_split(bad_rows)
+assert not any(good_report.values())
+assert bad_report["cross_split_problem_keys"]==1 and bad_report["cross_split_group_ids"]==2
+assert audit_split(good_rows+[{"id":"broken"}])["malformed"]==1
+print("Data clean fixture:",json.dumps(good_report,sort_keys=True))
+print("Data leak fixture:",json.dumps(bad_report,sort_keys=True))
+print("Malformed fixture: caught")
+
+# Reference cases from trusted expressions, not the upstream parser/Verifier.
+x=sp.symbols("x", real=True)
+a=(x*x-1)/(x-1); b=x+1
+tests=[
+ ("equivalent rational",sp.simplify(x/2-sp.Rational(1,2)*x)==0),
+ ("non-equivalent",sp.simplify(x+1-x-2)!=0),
+ ("derivative",sp.diff(x**3,x)==3*x**2),
+ ("definite integral",sp.integrate(x,(x,0,2))==2),
+ ("antiderivative +C",sp.diff(x**3/3+7,x)==x**2),
+ ("wrong antiderivative",sp.diff(x**3/2,x)!=x**2),
+ ("limit",sp.limit(sp.sin(x)/x,x,0)==1),
+ ("sqrt domain",sp.sqrt(x**2)==sp.Abs(x)),
+ ("removable singularity",sp.simplify(a-b)==0 and continuous_domain(a,x,sp.S.Reals)!=continuous_domain(b,x,sp.S.Reals)),
+ ("Taylor coefficients",sp.series(sp.exp(x),x,0,3).removeO()==1+x+x**2/2),
+]
+print("SymPy version:",sp.__version__)
+for n,ok in tests: print(n, "PASS" if ok else "FAIL")
+assert all(ok for _,ok in tests)
+
+frozen=["t1","t2"]; configs=["baseline","sft","rl_no_tool","rl_sympy_a","rl_sympy_b"]
+h=hashlib.sha256("\n".join(frozen).encode()).hexdigest()
+rows=[{"config":c,"id":i,"correct":True,"test_hash":h} for c in configs for i in frozen]
+assert check_benchmark(rows,frozen,configs,h)["valid"]
+assert not check_benchmark(rows[:-1],frozen,configs,h)["valid"]
+assert not check_benchmark(rows+[rows[0]],frozen,configs,h)["valid"]
+assert not check_benchmark([dict(rows[0],test_hash="wrong")]+rows[1:],frozen,configs,h)["valid"]
+print("Benchmark clean fixture:",json.dumps(check_benchmark(rows,frozen,configs,h),sort_keys=True))
+print("Benchmark missing fixture:",json.dumps(check_benchmark(rows[:-1],frozen,configs,h),sort_keys=True))
+print("Benchmark duplicate/hash mismatch: caught")
+print("All smoke assertions passed; not project evaluation.")
+```
+
+Kết quả cuối: `All smoke assertions passed; not project evaluation.` Khi dùng trên hiện vật thật cần bổ sung đọc file an toàn, kiểm đáp án/parse và phát hiện biến thể, dùng SHA-256 của tệp test và Verifier thực, kiểm log lỗi/timeout; chỉ sau đó mới đánh giá gate.
