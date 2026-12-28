@@ -176,3 +176,84 @@ Chỉ sử dụng quỹ theo trigger và CR đã duyệt; phần tiền mặt d�
 | F10/F11/F12 | Commit [final] với Refs #29 trên nhánh nhóm, để PM kiểm tra; Board/Roadmap cuối kỳ do nhóm chốt từ dữ liệu live trước bảo vệ, không dùng ảnh cũ hay tự nhận Done |
 
 **Bàn giao:** Đề nghị PM kiểm duyệt BAC và quy ước phân kỳ; thành viên phụ trách hồ sơ mời thầu dùng BAC đã được PM chốt. Các số liệu EV/AC chỉ dùng để minh họa bài toán EVM, không chuyển thành số liệu Plan–Actual. Phần đánh giá rủi ro dữ liệu và benchmark triển khai theo #34, bổ sung minh chứng khi có artifact thật.
+
+
+---
+
+## 6. Kế hoạch ứng phó R02 – rủi ro dữ liệu và độ tin cậy benchmark (FINAL-09 #34)
+
+- **Issue:** [#34](https://github.com/nhuy3011/project-qldacnttt/issues/34), milestone M_FINAL, nhãn risk:high; owner Ngô Thị Thanh Vân (Data).
+- **Ngày cập nhật:** 28/12/2026. R02: P = 4, I = 5, 20/25 (Cao); chiến lược Mitigate. Giữ điểm rủi ro cho tới khi có minh chứng thực tế và PM đồng ý giảm mức.
+- **Mục tiêu:** bảo đảm kết quả nghiên cứu dựa trên dữ liệu sạch, Verifier đúng và benchmark có thể lặp lại. Không thay đổi phạm vi đã thống nhất ở Task 01–04; không coi kết quả chạy thử mẫu là KPI của mô hình.
+
+### 6.1. Kiểm tra hiện trạng và điểm nghẽn
+
+Đã rà soát nhánh nhóm trên GitHub ngày 28/12/2026, sau commit F03/F04 [a6eaa94](https://github.com/nhuy3011/project-qldacnttt/commit/a6eaa94da988c467e6bc137024139a14dd3515cf). Tree ID c2b6b616e7af5c6b7baba85ab7d410c91ad42572 trả về đầy đủ 30 blob: 22 Markdown, 6 PNG, 1 gitkeep, 1 gitignore. Chưa tìm thấy tệp dữ liệu CSV/JSON/JSONL/Parquet, mã Python/notebook Verifier, log hoặc đầu ra benchmark trên nhánh được kiểm tra. Điều này chỉ phản ánh bằng chứng truy cập được trong kho, không kết luận nhóm chưa làm ngoài kho. Các issue kỹ thuật D1 (#5–#7), D2 (#9/#10/#12), ML (#13–#16), D4/D5 (#18–#21) vẫn mở tại thời điểm rà soát.
+
+| Hạng mục | Bằng chứng hiện có | Bằng chứng còn thiếu | Trạng thái thực tế |
+|---|---|---|---|
+| D1 – dữ liệu chuẩn hóa và split | Phạm vi, WBS/PERT, lịch Task 01–04; tiêu chí nghiệm thu | Dataset version, số mẫu, manifest, thống kê parse, đối soát chống leakage | Chưa xác minh |
+| D2 – SymPy Verifier | Phạm vi, tiêu chí unit test và sandbox | Mã đúng phiên bản dự án, test log, timeout/sandbox evidence | Chưa xác minh |
+| D4 – đánh giá | Kế hoạch 5 cấu hình, KPI Pass@1 và lỗi tool/timeout | Test ID/hash, seed/config, dự đoán, log chấm trên cùng test, bảng KPI | Chưa xác minh |
+| D5 – tái lập | Yêu cầu nghiệm thu tài liệu và cấu hình | Commit, manifest SHA-256, phiên bản dependencies, lệnh chạy và log | Chưa xác minh |
+
+Đã xác định thiếu bằng chứng là dấu hiệu cần xử lý ngay, chưa được phép suy diễn rằng dữ liệu thực tế có leakage hay benchmark thất bại. Báo PM xác minh tiến độ M1 và nhận hiện vật từ các owner; không đánh dấu Done/giảm rủi ro khi thiếu dữ liệu.
+
+### 6.2. Biện pháp, trigger và tiêu chí kiểm soát
+
+| Cổng | Kiểm soát và ngưỡng nghiệm thu | Trigger và phương án ứng phó | Owner / issue liên quan | Minh chứng cần lưu |
+|---|---|---|---|---|
+| D1a – độ đủ/đúng | Tối thiểu 2.000 mẫu chuẩn hóa (mục tiêu 2.000–5.000+); generator ≥3.000 mẫu hợp lệ; thống kê theo giới hạn, đạo hàm, tích phân, chuỗi/ODE theo phạm vi; trường bắt buộc không rỗng; parse toàn tập >95%, test 100% | Thiếu mẫu, sai nhãn, parse ≤95% hoặc test <100%: cách ly lô, sửa schema/đáp án, sinh bù, kiểm lại toàn bộ | Vân, #5/#6/#7; Du hỗ trợ | Manifest, số lượng từng nguồn/chủ đề/split, schema, log parse/reject và cách xử lý |
+| D1b – chống leakage | ID duy nhất; chuẩn hóa Unicode/NFC, khoảng trắng, biểu thức toán; SHA-256 nội dung; nhóm chung nguồn/template phải cùng split; không để bài hoặc biến thể tương đương train/val/test trùng; khóa test và split seed trước huấn luyện. Trùng chéo = 0 | Có ≥1 trùng hoặc nhóm lẫn split: tạm dừng train/eval, phân nhóm và chia lại, tạo hash mới, chạy lại mọi cấu hình bị ảnh hưởng; không chỉ xóa dự đoán xấu | Vân, #7; QA kiểm tra chéo | Báo cáo exact/near-duplicate, danh sách record cách ly, hash từng split, seed và version |
+| D2 – Verifier | Chạy unit test đúng/sai, dạng tương đương, miền xác định, điểm kỳ dị, hằng số tích phân; phải đạt toàn bộ tiêu chí đã duyệt. Sandbox timeout 2–5 giây theo cấu hình; chặn file/OS/network; không thực thi biểu thức không tin cậy trực tiếp | Bất kỳ false positive/negative, timeout ngoài kiểm soát hay truy cập không phép: khóa verifier/reward, tái kiểm thử regression, dùng phiên bản đã kiểm chứng | Du, #9/#10/#12; Vân cung cấp ca dữ liệu | Phiên bản Verifier/commit, test cases và log PASS/FAIL, cấu hình sandbox/timeout |
+| D4 – benchmark công bằng | 5 cấu hình theo scope D4: baseline, SFT, RLVR, tool-use và ablation theo đặc tả; tất cả dùng cùng danh sách ID và SHA-256 test, Verifier và điều kiện chấm đã khóa; seed/config rõ ràng; mỗi cấu hình có đúng 1 bản ghi trên mỗi ID, kể cả lỗi/timeout | Thiếu cấu hình, missing/duplicate ID, khác test hash/version, hoặc KPI không đạt: dừng công bố, chấm lại tất cả cấu hình liên quan, ghi nhận hạn chế; không bỏ mẫu khó | Hằng QA/Eval, #18–#20; Diệu ML #13–#16; Vân kiểm tra test | Bảng JSON/CSV dự đoán, hash, logs, script chấm, bảng KPI theo cấu hình |
+| D5 – tái lập | Lưu manifest, phiên bản model, tokenizer, Verifier, dependency, seed, tham số generation, config, log và commit; review chéo trước khi báo cáo | Thiếu hiện vật hoặc không lặp lại được: giữ kết quả ở trạng thái chưa xác minh, phục hồi phiên bản và rerun; báo PM | PM và QA, #21 | README chạy lại, manifest SHA-256, link commit/log, checklist review |
+
+**Quy ước benchmark:** N = số ID trong test đông cứng; Pass@1 = số lời giải đúng lần đầu/N × 100; tool error rate = số bài gặp lỗi tool/N × 100; sandbox timeout rate = số bài gặp timeout/N × 100. Lỗi/timeout không được loại khỏi mẫu số. Với mục tiêu cải thiện 10–15% so với baseline trong Task 01, báo cáo cả chênh lệch điểm phần trăm và cải thiện tương đối = (Pass@1 mới − Pass@1 baseline)/Pass@1 baseline × 100 khi baseline >0; nếu bằng 0, chỉ báo chênh lệch điểm phần trăm. PM/QA xác nhận cách diễn giải KPI trước khi nghiệm thu. Không ghi giá trị KPI khi chưa chạy đủ benchmark.
+
+### 6.3. Kiểm thử khói phương pháp kiểm soát – thực hiện ngày 28/12/2026
+
+Đã chạy kiểm thử độc lập bằng Python và SymPy 1.14.0 trên **fixture nhỏ tự tạo**, không dùng dataset hay Verifier của nhóm. Đây là bằng chứng khả thi cho phương pháp, không thay thế D1/D2/D4. Các ca cố ý đưa lỗi vào phải được phát hiện.
+
+| Ca kiểm thử | Cách làm | Kết quả quan sát | Kết luận |
+|---|---|---|---|
+| Split sạch | ID duy nhất, nhóm và hash nội dung không lẫn train/val/test | 0 trùng, 0 trùng chéo, 0 nhóm lẫn split | PASS trên fixture |
+| Split cố ý lỗi | Trùng bài khác khoảng trắng/chung nhóm ở split khác | 1 khóa bài trùng chéo; 1 khóa bài trùng; 2 nhóm lẫn split | PASS – công cụ phát hiện lỗi |
+| Bản ghi malformed | Thiếu/sai trường bắt buộc | Phát hiện bản ghi không hợp lệ | PASS |
+| Kiểm tra biểu thức | 10 ca đối chứng SymPy: phân thức tương đương/không tương đương, đạo hàm, tích phân xác định, nguyên hàm +C và nguyên hàm sai, giới hạn, miền căn, điểm kỳ dị có thể khử, hệ số Taylor | 10/10 kết quả đối chứng đúng kỳ vọng | PASS trên biểu thức mẫu; không phải kết quả unit test Verifier của nhóm |
+| Benchmark sạch | Đối chiếu tập (config, test ID), Boolean correct và test hash | Hợp lệ | PASS |
+| Benchmark cố ý thiếu 1 dòng | So sánh tập cặp kỳ vọng và thực tế | Không hợp lệ; phát hiện 1 cặp thiếu | PASS – phát hiện lỗi |
+| Benchmark trùng/hash sai | Chèn bản ghi lặp và hash sai | Phát hiện trùng và không khớp hash | PASS – phát hiện lỗi |
+
+Phương pháp lặp lại khi có dữ liệu thật:
+
+1. Đọc dữ liệu dạng bảng, kiểm các trường id, split (train/val/test), problem, answer, topic, source, group_id. Chuẩn hóa văn bản bằng Unicode NFC và tách/gộp khoảng trắng; băm SHA-256. Thống kê khóa trùng và tập split của mỗi khóa, mỗi group_id. Đối với biến thể biểu thức/LaTeX, bổ sung nhận diện theo cây cú pháp, miền xác định và kiểm tra thủ công theo nguồn; hash văn bản đơn thuần không đảm bảo phát hiện mọi tương đương toán học. Không chạy eval/sympify trên input chưa tin cậy.
+2. Kiểm nghiệm từng nhóm công thức bằng các ca hợp lệ và ca đối chứng sai; ví dụ (x+1)^2 và x^2+2x+1 phải tương đương; đạo hàm x^3 phải là 3x^2; nguyên hàm 2x là x^2+C, không phải x^2+x; sqrt(x^2) với x thực là Abs(x), không luôn là x; (x^2−1)/(x−1) và x+1 khác miền tại x=1. Review kết quả trên miền yêu cầu trước khi cho phép reward/chấm.
+3. Tạo tích Descartes giữa 5 cấu hình và ID test frozen. Đối chiếu số lượng, khóa trùng, cặp thiếu/thừa, kiểu dữ liệu Boolean correct, test_hash của mọi bản ghi; chỉ tổng hợp KPI nếu qua kiểm tra, lưu cả lỗi/timeout. Ghi phiên bản, seed và thời điểm chạy.
+
+**Giới hạn kiểm thử:** chưa có mã Verifier dự án, dữ liệu train/val/test thật, sandbox runtime, mô hình hay log benchmark thật; chưa chạy kiểm tra near-duplicate toàn tập, đo parse rate, kiểm thử cô lập sandbox, hay tính Pass@1 thực tế. Không được dùng 10/10 trên fixture làm unit-test pass rate của D2 hoặc giảm điểm R02. Không phát sinh thuê GPU/chi phí tiền mặt cho kiểm thử này; không ghi AC giả.
+
+### 6.4. Lịch kiểm soát và dự phòng
+
+| Thời điểm | Hành động và đầu ra | Trạng thái |
+|---|---|---|
+| 28/12/2026 | Rà soát baseline, kho và issue; lập gate/trigger; chạy fixture, ghi kết quả thực | Đã thực hiện |
+| 29–31/12/2026 (kế hoạch) | Data gửi manifest/split/hash; kiểm số lượng, parse, leakage; nếu thiếu bằng chứng, báo PM và giữ blocker | Chờ hiện vật |
+| 01–05/01/2027 (kế hoạch) | Phối hợp Du chạy Verifier regression và sandbox trên artifact; QA kiểm tra độc lập | Chờ hiện vật |
+| 06–09/01/2027 (kế hoạch) | Chốt điều kiện benchmark, đối chiếu log khi sẵn có; nếu chưa đến mốc thực nghiệm NCKH hoặc chưa đủ kết quả, bàn giao trạng thái chưa xác minh và kế hoạch kiểm soát cho PM | Chờ hiện vật, không giả lập kết quả |
+
+Đây là lịch rà soát hồ sơ FINAL, không phải thay đổi mốc thực nghiệm NCKH (M2: 24/01/2027, M3: 14/02/2027 theo Task 04). Phương án dự phòng R02: tối đa 1.800.000 VNĐ trong quỹ đã tính ở mục 4.3 (tương đương 9 h công nếu chỉ dùng nhân công quy đổi 200.000 đ/h). Đề xuất 3 h rà lại/lọc split, 3 h xử lý schema/đáp án/generator, 3 h review và rerun kiểm soát; chỉ kích hoạt khi có trigger và PM duyệt CR. Không tăng BAC hoặc phát sinh tiền mặt tự động; nếu cần quá hạn mức, báo PM về tác động đường găng #31 và ngân sách #29.
+
+### 6.5. Nhật ký và điều kiện bàn giao #34
+
+| Ngày | Rủi ro | Quan sát | P/I trước → sau | Hành động | Kết quả/chi phí |
+|---|---|---|---|---|---|
+| 28/12/2026 | R02 | Kho chưa có artifact dữ liệu/Verifier/benchmark có thể kiểm chứng | 4/5 → 4/5 (20 – Cao) | Kiểm kê kho; rà tiêu chí; lập phương án; chạy fixture đối chứng; báo PM qua #34 | Fixture phát hiện đúng lỗi cố ý; chưa có KPI thật; không phát sinh tiền mặt; CR chưa yêu cầu sử dụng dự phòng |
+
+- [x] Xác định trigger, owner, hành động phòng ngừa và dự phòng R02; liên kết Risk Register #29.
+- [x] Rà soát hiện vật có thể truy cập; ghi kết quả thực tế và chạy fixture kiểm tra phương pháp.
+- [ ] Đối soát D1 thực tế: thống kê, parse, manifest, split/hash, không leakage.
+- [ ] Đối soát D2 và D4 thực tế: test log, sandbox, 5 cấu hình cùng frozen test, KPI và khả năng tái lập.
+- [ ] QA/PM review chứng cứ, xác nhận mức rủi ro còn lại; chuyển In Review khi đủ minh chứng hoặc PM đồng ý nghiệm thu phương án quản trị với blocker công khai. Chỉ PM được chốt Done/đóng issue.
+
+**Trạng thái ngày 28/12/2026:** Đã có kế hoạch kiểm soát và minh chứng kiểm thử khói; #34 vẫn In Progress vì chưa có chứng cứ thực tế đáp ứng điều kiện nghiệm thu. Đề nghị PM xác nhận nơi lưu dữ liệu/log hiện có và điều phối các owner kỹ thuật, không kết luận dự án thực nghiệm đã hoàn thành.
