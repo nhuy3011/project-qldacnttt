@@ -1,0 +1,63 @@
+{
+  "mode": "evidence-audit (not independent execution)",
+  "files": {},
+  "checks": [
+    {
+      "check": "manifest",
+      "status": "BLOCKED",
+      "detail": "[Errno 2] No such file or directory: 'r02_no_artifacts/manifest.json'"
+    },
+    {
+      "check": "dataset.jsonl",
+      "status": "BLOCKED",
+      "detail": "missing"
+    },
+    {
+      "check": "generated.jsonl",
+      "status": "BLOCKED",
+      "detail": "missing"
+    },
+    {
+      "check": "test.jsonl",
+      "status": "BLOCKED",
+      "detail": "missing"
+    },
+    {
+      "check": "parse.jsonl",
+      "status": "BLOCKED",
+      "detail": "missing"
+    },
+    {
+      "check": "verifier.jsonl",
+      "status": "BLOCKED",
+      "detail": "missing"
+    },
+    {
+      "check": "sandbox.jsonl",
+      "status": "BLOCKED",
+      "detail": "missing"
+    },
+    {
+      "check": "benchmark.jsonl",
+      "status": "BLOCKED",
+      "detail": "missing"
+    },
+    {
+      "check": "D5 provenance",
+      "status": "BLOCKED",
+      "detail": "owner must verify original logs and versions"
+    },
+    {
+      "check": "D4 five configs and shared evaluation settings",
+      "status": "BLOCKED",
+      "detail": "canonical config IDs; identical generation settings and verifier"
+    }
+  ],
+  "metrics": {},
+  "status": "BLOCKED",
+  "limitations": [
+    "No untrusted expression execution or independent validation of upstream logs.",
+    "Textual fingerprints cannot prove absence of semantic leakage; review candidates and source groups.",
+    "READY_FOR_HUMAN_REVIEW is not project acceptance; PM/QA owns final decision."
+  ]
+}

@@ -1,0 +1,17 @@
+PASS complete synthetic bundle: READY_FOR_HUMAN_REVIEW
+PASS blind missing verifier file: BLOCKED
+PASS malformed schema: FAIL
+PASS cross-split leak: FAIL
+PASS 95% parse not >95%: FAIL
+PASS generator overlaps test: FAIL
+PASS incomplete generated verification: FAIL
+PASS modified frozen question/answer: FAIL
+PASS failed verifier: FAIL
+PASS invalid timeout evidence: FAIL
+PASS missing benchmark pair: FAIL
+PASS duplicate benchmark pair: FAIL
+PASS wrong benchmark test hash: FAIL
+PASS different evaluation settings: FAIL
+PASS manifest hash mismatch: FAIL
+PASS duplicate JSON keys: FAIL
+16/16 scenarios behaved as expected (synthetic fixtures only)
