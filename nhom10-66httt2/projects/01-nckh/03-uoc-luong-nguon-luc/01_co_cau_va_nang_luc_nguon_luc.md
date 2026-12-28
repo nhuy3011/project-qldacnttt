@@ -51,7 +51,7 @@ Nhằm phục vụ ước lượng Bottom-Up + PERT cho 100% gói công việc W
 | Nhóm nguồn lực (RBS) | Thành phần cụ thể | Quy mô / Thông số dự kiến | Đơn vị đo chuẩn |
 | :--- | :--- | :--- | :--- |
 | **1. Nhân lực** | 5 thành viên nhóm `nhom10-66httt2` (PM, Data, SymPy, ML/RL, QA/Scope) + tham vấn GVHD Đỗ Oanh Cường | 5 thành viên trực tiếp thực hiện trong 12 tuần; `Focus Factor = 0.75` | Giờ công (`person-hours`) |
-| **2. Hạ tầng tính toán & Thiết bị** | - 5 laptop cá nhân (RAM 8–16GB)<br>- Cụm GPU nghiên cứu mục tiêu: **1–2 GPU (VRAM 24GB–80GB)**<br>- Dự phòng miễn phí: Kaggle (30 giờ GPU/tuần), Google Colab | Phục vụ Baseline, Cold-start SFT, RLVR (`GRPO/PPO`), Ablation Study 5 cấu hình & lưu checkpoint (~50–100 GB) | Giờ GPU (`GPU-hours`), GB VRAM, GB lưu trữ |
+| **2. Hạ tầng tính toán & Thiết bị** | - 5 laptop cá nhân (Core i7, RAM 16 GB, lưu trữ 512 GB/máy; PM xác nhận)<br>- Cụm GPU nghiên cứu mục tiêu: **1–2 GPU (VRAM 24GB–80GB)**<br>- Dự phòng miễn phí: Kaggle (30 giờ GPU/tuần), Google Colab | Phục vụ Baseline, Cold-start SFT, RLVR (`GRPO/PPO`), Ablation Study 5 cấu hình & lưu checkpoint (~50–100 GB) | Giờ GPU (`GPU-hours`), GB VRAM, GB lưu trữ |
 | **3. Phần mềm, Công cụ & Dữ liệu** | - **Quản lý & Code:** Git, GitHub, GitHub Projects, VS Code, Draw.io/Mermaid<br>- **AI/ML & RL:** Python $\ge 3.10$, PyTorch, HuggingFace `transformers`, `peft` (LoRA/QLoRA), `trl` / `veRL`, `vllm`, `wandb` / `tensorboard`<br>- **Symbolic:** `sympy`, `latex2sympy2` / `math-verify`<br>- **Backbone & Data:** Qwen2.5-Math / Llama-3 (3B–7B); Tập Giải tích mở (2.000–5.000+ mẫu) + Synthetic SymPy ($\ge 3.000$ mẫu) | 100% phần mềm, thư viện và mô hình nền mã nguồn mở (0đ bản quyền); không dùng API LLM trả phí thương mại cho lõi RLVR | Tài khoản, Phiên bản thư viện, Dung lượng (`GB`), Số mẫu (`samples`) |
 | **4. Ngân sách & Dự phòng** | - Chi phí trực tiếp: Thuê Cloud GPU dự phòng (nếu hết hạn mức Lab/Kaggle), in ấn quyển báo cáo<br>- Chi phí nhân công quy đổi giả định (theo đơn giá chuẩn thực hành QLDA)<br>- Quỹ dự phòng rủi ro (**Contingency Reserve**) | Dự phòng **15%** (nằm trong khung chuẩn 10%–20%) áp dụng cho cả giờ công và ngân sách ở tệp `02` và `05` | `VNĐ` (hoặc `USD` quy đổi `VNĐ`) |
 
@@ -128,7 +128,7 @@ Quỹ giờ khả dụng (Available Hours) = Gross Hours × Focus_Factor (0.75)
 | **Nguyễn Thị Hằng** (`QA/Scope`) | 16 h/tuần × 4 = 64 h → **48.0 h** | 14 h/tuần × 4 = 56 h → **42.0 h** | 16 h/tuần × 4 = 64 h → **48.0 h** | 184 h | **138.0 h** |
 | **TỔNG CỘNG TOÀN NHÓM** | **234.0 h** | **198.0 h** | **198.0 h** | **840 h** | **630.0 person-hours** |
 
-> **Tổng kết công suất cung ứng (Capacity):** Tổng quỹ thời gian thực tế toàn nhóm có thể cam kết cho 24 nhiệm vụ (`T-01`–`T-24`, bao gồm các công việc ẩn như họp tuần, sửa lỗi, viết báo cáo) là **630.0 giờ công** trong 12 tuần (trung bình **52.5 giờ công/tuần** cho cả 5 thành viên).
+> **Tổng kết công suất cung ứng (Capacity):** Quỹ giờ khả dụng theo kế hoạch của nhóm cho 21 gói lõi và công việc ẩn (3 gói dự phòng chỉ kích hoạt qua CR) là **630.0 giờ công** trong 12 tuần (trung bình **52.5 giờ công/tuần** cho cả 5 thành viên).
 
 ---
 
@@ -138,7 +138,7 @@ Quỹ giờ khả dụng (Available Hours) = Gross Hours × Focus_Factor (0.75)
 
 | Loại tài nguyên | Thông số hiện có / Kế hoạch | Vai trò trong dự án NCKH | Giới hạn & Lưu ý vận hành |
 | :--- | :--- | :--- | :--- |
-| **Máy tính cá nhân (5 thành viên)** | 5 laptop cá nhân (CPU đa nhân, RAM 8GB–16GB, SSD $\ge 256$ GB; đa số dùng GPU tích hợp hoặc VRAM $\le 6$ GB) | Soạn thảo tài liệu, xử lý dữ liệu, viết script SymPy/Sandbox, chạy unit test, đánh giá log/biểu đồ | **Không** đủ VRAM để fine-tune trực tiếp LLM 3B–7B hoặc chạy RLVR; chỉ chạy local cho dữ liệu & unit test. |
+| **Máy tính cá nhân (5 thành viên)** | 5 laptop cá nhân, mỗi máy Intel Core i7, RAM 16 GB và lưu trữ 512 GB (PM xác nhận); mã CPU, loại ổ, dung lượng trống, GPU/VRAM chưa kiểm kê | Soạn thảo tài liệu, xử lý dữ liệu, viết script SymPy/Sandbox, chạy unit test, đánh giá log/biểu đồ | Không phân bổ huấn luyện lõi trên laptop; chỉ chạy local cho dữ liệu, code và unit test. GPU/VRAM cần kiểm kê, không suy diễn từ CPU/RAM. |
 | **Cụm GPU nghiên cứu mục tiêu** | **1–2 GPU (VRAM 24GB–80GB)** *(ví dụ RTX 3090/4090 24GB hoặc A100 40GB/80GB qua Lab/Server thuê)* | Chạy Baseline inference, Cold-start SFT (LoRA/QLoRA), huấn luyện RLVR (`GRPO/PPO`) và 5 cấu hình Ablation Study | Giới hạn cứng từ `02_tuyen_bo_pham_vi.md`: bắt buộc dùng mô hình **3B–7B** + **LoRA/QLoRA** + *gradient checkpointing* để tránh OOM. |
 | **Cloud GPU miễn phí (Dự phòng)** | - **Kaggle Notebooks:** tối đa **30 giờ/tuần/tài khoản** (GPU T4×2 hoặc P100 16GB)<br>- **Google Colab (Free/Pro):** T4 15GB / L4 24GB (nếu nâng cấp) | Chạy thử nghiệm nhỏ, kiểm tra script SFT/eval, tách batch đánh giá hoặc làm phương án thay thế nếu máy Lab quá tải | Bị ngắt session sau vài giờ không tương tác $\rightarrow$ bắt buộc lưu checkpoint định kỳ vào Google Drive / HuggingFace Hub. |
 | **Lưu trữ & Đồng bộ** | GitHub (`project-qldacnttt`), Google Drive / HuggingFace Hub ($\ge 50$–$100$ GB) | Lưu mã nguồn, tài liệu quản trị, dataset chuẩn hóa và adapter/checkpoint mô hình | Không đẩy file trọng số mô hình (`.safetensors`, `.bin`) hay file rác lên kho Git của lớp. |
