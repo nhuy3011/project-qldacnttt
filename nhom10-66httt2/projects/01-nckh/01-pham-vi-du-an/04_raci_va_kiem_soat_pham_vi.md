@@ -5,10 +5,10 @@
 - **Tên đề tài NCKH:** Nâng cao năng lực lập luận toán Giải tích của Mô hình ngôn ngữ lớn thông qua Học tăng cường và Tính toán ký hiệu (*Enhancing Calculus Mathematical Reasoning of Large Language Models via Reinforcement Learning and Symbolic Computation*)
 - **Thời gian thực hiện dự kiến:** 12 tuần
 - **Tài liệu tham chiếu:**
-  - `danhsachnhom.md` (Danh sách thành viên và phân công nhiệm vụ)
-  - `01_tong_quan_va_muc_tieu.md` (Tổng quan & Mục tiêu SMART)
-  - `02_tuyen_bo_pham_vi.md` (Tuyên bố phạm vi dự án — Deliverables `D1`–`D6`)
-  - `03_wbs_phan_ra_cong_viec.md` (Cấu trúc phân rã công việc WBS)
+  - [danhsachnhom.md](../../../danhsachnhom.md) (Danh sách thành viên và phân công nhiệm vụ)
+  - [01_tong_quan_va_muc_tieu.md](01_tong_quan_va_muc_tieu.md) (Tổng quan & Mục tiêu SMART)
+  - [02_tuyen_bo_pham_vi.md](02_tuyen_bo_pham_vi.md) (Tuyên bố phạm vi dự án — Deliverables `D1`–`D6`)
+  - [03_wbs_phan_ra_cong_viec.md](03_wbs_phan_ra_cong_viec.md) (Cấu trúc phân rã công việc WBS)
   - Danh sách hạng mục công việc & yêu cầu (`REQ-01` đến `REQ-27`)
 
 ---
@@ -50,8 +50,8 @@
 
 | Mã WBS | Mã REQ | Gói công việc (Work Package) / Hạng mục | Sản phẩm (`02_tuyen_bo`) | Trạng thái phạm vi | Ý (PM) | Vân (Data) | Du (SymPy) | Diệu (ML) | Hằng (QA) | GVHD (Cường) | Đầu ra nghiệm thu (Deliverable) |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **1.1** | — | Lập Tổng quan, Mục tiêu SMART & Danh sách Stakeholders | — | In-Scope | **A/R** | C | C | C | R | I | `01_tong_quan_va_muc_tieu.md` |
-| **1.2** | — | Xây dựng Tuyên bố phạm vi (In-Scope / Out-of-Scope) | — | In-Scope | **A** | R | C | C | C | C | `02_tuyen_bo_pham_vi.md` |
+| **1.1** | — | Lập Tổng quan, Mục tiêu SMART & Danh sách Stakeholders | — | In-Scope | **A/R** | R | C | C | R | I | `01_tong_quan_va_muc_tieu.md` |
+| **1.2** | — | Xây dựng Tuyên bố phạm vi (In-Scope / Out-of-Scope) | — | In-Scope | **A** | R | R | C | C | C | `02_tuyen_bo_pham_vi.md` |
 | **1.3** | — | Phân rã WBS 3 cấp & Từ điển WBS | — | In-Scope | **A** | C | R | R | C | I | `03_wbs_phan_ra_cong_viec.md` |
 | **1.4** | — | Lập Ma trận RACI & Quy trình kiểm soát phạm vi | — | In-Scope | **A** | C | C | C | R | I | `04_raci_va_kiem_soat_pham_vi.md` |
 | **2.1** | `REQ-01` | Thu thập và lọc dữ liệu Giải tích một biến (`train`/`val`/`test`) | `D1` | In-Scope | I | **A/R** | C | C | C | I | Tập dữ liệu chuẩn hóa 2.000–5.000+ mẫu |
@@ -59,12 +59,12 @@
 | **2.3** | `REQ-03` | Xây dựng bộ sinh bài toán Giải tích tự động bằng SymPy | `D1` | In-Scope | I | **A/R** | R | C | C | — | Generator tạo $\ge 3.000$ mẫu không trùng test |
 | **2.4** | `REQ-04` | Biên soạn & hiệu đính tập kiểm thử song ngữ Anh–Việt | `D1` | Dự phòng / Mở rộng | C | **A/R** | I | I | R | C | Tập test tiếng Việt $\ge 200$ bài đã hiệu đính |
 | **2.5** | `REQ-05` | Mở rộng dữ liệu Giải tích nhiều biến nâng cao & PTVP cấp cao | — | Ngoài phạm vi *(CR)* | **A** | C | I | I | — | C | *Chỉ kích hoạt nếu có Change Request được duyệt* |
-| **2.6** | `REQ-06` | Hỗ trợ đầu vào hình ảnh công thức toán (OCR / Multimodal) | — | Ngoài phạm vi *(CR)* | **A** | C | — | I | C | — | *Loại trừ theo mục 2.2 của `02_tuyen_bo_pham_vi.md`* |
+| **2.6** | `REQ-06` | Hỗ trợ đầu vào hình ảnh công thức toán (OCR / Multimodal) | — | Ngoài phạm vi *(CR)* | **A** | C | — | I | C | — | *Loại trừ theo mục 2.3 của `02_tuyen_bo_pham_vi.md`* |
 | **3.1** | `REQ-07` | Xây dựng module chuyển đổi LaTeX sang biểu thức SymPy | `D2` | In-Scope | I | C | **A/R** | C | R | — | Parser `latex2sympy2`/`math-verify` + unit test |
 | **3.2** | `REQ-08` | Xây dựng bộ kiểm chứng tương đương ký hiệu (Symbolic Verifier) | `D2` | In-Scope | C | C | **A/R** | C | R | I | Verifier xử lý biểu thức tương đương & số học |
 | **3.3** | `REQ-09` | Thiết kế giao diện gọi công cụ SymPy cho LLM (Tool-use) | `D2` | In-Scope | I | I | **A/R** | R | C | — | Chuẩn `<sympy>` / JSON tool call & parser gọi hàm |
-| **3.4** | `REQ-10` | Triển khai cơ chế cô lập Sandbox và giới hạn tài nguyên | `D2` | In-Scope | C | I | **A/R** | C | R | — | Tiến trình sandbox có timeout (2–5s) & chặn OS |
-| **3.5** | `REQ-11` | Tích hợp bộ chứng minh định lý hình thức Lean 4 | — | Ngoài phạm vi *(Won't)* | **A** | — | C | C | — | I | *Loại trừ theo mục 2.2 của `02_tuyen_bo_pham_vi.md`* |
+| **3.4** | `REQ-10` | Triển khai cơ chế cô lập Sandbox và giới hạn tài nguyên | `D2` | In-Scope | C | I | **A/R** | C | R | — | Tiến trình sandbox có timeout (2–5s), giới hạn RAM & chặn OS/mạng/file |
+| **3.5** | `REQ-11` | Tích hợp bộ chứng minh định lý hình thức Lean 4 | — | Ngoài phạm vi *(Won't)* | **A** | — | C | C | — | I | *Loại trừ theo mục 2.3 của `02_tuyen_bo_pham_vi.md`* |
 | **4.1** | `REQ-12` | Thiết lập mô hình nền (Baseline LLM 3B–7B) & đánh giá Zero-shot/CoT | `D3`, `D4` | In-Scope | I | I | I | **A/R** | R | I | Cấu hình inference & bảng điểm Baseline |
 | **4.2** | `REQ-13` | Huấn luyện Cold-start SFT (LoRA/QLoRA) định dạng gọi công cụ | `D3` | In-Scope | I | C | C | **A/R** | C | — | Checkpoint SFT tuân thủ gọi tool > 90% |
 | **4.3** | `REQ-14` | Thiết kế hàm phần thưởng đa thành phần (Outcome + Format/Tool) | `D3` | In-Scope | C | I | R | **A/R** | C | C | Module Reward Function chạy ổn định theo batch |
@@ -72,20 +72,22 @@
 | **4.5** | `REQ-16` | Huấn luyện/tích hợp Process Reward Model (PRM) | — | Ngoài phạm vi *(CR)* | **A** | I | — | C | — | C | *Chỉ xem xét khi RLVR lõi (`REQ-15`) vượt tiến độ* |
 | **4.6** | `REQ-17` | Học tăng cường đa lượt tương tác công cụ (Multi-turn Tool RL) | `D3` | Dự phòng / Mở rộng | C | I | R | **A/R** | C | I | Mô hình tự sửa lỗi cú pháp/tính toán trong $N$ lượt |
 | **4.7** | `REQ-18` | Tiền huấn luyện LLM từ đầu (Pre-training from scratch) | — | Ngoài phạm vi *(Won't)* | **A** | — | — | C | — | I | *Loại trừ do vượt giới hạn 1–2 GPU (24–80GB)* |
-| **5.1** | `REQ-19` | Xây dựng pipeline đánh giá tự động đa chỉ số (`Pass@1`, `Tool Error`) | `D4` | In-Scope | I | C | C | C | **A/R** | I | Script đánh giá xuất JSON/CSV một lệnh |
+| **5.1** | `REQ-19` | Xây dựng pipeline đánh giá tự động đa chỉ số (`Pass@1`, `Tool Error`, tỷ lệ timeout Sandbox) | `D4` | In-Scope | I | C | C | C | **A/R** | I | Script đánh giá xuất JSON/CSV một lệnh |
 | **5.2** | `REQ-20` | Thực nghiệm Ablation Study (5 cấu hình đối chứng RL & SymPy) | `D4` | In-Scope | C | I | C | R | **A/R** | C | Bảng số liệu định lượng (`Pass@1` tăng +10–15%) |
 | **5.3** | `REQ-21` | Phân tích định tính lỗi và nghiên cứu tình huống (Error & Case Analysis) | `D4` | In-Scope | C | R | R | R | **A/R** | I | Phân loại lỗi & bộ ví dụ đối chiếu trước/sau RL |
 | **6.1** | `REQ-22` | Đảm bảo khả năng tái lập và theo dõi thực nghiệm (Config, Seed, Log) | `D5` | In-Scope | **A** | R | R | R | R | I | File YAML/JSON, `requirements.txt`, log W&B/TB |
 | **6.2** | `REQ-23` | Xây dựng giao diện Web Demo tương tác (Gradio / Streamlit) | — | Dự phòng / Mở rộng | C | I | C | C | **A/R** | I | Web Demo hiển thị LaTeX/KaTeX & lời gọi SymPy |
 | **6.3** | `REQ-24` | Đóng gói dịch vụ REST API (FastAPI + Docker) | — | Ngoài phạm vi *(CR)* | **A** | — | C | I | C | — | *Chỉ thực hiện nếu Web Demo xong sớm và có CR* |
-| **6.4** | `REQ-25` | Xây dựng nền tảng SaaS đa người dùng, phân quyền và thanh toán | — | Ngoài phạm vi *(Won't)* | **A** | — | — | — | C | I | *Loại trừ theo mục 2.2 của `02_tuyen_bo_pham_vi.md`* |
+| **6.4** | `REQ-25` | Xây dựng nền tảng SaaS đa người dùng, phân quyền và thanh toán | — | Ngoài phạm vi *(Won't)* | **A** | — | — | — | C | I | *Loại trừ theo mục 2.3 của `02_tuyen_bo_pham_vi.md`* |
 | **7.1** | `REQ-26` | Soạn thảo tài liệu kỹ thuật và hướng dẫn sử dụng mã nguồn | `D5` | In-Scope | **A** | R | R | R | R | I | `README.md`, sơ đồ kiến trúc & hướng dẫn chạy |
 | **7.2** | `REQ-27` | Hoàn thiện báo cáo khoa học tổng kết và Slide bảo vệ đồ án | `D5`, `D6` | In-Scope | **A/R** | R | R | R | R | C | Báo cáo tổng kết (PDF/MD) & Slide thuyết trình |
 
 > **Ghi chú ký hiệu trạng thái:**
 > - **In-Scope:** Hạng mục lõi bắt buộc hoàn thành để bàn giao đầy đủ `D1`–`D6`.
-> - **Dự phòng / Mở rộng:** Hạng mục có giá trị gia tăng (`REQ-04`, `REQ-17`, `REQ-23`), chỉ triển khai khi các hạng mục lõi ổn định hoặc được duyệt tại Milestone Gate Review.
-> - **Ngoài phạm vi (`CR` / `Won't`):** Không thực hiện trong baseline hiện tại; mọi đề xuất đưa vào triển khai bắt buộc phải đi qua quy trình Change Request ở Phần 4.
+> - **Dự phòng / Mở rộng:** Hạng mục có giá trị gia tăng (`REQ-04`, `REQ-17`, `REQ-23`), chỉ triển khai sau Mốc 2 khi đáp ứng điều kiện tại Scope Statement và CR Mức 2 được duyệt.
+> - **Ngoài phạm vi (`CR` / `Won't`):** Không thực hiện trong baseline hiện tại; nhóm `CR` chỉ xem xét theo đúng cấp ở Phần 4; nhóm `Won't` không triển khai trong kỳ dự án.
+
+**Đối chiếu phân công khởi tạo:** Assignee chính trên [Issue #1](https://github.com/nhuy3011/project-qldacnttt/issues/1) là Vân (`1.1`), [Issue #2](https://github.com/nhuy3011/project-qldacnttt/issues/2) là Du (`1.2`), [Issue #3](https://github.com/nhuy3011/project-qldacnttt/issues/3) là Diệu (`1.3`), [Issue #4](https://github.com/nhuy3011/project-qldacnttt/issues/4) là Hằng (`1.4`). Các Assignee chính này được ghi là `R`; PM giữ `A` cho cả 4 gói. Các `R` phối hợp đã có được giữ nguyên. Việc gán Issue không tự xác nhận mức đóng góp thực tế.
 
 ### 2.2. Bảng tổng hợp phân bổ tải trách nhiệm theo thành viên (Scope Load Balance)
 
@@ -94,8 +96,8 @@ Thống kê trên **24 gói công việc In-Scope & Dự phòng/Mở rộng** (l
 | Thành viên (Vai trò) | Số lần giữ `A` | Số lần giữ `R` (bao gồm `A/R`) | Số lần tham vấn (`C`) | Trọng tâm trách nhiệm chính |
 | :--- | :---: | :---: | :---: | :--- |
 | **Nguyễn Thị Như Ý** (`PM`) | 7 | 2 | 9 | Quản trị phạm vi, tái lập, tài liệu tổng hợp, báo cáo & slide (`D5`, `D6`) |
-| **Ngô Thị Thanh Vân** (`Data`) | 4 | 9 | 7 | Thu thập dữ liệu Giải tích, chuẩn hóa LaTeX & bộ sinh SymPy (`D1`) |
-| **Lê Việt Du** (`SymPy`) | 4 | 13 | 9 | Parser $\text{LaTeX} \leftrightarrow \text{SymPy}$, Verifier, Tool-use & Sandbox (`D2`) |
+| **Ngô Thị Thanh Vân** (`Data`) | 4 | 10 | 6 | Thu thập dữ liệu Giải tích, chuẩn hóa LaTeX & bộ sinh SymPy (`D1`) |
+| **Lê Việt Du** (`SymPy`) | 4 | 14 | 8 | Parser $\text{LaTeX} \leftrightarrow \text{SymPy}$, Verifier, Tool-use & Sandbox (`D2`) |
 | **Nguyễn Thị Diệu** (`ML/RL`) | 5 | 12 | 11 | Baseline LLM, Cold-start SFT, Reward Function & RLVR (`D3`) |
 | **Nguyễn Thị Hằng** (`QA/Scope`) | 4 | 15 | 8 | RACI & Kiểm soát phạm vi, Pipeline đánh giá, Ablation & Phân tích lỗi (`D4`) |
 
@@ -117,9 +119,11 @@ Mọi hoạt động kiểm tra, đánh giá và nghiệm thu trong dự án đ�
 - **Kiểm tra theo mốc tuần (Weekly Sync & Git Check):**
   - Rà soát commit/PR trên nhánh `nhom10-66httt2` và tiến độ các module thử nghiệm để đảm bảo **không có công việc làm thêm ngoài phạm vi** (*Gold Plating*) tiêu tốn tài nguyên 1–2 GPU hoặc thời gian của hạng mục lõi.
 - **Nghiệm thu theo cổng mốc (Milestone Gate Review):**
-  - *Mốc 1 (Kết thúc Nhóm A & B — Tuần 4):* Chỉ chuyển sang huấn luyện RL (`REQ-15`) khi bộ kiểm chứng SymPy (`REQ-08`) và Sandbox (`REQ-10`) đã vượt qua unit test, tránh lỗi verifier làm hỏng tín hiệu thưởng RL (*false negative*).
-  - *Mốc 2 (Kết thúc Nhóm C — Tuần 8):* Chỉ xem xét kích hoạt `REQ-17` (Multi-turn RL) hoặc `REQ-04` (Test tiếng Việt) khi mô hình RLVR đơn lượt (`REQ-15`) đã hội tụ và cho kết quả vượt Baseline (`REQ-12`).
-  - *Mốc 3 (Kết thúc Nhóm D, E, F — Tuần 11):* Đóng băng mã nguồn (*Code Freeze*) trước hạn nộp ít nhất 1 tuần để hoàn thiện Ablation Study (`REQ-20`), phân tích lỗi (`REQ-21`), báo cáo (`D5`) và slide (`D6`).
+  - *Mốc 0 (Tuần 1–2):* Chốt Scope Baseline v1.0 (`1.1`–`1.4`, `CR-000`) và khởi động theo dõi tái lập (`6.1`).
+  - *Mốc 1 (Cuối Tuần 4):* `D1` lõi không rò rỉ dữ liệu, parse > 95%, test hợp lệ 100%; SymPy Verifier (`REQ-08`) và Sandbox (`REQ-10`) vượt unit test; có bảng điểm Baseline (`REQ-12`). Tuân thủ phụ thuộc WBS trước khi thực hiện RL (`REQ-15`).
+  - *Mốc 2 (Cuối Tuần 8):* SFT tuân thủ gọi tool > 90%, RLVR đơn lượt (`REQ-15`) hội tụ và vượt Baseline (`REQ-12`), hoàn tất script đánh giá (`REQ-19`). Xem xét `REQ-04`, `REQ-17`, `REQ-23` theo điều kiện tại Scope Statement; cần CR Mức 2 được duyệt.
+  - *Mốc 3 (Cuối Tuần 11):* Hoàn tất 5 cấu hình Ablation Study (`REQ-20`) và xác nhận KPI Pass@1 theo Scope Statement, phân tích lỗi (`REQ-21`), tài liệu tái lập, báo cáo và slide bản chính. Đóng băng mã nguồn (*Code Freeze*) trước hạn nộp ít nhất 1 tuần.
+  - *Bảo vệ (Tuần 12):* Hoàn chỉnh hồ sơ báo cáo/slide, đối chiếu số liệu `D4`, `D5`, `D6` đồng nhất 100% và nghiệm thu.
 
 ### 3.3. Danh mục kiểm soát ranh giới dễ phát sinh Scope Creep
 
@@ -158,7 +162,7 @@ flowchart TD
 | Mức độ thay đổi | Tiêu chí nhận diện | Người đánh giá tác động | Người có thẩm quyền phê duyệt |
 | :--- | :--- | :--- | :--- |
 | **Mức 1 — Thay đổi nhỏ (Minor)** | Không làm thay đổi mục tiêu SMART hay tiêu chí nghiệm thu `D1`–`D6`, không thêm/bớt `REQ`, trễ $\le 2$ ngày, không phát sinh thêm chi phí GPU (vd: đổi `latex2sympy2` sang `math-verify`, điều chỉnh timeout sandbox). | Người giữ `A` của gói WBS liên quan | **Nguyễn Thị Như Ý (PM)** thống nhất cùng **người giữ `A`** của gói WBS |
-| **Mức 2 — Thay đổi trung bình (Moderate)** | Bổ sung hoặc hoãn hạng mục Dự phòng/Mở rộng (`REQ-04`, `REQ-17`, `REQ-23`, `REQ-24`), ảnh hưởng tiến độ $3$–$7$ ngày, hoặc cần điều chuyển tải giữa các thành viên. | **Vân + Du + Diệu + Hằng** đánh giá chéo theo mảng | **Biểu quyết CCB nhóm** (PM Nguyễn Thị Như Ý + đa số thành viên đồng thuận) |
+| **Mức 2 — Thay đổi trung bình (Moderate)** | Bổ sung hoặc hoãn hạng mục Dự phòng/Mở rộng (`REQ-04`, `REQ-17`, `REQ-23`), hoặc xem xét hạng mục ngoài phạm vi có phân loại CR Mức 2 (`REQ-24`, không phải gói dự phòng), ảnh hưởng tiến độ $3$–$7$ ngày, hoặc cần điều chuyển tải giữa các thành viên. | **Vân + Du + Diệu + Hằng** đánh giá chéo theo mảng | **Biểu quyết CCB nhóm** (PM Nguyễn Thị Như Ý + đa số thành viên đồng thuận) |
 | **Mức 3 — Thay đổi lớn (Major)** | Thay đổi mục tiêu nghiên cứu cốt lõi (vd: hạ mục tiêu Pass@1), cắt bỏ hạng mục In-Scope bắt buộc (`REQ-15`, `REQ-09`), hoặc kích hoạt hạng mục Ngoài phạm vi (`REQ-05`, `REQ-06`, `REQ-16`). | Toàn bộ 5 thành viên | **CCB nhóm**, bắt buộc **tham vấn & có sự đồng ý của GVHD Đỗ Oanh Cường** |
 
 ### 4.3. Tiêu chí đánh giá tác động (Impact Assessment Criteria)
@@ -215,4 +219,8 @@ Khi đánh giá một Change Request (CR), nhóm bắt buộc phân tích đủ 
 | Mã CR | Ngày đề xuất | Người đề xuất | WBS / REQ liên quan | Tóm tắt nội dung thay đổi | Mức độ | Trạng thái | Người duyệt | Ngày cập nhật Baseline |
 | :---: | :---: | :--- | :--- | :--- | :---: | :---: | :--- | :---: |
 | `CR-000` | `2026-12-05` | Nguyễn Thị Như Ý (`PM`) & Nguyễn Thị Hằng (`QA`) | Toàn bộ `REQ-01`–`REQ-27` | Chốt đường cơ sở phạm vi (Scope Baseline) phiên bản 1.0 cho Nhiệm vụ 01 | Khởi tạo | Đã duyệt | CCB Nhóm `nhom10-66httt2` | `2026-12-05` |
-| `CR-001` | — | — | — | *(Ghi nhận khi có yêu cầu thay đổi thực tế phát sinh trong quá trình thực hiện 12 tuần)* | — | — | — | — |
+| [`CR-01` / #25](https://github.com/nhuy3011/project-qldacnttt/issues/25) | `2026-12-13` | Thành viên dự án (không nêu tên trong Issue) | Ngoài phạm vi WBS; đề xuất ứng dụng Android/iOS | Mô phỏng Scope Creep tại TASK 02: phát triển ứng dụng di động tích hợp LLM/SymPy; giữ nguyên WBS, Estimate, Target Date | Lớn (đề xuất làm phát sinh phạm vi sản phẩm) | Từ chối (Rejected; Issue đã đóng) | Nguyễn Thị Như Ý (PM; theo quyết định ghi trong Issue #25) | Không cập nhật phạm vi |
+
+> `CR-001` ở mục 4.4 chỉ là ví dụ minh họa, không phải CR đã được duyệt. `CR-01` / #25 là tình huống mô phỏng đã thực hiện trên GitHub.
+
+**Hiệu chỉnh hồ sơ (28/12/2026, [FINAL-01 / #26](https://github.com/nhuy3011/project-qldacnttt/issues/26)):** Đối chiếu mã WBS/REQ, phân loại phạm vi, vai trò R của Issue #1/#2, bộ đếm RACI và cổng mốc. Đây là hiệu chỉnh tính nhất quán của tài liệu; không kích hoạt gói dự phòng, không thêm/bớt gói, không thay đổi KPI, người giữ A hay lịch baseline gốc. PM kiểm tra khi nghiệm thu FINAL-01.
