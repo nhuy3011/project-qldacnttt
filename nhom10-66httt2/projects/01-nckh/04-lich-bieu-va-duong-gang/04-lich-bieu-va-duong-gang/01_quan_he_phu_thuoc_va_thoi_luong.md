@@ -7,11 +7,11 @@
 - **Người phụ trách chính (File 01):** Ngô Thị Thanh Vân (`Data / BA`)
 - **Khung thời gian dự án:** **12 tuần** (`2026-12-01` → `2027-02-20` = **82 ngày lịch**)
 - **Tài liệu đầu vào tham chiếu (đồng bộ 100%):**
-  - [03_wbs_phan_ra_cong_viec.md](../../../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md) (Cây WBS 3 cấp — 21 `[LÕI]`, 3 `[DỰ PHÒNG]`, 7 `[NGOÀI PV]`)
-  - [02_bang_anh_xa_wbs_issues.md](../../../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md) (24 GitHub Issues `#1`–`#24`, `Start Date`, `Target Date`, `Depends on`)
-  - [01_co_cau_va_nang_luc_nguon_luc.md](../../../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md) (`Focus Factor = 0.75`, Quỹ khả dụng `630.0 h` / 12 tuần)
-  - [02_bang_uoc_luong_pert_wbs.md](../../../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md) (Ước lượng PERT `E`: `390.00 h` Core + `35.00 h` Reserve)
-  - [03_danh_gia_va_can_bang_nguon_luc.md](../../../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md) (Phân bổ `R` phối hợp đa thành viên & 14 hành động cân bằng tải `L01`–`L14`)
+  - [03_wbs_phan_ra_cong_viec.md](../../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md) (Cây WBS 3 cấp — 21 `[LÕI]`, 3 `[DỰ PHÒNG]`, 7 `[NGOÀI PV]`)
+  - [02_bang_anh_xa_wbs_issues.md](../../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md) (24 GitHub Issues `#1`–`#24`, `Start Date`, `Target Date`, `Depends on`)
+  - [01_co_cau_va_nang_luc_nguon_luc.md](../../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md) (`Focus Factor = 0.75`, Quỹ khả dụng `630.0 h` / 12 tuần)
+  - [02_bang_uoc_luong_pert_wbs.md](../../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md) (Ước lượng PERT `E`: `390.00 h` Core + `35.00 h` Reserve)
+  - [03_danh_gia_va_can_bang_nguon_luc.md](../../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md) (Phân bổ `R` phối hợp đa thành viên & 14 hành động cân bằng tải `L01`–`L14`)
 
 ---
 
@@ -22,7 +22,7 @@
 Trong quản trị dự án CNTT, **Effort** (`person-hours`) là tổng lượng công sức lao động của các thành viên để hoàn thành gói công việc, còn **Duration** (`days`) là khoảng thời gian lịch thực tế từ ngày bắt đầu (`Start Date`) đến ngày hoàn thành (`Target Date`, tính gộp cả hai đầu: $\text{Duration} = (\text{Target Date} - \text{Start Date}) + 1$).
 
 Hai đại lượng này **không trùng nhau** vì 3 đặc thù của dự án `nhom10-66httt2`:
-1. **Quỹ giờ khả dụng bán thời gian:** Nhóm gồm 5 sinh viên còn lịch học chính khóa và thi cử; theo [01_co_cau_va_nang_luc_nguon_luc.md](../../../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md) (`Focus Factor = 0.75`), mỗi thành viên chỉ đóng góp trung bình **`1.18 – 1.71 giờ hiệu dụng/ngày lịch`** (tức `8.25 – 12.0 h/tuần`).
+1. **Quỹ giờ khả dụng bán thời gian:** Nhóm gồm 5 sinh viên còn lịch học chính khóa và thi cử; theo [01_co_cau_va_nang_luc_nguon_luc.md](../../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md) (`Focus Factor = 0.75`), mỗi thành viên chỉ đóng góp trung bình **`1.18 – 1.71 giờ hiệu dụng/ngày lịch`** (tức `8.25 – 12.0 h/tuần`).
 2. **Làm việc song song (`R` đa thành viên) và hệ số giao tiếp:** Một gói có thể có `2–5` thành viên cùng giữ `R` (theo Bảng 3.3 của Task 03), nhưng hiệu suất chia sẻ không tuyến tính hoàn toàn do cần thời gian đồng bộ, review chéo PR và tích hợp.
 3. **Thời gian chạy máy / chờ GPU & Tác vụ xuyên suốt:** Các gói `4.2`, `4.4`, `5.2` phụ thuộc chu kỳ chạy trên cụm **1–2 GPU (VRAM 24GB–80GB)** và theo dõi hội tụ *reward*; gói `6.1` (*Tái lập & theo dõi thực nghiệm*) là tác vụ xuyên suốt (**Level of Effort / Hammock**), còn `7.2` khởi tạo khung sớm ở GĐ2 rồi hoàn tất ở Tuần 12.
 
@@ -41,7 +41,7 @@ $$\text{Duration (ngày)} = \left\lceil \frac{E_{\text{cá nhân chính}}}{\text
 
 Trong đó áp dụng 3 nhóm quy tắc thực tế:
 - **Nhóm A — Gói tập trung ngắn hạn (Sprint 1–2 ngày, `1.1`–`1.4`):** Thực hiện tập trung cuối tuần / phiên họp chốt phạm vi với cường độ cao (`~4.0–8.0 h/ngày` toàn nhóm) → Duration **`1–2 ngày`** (đã hoàn thành `Done`).
-- **Nhóm B — Gói kỹ thuật thực thi song song (`2.1`–`5.3`, `7.1`):** Tính theo người giữ tải giờ cao nhất trong Bảng 3.3 của [03_danh_gia_va_can_bang_nguon_luc.md](../../../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md) chia cho năng suất hiệu dụng thực tế (`~1.2–1.6 h/ngày` trong nhịp học bình thường, có tính thêm thời gian chờ GPU/batch và giãn nhịp tránh quá tải cá nhân).
+- **Nhóm B — Gói kỹ thuật thực thi song song (`2.1`–`5.3`, `7.1`):** Tính theo người giữ tải giờ cao nhất trong Bảng 3.3 của [03_danh_gia_va_can_bang_nguon_luc.md](../../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md) chia cho năng suất hiệu dụng thực tế (`~1.2–1.6 h/ngày` trong nhịp học bình thường, có tính thêm thời gian chờ GPU/batch và giãn nhịp tránh quá tải cá nhân).
 - **Nhóm C — Gói xuyên suốt / Kéo dài theo pha (`2.3`, `6.1`, `7.2`):** Duration phản ánh toàn bộ cửa sổ lịch từ lúc mở gói đến khi chốt bàn giao cuối cùng (`6.1`: 63 ngày; `7.2`: 37 ngày do soạn khung sớm ở GĐ2 theo `L13` và hoàn thiện sau Code Freeze).
 
 ---
@@ -50,7 +50,7 @@ Trong đó áp dụng 3 nhóm quy tắc thực tế:
 
 ### 2.1. Khối 21 gói `[LÕI]` (In-Scope — `390.00 person-hours`)
 
-*(Mọi giá trị `E`, `Start Date`, `Target Date` khớp 100% với [02_bang_uoc_luong_pert_wbs.md](../../../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md) và [02_bang_anh_xa_wbs_issues.md](../../../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md).)*
+*(Mọi giá trị `E`, `Start Date`, `Target Date` khớp 100% với [02_bang_uoc_luong_pert_wbs.md](../../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md) và [02_bang_anh_xa_wbs_issues.md](../../02-anh-xa-github-projects/02_bang_anh_xa_wbs_issues.md).)*
 
 | Mã WBS | Issue | Tên gói công việc | Effort `E` (h) | Nhân sự `R` & Giờ chính *(Bảng 3.3 Task 03)* | Công suất áp dụng & Lý do quy đổi | **Duration (ngày)** | `Start Date` | `Target Date` | Milestone |
 | :---: | :---: | :--- | :---: | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -79,7 +79,7 @@ Trong đó áp dụng 3 nhóm quy tắc thực tế:
 
 > **Ghi chú về 7 gói `[NGOÀI PV]` (`2.5`, `2.6`, `3.5`, `4.5`, `4.7`, `6.3`, `6.4`) và công việc ẩn (`110.0 h`):**
 > - Các gói `[NGOÀI PV]` có `Effort = 0 h` và `Duration = 0 ngày`, không đưa vào mạng công việc CPM.
-> - Nhóm công việc ẩn (`An-1`–`An-4` & `SPOF-K4/K5`, tổng `110.0 h`) là tải nền phân bổ đều vào năng lực ngày của từng thành viên (đã khấu trừ trong công suất khả dụng thực tế).
+> - Nhóm công việc ẩn (`An-1`–`An-4` & `SPOF-K4/K5`, tổng `110.0 h`) là tải nền phân bổ đều vào năng lực ngày của từng thành viên (đã tính trong Demand 500 h, không trừ lần nữa khỏi Capacity 630 h).
 
 ### 2.2. Khối 3 gói `[DỰ PHÒNG]` (`35.00 person-hours` — Chỉ kích hoạt sau Mốc 2)
 
@@ -104,96 +104,113 @@ Trong đó áp dụng 3 nhóm quy tắc thực tế:
   - **Tùy chọn / Gối đầu (*Discretionary / Soft Logic*):** Nhóm chủ động gối đầu (`SS`) hoặc kéo sớm (`L07`, `L10`, `L13`) để rút ngắn tổng thời lượng vừa khít khung **12 tuần (82 ngày)**.
   - **Bên ngoài / Tài nguyên (*External / Resource Dependency*):** Phụ thuộc cổng **Milestone Gate** hoặc giới hạn hàng đợi **1–2 GPU**.
 
-### 3.2. Bảng ma trận quan hệ phụ thuộc đầy đủ (24 gói WBS thực thi)
+### 3.2. Ma trận quan hệ phụ thuộc đầy đủ (24 gói WBS)
 
-| Mã WBS | Issue | Công việc tiền nhiệm (*Predecessors*) | Công việc kế nhiệm (*Successors*) | Loại liên kết & Lead/Lag | Bản chất phụ thuộc | Giải thích kỹ thuật & Đối chiếu lịch thực tế (`02_bang_anh_xa`) |
-| :---: | :---: | :--- | :--- | :--- | :--- | :--- |
-| **`1.1`** | `#1` | — *(Khởi động dự án)* | `1.2`, `6.1` | `SS + 0d` (`1.2`), `FS` (`6.1`) | Bắt buộc / Tùy chọn | `1.1` mở đầu ngày `2026-12-01`; `1.2` khởi động song song ngay cùng ngày sau khi chốt đề tài. |
-| **`1.2`** | `#2` | `1.1` (`#1`) | `1.3`, `2.1`, `3.1`, `4.1` | `FS + 0d` (`1.3`), `FS` (`2.1`, `3.1`, `4.1`) | Bắt buộc | Chốt ranh giới In-Scope/Out-of-Scope là tiền đề bắt buộc trước khi phân rã WBS `1.3` và mở Nhóm A, B, C. |
-| **`1.3`** | `#3` | `1.2` (`#2`) | `1.4` | `FS + 0d` (`1.3` → `1.4` sau chờ nhịp) | Bắt buộc | Phải có cây WBS 3 cấp mới lập được ma trận RACI `1.4` (`1.4` thực hiện `12-12`–`12-13` để chốt **Mốc 0**). |
-| **`1.4`** | `#4` | `1.3` (`#3`) | *(Chốt Mốc 0)* | `FS + 0d` | Bắt buộc | Hoàn tất Scope Baseline v1.0 (`CR-000`) ngày `2026-12-13`. |
-| **`2.1`** | `#5` | `1.2` (`#2`) | `2.2`, `2.3` | `FS` (`1.2` → `2.1`, sau Mốc 0) | Bắt buộc + Gate | Thu thập, lọc trùng dữ liệu mở bắt đầu `2026-12-14` ngay sau Mốc 0; kết thúc `2026-12-21`. |
-| **`2.2`** | `#6` | `2.1` (`#5`), `3.1` (`#9`) | `4.2`, `5.1`, `2.4` *(dp)* | `SS + 2d` *(với `2.1`, `3.1`)* | Tùy chọn (*Fast-tracking*) | Khi `2.1` có lô dữ liệu đầu và `3.1` có parser sơ bộ sau 2 ngày (`12-16`), `2.2` chuẩn hóa LaTeX cuốn chiếu đến `12-26`. |
-| **`2.3`** | `#7` | `2.1` (`#5`), `3.1` (`#9`) | `4.4` *(mở rộng)* | `SS + 4d` *(với `2.1`, `3.1`)* | Tùy chọn (*Fast-tracking*) | Bắt đầu viết template sinh SymPy từ `12-18`; hoàn tất tập lõi tại Mốc 1 (`12-27`) và mở rộng thêm đến `01-03` (`L01`). |
-| **`3.1`** | `#9` | `1.2` (`#2`) | `2.2`, `2.3`, `3.2`, `3.3` | `FS` (`1.2` → `3.1`, sau Mốc 0) | Bắt buộc + Gate | Parser $\text{LaTeX} \rightarrow \text{SymPy}$ chạy từ `2026-12-14` đến `2026-12-20`; là đầu vào kỹ thuật cho Verifier & chuẩn hóa dữ liệu. |
-| **`3.2`** | `#10` | `3.1` (`#9`) | `4.3`, `5.1` | `SS + 4d` *(với `3.1`)* | Tùy chọn (*Fast-tracking*) | Verifier bắt đầu `12-18` khi các hàm parse cơ bản của `3.1` hoàn thành; kết thúc đúng **Mốc 1 (`12-27`)**. |
-| **`3.3`** | `#11` | `3.1` (`#9`) | `3.4`, `4.2` | `SS + 5d` *(với `3.1`)* | Tùy chọn (*Fast-tracking*) | Giao diện `<sympy>` tool-call khởi động `12-19` khi `3.1` sắp hoàn tất; kết thúc `12-25`. |
-| **`3.4`** | `#12` | `3.3` (`#11`) | `4.3` | `SS + 2d` *(với `3.3`)* | Tùy chọn (*Fast-tracking*) | Sandbox cô lập bắt đầu `12-21` ngay sau khi chốt đặc tả gọi tool của `3.3`; vượt unit test đúng **Mốc 1 (`12-27`)**. |
-| **`4.1`** | `#13` | `1.2` (`#2`) *(cần test `2.1`)* | `5.1` | `FS` (`1.2` → `4.1`; `SS + 6d` với `2.1`) | Bắt buộc + Tài nguyên | Thiết lập & đo Baseline LLM 3B–7B (`12-20` → `12-27`) khi `2.1` sắp xong tập test sơ bộ; hoàn tất đúng **Mốc 1**. |
-| **`4.2`** | `#14` | `2.2` (`#6`), `3.3` (`#11`) | `4.4` | `FF` / Gối `2d` cuối `2.2` & `1d` cuối `3.3` | Tùy chọn (`L07`) | Kéo sớm chuẩn bị dữ liệu & config Cold-start SFT từ `12-25` (cuối Tuần 4), hoàn tất train trên GPU ngày `2027-01-04`. |
-| **`4.3`** | `#15` | `3.2` (`#10`), `3.4` (`#12`) | `4.4` | **`FS + 0d`** *(sau Mốc 1 `12-27`)* | **Bắt buộc (Hard Logic)** | Chỉ thiết kế & test hàm phần thưởng từ `12-28` khi Verifier (`3.2`) và Sandbox (`3.4`) đã đạt chuẩn tại Mốc 1 (`12-27`). |
-| **`4.4`** | `#16` | `4.2` (`#14`), `4.3` (`#15`) | `5.2`, `4.6` *(dp)*, `6.2` *(dp)* | `FS + 0d` (`4.2`), gối `2d` cuối `4.3` | **Bắt buộc + GPU** | Chuẩn bị rollout RLVR ngày `01-05` ngay sau `4.2` xong (`01-04`), tích hợp Reward `4.3` (`01-06`), hội tụ đúng **Mốc 2 (`01-24`)**. |
-| **`5.1`** | `#18` | `2.2` (`#6`), `3.2` (`#10`), `4.1` (`#13`) | `5.2`, `7.1` | `FS + 11d` *(từ `12-27` → `01-08`)* | Bắt buộc | Chờ ổn định định dạng đầu ra Mốc 1 và chia tải GĐ2; viết pipeline đánh giá tự động `01-08` → `01-24` (kịp **Mốc 2**). |
-| **`5.2`** | `#19` | `4.4` (`#16`), `5.1` (`#18`) | `5.3`, `7.2` | `SS + 14d` với `4.4` / `SS + 11d` với `5.1` | Tùy chọn (`L10`) + GPU | Kéo sớm script & chạy Baseline/SFT từ `01-19`; chạy cấu hình RLVR ngay sau `01-24` và chốt 5 cấu hình Ablation ngày `02-07`. |
-| **`5.3`** | `#20` | `5.2` (`#19`) | `7.2` | `SS + 16d` *(Lead `4d` trước cuối `5.2`)* | Tùy chọn (*Fast-tracking*) | Phân tích lỗi các cấu hình đã có điểm từ `02-04`, kết thúc cùng **Mốc 3 / Code Freeze (`02-14`)**. |
-| **`6.1`** | `#21` | `1.1` (`#1`) | `7.1` | `FS` sau Mốc 0 (`12-14`), `FF` với `7.1` | Bắt buộc (*Xuyên suốt*) | Duy trì config YAML/seed/W&B xuyên suốt 63 ngày từ `12-14` đến khi khóa cấu hình tại **Code Freeze (`02-14`)**. |
-| **`7.1`** | `#23` | `5.1` (`#18`), `6.1` (`#21`) | `7.2` | `FS` (`5.1`, trễ `8d`), `FF + 0d` (`6.1`) | Bắt buộc | Sau khi có script eval `5.1` (`01-24`), hoàn thiện `README.md` & kiểm chứng tái lập `02-02` → `02-14` (**Mốc 3**). |
-| **`7.2`** | `#24` | `5.2` (`#19`), `5.3` (`#20`), `7.1` (`#23`) | *(Bảo vệ Tuần 12)* | `SS` sớm khung GĐ2 (`L13`) + **`FS + 6d` sau `5.3`, `7.1`** | Bắt buộc + Gate | Khởi tạo khung báo cáo từ `01-15`; nhận kết quả cuối từ `5.3`, `7.1` ngày `02-14` để đồng nhất số liệu `D4`–`D6` & bảo vệ `02-20`. |
-| **`2.4`** *(DP)* | `#8` | `2.2` (`#6`) + **Mốc 2 (`4.4`)** | *(Bổ sung `D1`)* | **`FS` sau Mốc 2 (`01-24` → `01-25`)** | Tùy chọn + Gate | Chỉ kích hoạt từ `2027-01-25` nếu RLVR lõi đạt Mốc 2 và còn dư quỹ giờ Vân/Hằng. |
-| **`4.6`** *(DP)* | `#17` | `4.4` (`#16`) + **Mốc 2** | *(Bổ sung `D3`)* | **`FS + 0d` (`01-24` → `01-25`)** | Bắt buộc (nếu bật) + Gate | Mở rộng RL đa lượt chỉ chạy sau khi `4.4` RLVR đơn lượt hoàn tất tại Mốc 2 (`01-24`). |
-| **`6.2`** *(DP)* | `#22` | `4.4` (`#16`) + **Mốc 2** | *(Demo nội bộ)* | **`FS + 0d` (`01-24` → `01-25`)** | Tùy chọn + Gate | Dựng giao diện Gradio/Streamlit gắn với checkpoint RLVR sau Mốc 2 (`01-25` → `02-05`). |
+38 liên kết lõi (gồm quan hệ Issue, cổng và quan hệ kỹ thuật bổ sung) + 4 liên kết có điều kiện. Dấu âm là lead; dấu dương là lag theo ngày lịch. Tất cả 24 cặp ngày kế hoạch thỏa các ràng buộc tương ứng; 3 gói dự phòng không thuộc CPM cơ sở.
 
----
+| Hậu nhiệm | Tiền nhiệm : PDM | Cơ sở và phân loại | Phạm vi |
+|---|---|---|---|
+| 1.1 (#1) | — | Khởi động ngày 0 | Lõi |
+| 1.2 (#2) | 1.1 (#1): SS+0 | Khởi động phạm vi song song (Soft) | Lõi |
+| 1.3 (#3) | 1.2 (#2): FS+0 | Phạm vi trước WBS (Hard) | Lõi |
+| 1.4 (#4) | 1.3 (#3): FS+7 | Chờ 7 ngày, duyệt M0 (Gate) | Lõi |
+| 2.1 (#5) | 1.4 (#4): FS+0; 1.2 (#2): FS+0 | Phạm vi + M0 (Gate) | Lõi |
+| 2.2 (#6) | 2.1 (#5): SS+2; 3.1 (#9): SS+2 | Lô dữ liệu và parser đầu tiên (Soft) | Lõi |
+| 2.3 (#7) | 2.1 (#5): SS+4; 3.1 (#9): SS+4 | Mẫu và parser nền (Soft) | Lõi |
+| 2.4 (#8) | 2.2 (#6): FS+0; 4.4 (#16): FS+0 | Chỉ sau M2 và CR; dữ liệu đã chuẩn hóa (Gate) | Dự phòng |
+| 3.1 (#9) | 1.4 (#4): FS+0; 1.2 (#2): FS+0 | Phạm vi + M0 (Gate) | Lõi |
+| 3.2 (#10) | 3.1 (#9): SS+4 | Parser cơ bản (Soft) | Lõi |
+| 3.3 (#11) | 3.1 (#9): SS+5 | Đặc tả parser ổn định (Soft) | Lõi |
+| 3.4 (#12) | 3.3 (#11): SS+2 | Đặc tả tool-call (Soft) | Lõi |
+| 4.1 (#13) | 1.4 (#4): FS+0; 1.2 (#2): FS+0; 2.1 (#5): SS+6 | Phạm vi + M0, có dữ liệu test mẫu sau 6 ngày (Gate/Soft) | Lõi |
+| 4.2 (#14) | 2.2 (#6): FS-2; 3.3 (#11): FS-1 | Chuẩn bị SFT trên lô dữ liệu / tool-call đã review (Soft) | Lõi |
+| 4.3 (#15) | 3.2 (#10): FS+0; 3.4 (#12): FS+0 | Verifier và Sandbox đã qua kiểm thử (Hard) | Lõi |
+| 4.4 (#16) | 4.2 (#14): FS+0; 2.3 (#7): FS+0; 4.3 (#15): FS-2 | SFT và bộ sinh đã xong; reward gối 2 ngày nếu đã kiểm tra (Hard/Soft) | Lõi |
+| 4.6 (#17) | 4.4 (#16): FS+0 | Sau M2 và CR (Gate) | Dự phòng |
+| 5.1 (#18) | 2.2 (#6): FS+0; 3.2 (#10): FS+0; 4.1 (#13): FS+0 | Dữ liệu, Verifier, baseline model (Hard); release kế hoạch ngày 38 | Lõi |
+| 5.2 (#19) | 4.4 (#16): FS-6; 5.1 (#18): FS-6 | Chuẩn bị ablation trước khi RLVR/eval hoàn tất; chốt kết quả sau bàn giao (Soft) | Lõi |
+| 5.3 (#20) | 5.2 (#19): FS-4 | Phân tích lỗi trên kết quả từng lô (Soft) | Lõi |
+| 6.1 (#21) | 1.4 (#4): FS+0; 1.1 (#1): FS+0 | M0 mở log/config; xuyên suốt đến M3 (Gate/LOE) | Lõi |
+| 6.2 (#22) | 4.4 (#16): FS+0 | Sau M2 và CR (Gate) | Dự phòng |
+| 7.1 (#23) | 5.1 (#18): FS+0; 6.1 (#21): FF+0 | Eval hoàn tất; README chốt cùng log tại M3 (Hard/Gate); release ngày 63 | Lõi |
+| 7.2 (#24) | 4.4 (#16): SS+10; 5.2 (#19): FF+13; 5.3 (#20): FF+6; 7.1 (#23): FF+6 | Soạn khung sau 10 ngày RLVR; chốt sau Ablation, phân tích và README (Soft/Gate) | Lõi |
 
-## Phần 4. Sơ Đồ Mạng Phụ Thuộc Tổng Quan & Đầu Vào Cho File 02 (CPM)
+- Release kế hoạch #18 tại ngày 38 (08/01/2027), #23 tại ngày 63 (02/02/2027); không biến thời gian chờ nguồn lực thành phụ thuộc kỹ thuật giả. M0 13/12/2026; M1 27/12/2026 (baseline #13 phải xong); M2 24/01/2027 (#16, #18); M3 14/02/2027; bảo vệ NCKH 20/02/2027. Bảo vệ BTL CSE392 ngày 15/01/2027 là lịch khác.
+- Các gói gối đầu chỉ bắt đầu trên đầu vào đã đủ điều kiện; không bỏ qua kiểm thử/acceptance criteria hoặc đổi phạm vi.
+- #8, #17, #22 chỉ được kích hoạt sau M2 qua CR và kiểm tra 35 h nguồn lực; không tự cộng vào baseline lõi.
 
-### 4.1. Sơ đồ luồng phụ thuộc tổng thể (Precedence Diagram)
+## Phần 4. Sơ đồ mạng phụ thuộc PDM
 
 ```mermaid
-flowchart LR
-    subgraph M0["Mốc 0: Khởi tạo (12-01 → 12-13)"]
-        T1["1.1 Tổng quan<br/>(1d)"] --> T2["1.2 Phạm vi<br/>(2d)"]
-        T2 --> T3["1.3 WBS<br/>(2d)"]
-        T3 --> T4["1.4 RACI<br/>(2d)"]
-    end
-
-    subgraph M1["Mốc 1: Dữ liệu D1, SymPy D2 & Baseline (12-14 → 12-27)"]
-        T2 --> T21["2.1 Thu thập DL<br/>(8d)"]
-        T2 --> T31["3.1 LaTeX→SymPy<br/>(7d)"]
-        T21 -. "SS+2d" .-> T22["2.2 Chuẩn hóa<br/>(11d)"]
-        T31 -. "SS+2d" .-> T22
-        T21 -. "SS+4d" .-> T23["2.3 Bộ sinh SymPy<br/>(17d, đến 01-03)"]
-        T31 -. "SS+4d" .-> T23
-        T31 -. "SS+4d" .-> T32["3.2 Verifier<br/>(10d)"]
-        T31 -. "SS+5d" .-> T33["3.3 Tool-use<br/>(7d)"]
-        T33 -. "SS+2d" .-> T34["3.4 Sandbox<br/>(7d)"]
-        T2 --> T41["4.1 Baseline<br/>(8d)"]
-    end
-
-    subgraph M2["Mốc 2: RLVR D3 & Eval Script (12-25 → 01-24)"]
-        T22 -. "Gối 2d" .-> T42["4.2 Cold-start SFT<br/>(11d)"]
-        T33 -. "Gối 1d" .-> T42
-        T32 --> T43["4.3 Reward Func<br/>(10d)"]
-        T34 --> T43
-        T42 --> T44["4.4 RLVR GRPO/PPO<br/>(20d)"]
-        T43 -. "Gối 2d" .-> T44
-        T22 --> T51["5.1 Eval Script<br/>(17d)"]
-        T32 --> T51
-        T41 --> T51
-    end
-
-    subgraph M3["Mốc 3 & Bảo vệ: Ablation, Tài liệu & Báo cáo (01-15 → 02-20)"]
-        T1 --> T61["6.1 Tái lập & Log<br/>(63d xuyên suốt)"]
-        T44 -. "SS+14d" .-> T52["5.2 Ablation Study<br/>(20d)"]
-        T51 -. "SS+11d" .-> T52
-        T52 -. "SS+16d" .-> T53["5.3 Phân tích lỗi<br/>(11d)"]
-        T51 --> T71["7.1 README & Tái lập<br/>(13d)"]
-        T61 -. "FF" .-> T71
-        T52 --> T72["7.2 Báo cáo & Slide<br/>(37d, đến 02-20)"]
-        T53 --> T72
-        T71 --> T72
-    end
-
-    subgraph DP["Khối Dự Phòng sau Mốc 2 (01-25 → 02-06)"]
-        T44 -. "Mốc 2 (nếu bật)" .-> T24["2.4 Test Việt (10d)"]
-        T44 -. "Mốc 2 (nếu bật)" .-> T46["4.6 Multi-turn RL (13d)"]
-        T44 -. "Mốc 2 (nếu bật)" .-> T62["6.2 Web Demo (12d)"]
-    end
+flowchart TD
+    T1["1.1 (#1)"]
+    T2["1.2 (#2)"]
+    T3["1.3 (#3)"]
+    T4["1.4 (#4)"]
+    T5["2.1 (#5)"]
+    T6["2.2 (#6)"]
+    T7["2.3 (#7)"]
+    T9["3.1 (#9)"]
+    T10["3.2 (#10)"]
+    T11["3.3 (#11)"]
+    T12["3.4 (#12)"]
+    T13["4.1 (#13)"]
+    T14["4.2 (#14)"]
+    T15["4.3 (#15)"]
+    T16["4.4 (#16)"]
+    T18["5.1 (#18)"]
+    T19["5.2 (#19)"]
+    T20["5.3 (#20)"]
+    T21["6.1 (#21)"]
+    T23["7.1 (#23)"]
+    T24["7.2 (#24)"]
+    T1 -->|"SS+0"| T2
+    T2 -->|"FS+0"| T3
+    T3 -->|"FS+7"| T4
+    T4 -->|"FS+0"| T5
+    T4 -->|"FS+0"| T9
+    T4 -->|"FS+0"| T13
+    T4 -->|"FS+0"| T21
+    T2 -->|"FS+0"| T5
+    T2 -->|"FS+0"| T9
+    T2 -->|"FS+0"| T13
+    T1 -->|"FS+0"| T21
+    T5 -->|"SS+2"| T6
+    T9 -->|"SS+2"| T6
+    T5 -->|"SS+4"| T7
+    T9 -->|"SS+4"| T7
+    T9 -->|"SS+4"| T10
+    T9 -->|"SS+5"| T11
+    T11 -->|"SS+2"| T12
+    T5 -->|"SS+6"| T13
+    T6 -->|"FS-2"| T14
+    T11 -->|"FS-1"| T14
+    T10 -->|"FS+0"| T15
+    T12 -->|"FS+0"| T15
+    T14 -->|"FS+0"| T16
+    T7 -->|"FS+0"| T16
+    T15 -->|"FS-2"| T16
+    T6 -->|"FS+0"| T18
+    T10 -->|"FS+0"| T18
+    T13 -->|"FS+0"| T18
+    T16 -->|"FS-6"| T19
+    T18 -->|"FS-6"| T19
+    T19 -->|"FS-4"| T20
+    T18 -->|"FS+0"| T23
+    T21 -->|"FF+0"| T23
+    T16 -->|"SS+10"| T24
+    T19 -->|"FF+13"| T24
+    T20 -->|"FF+6"| T24
+    T23 -->|"FF+6"| T24
+    T8["2.4 (#8) dự phòng"]
+    T17["4.6 (#17) dự phòng"]
+    T22["6.2 (#22) dự phòng"]
+    T6 -. "FS+0; CR" .-> T8
+    T16 -. "FS+0; CR" .-> T8
+    T16 -. "FS+0; CR" .-> T17
+    T16 -. "FS+0; CR" .-> T22
 ```
 
-### 4.2. Chuỗi phụ thuộc găng gợi ý chuyển sang File 02 (`02_mang_cong_viec_va_duong_gang_cpm.md`)
+### 4.2. Đầu vào CPM và kiểm soát lịch biểu
 
-Từ bảng Duration và ma trận phụ thuộc trên, File 02 sẽ tính toán chi tiết `ES, EF, LS, LF, Total Float, Free Float` theo chuỗi xương sống dài **82 ngày lịch** (`2026-12-01` → `2027-02-20`):
-- **Chuỗi khởi tạo & nền tảng (`Mốc 0 → Mốc 1`):** `1.1` → `1.2` → `3.1` → `3.2` / `3.3` → `3.4` *(về đích Mốc 1 ngày `2026-12-27`)*.
-- **Chuỗi lõi huấn luyện & đánh giá (`Mốc 1 → Mốc 2 → Mốc 3 → Bảo vệ`):** `3.2` / `3.4` → `4.3` *(bắt buộc `FS` từ `12-28`)* → `4.4` *(kết thúc `2027-01-24`)* → `5.2` *(gối đầu từ `01-19`, kết thúc `02-07`)* → `5.3` *(gối đầu từ `02-04`, kết thúc `02-14` Code Freeze)* → `7.2` *(chốt bảo vệ `2027-02-20`)*.
-- **Lưu ý tài nguyên cho File 03 (`Gantt & Tối ưu tiến độ`):** Ba gói sử dụng GPU nặng (`4.2`: `24 GPU-h` đến `01-04`, `4.4`: `48 GPU-h` từ `01-05`–`01-24`, `5.2`: `36 GPU-h` từ `01-19`–`02-07`) đã được sắp xếp **nối tiếp hoặc chỉ giao thoa nhẹ giai đoạn chuẩn bị script**, tránh xung đột đồng thời trên cụm **1–2 GPU** của nhóm.
+Đợt 05 FINAL-01 (28/12/2026) thống nhất 38 liên kết lõi với File 02; tổng 21 gói lõi 390 h, 110 h ẩn/SPOF = 500 h baseline effort, 35 h dự phòng tách riêng. Duration là cửa sổ lịch, không cộng 21 Duration vì chúng chồng lấn. Hạn NCKH thực tế 82 ngày lịch; 84 ngày chỉ là trần 12 tuần, không phải hạn đã duyệt. #21 là LOE/Hammock; không diễn giải như chuỗi kỹ thuật 63 ngày nối tiếp. Không đổi Start/Target Date, Estimate hay milestone khi rà soát.
