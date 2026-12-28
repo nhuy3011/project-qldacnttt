@@ -4,10 +4,10 @@
 - **Thời gian thực hiện dự kiến:** 12 tuần (`Mốc 0` → `Mốc 1` → `Mốc 2` → `Mốc 3 / Code Freeze` → `Bảo vệ Tuần 12`)
 - **Hạ tầng tính toán mục tiêu:** 1–2 GPU nghiên cứu (VRAM 24GB–80GB)
 - **Bộ tài liệu phạm vi liên quan:**
-  - `danhsachnhom.md` (Danh sách thành viên, mã sinh viên và phân công nhiệm vụ)
-  - `02_tuyen_bo_pham_vi.md` (Tuyên bố phạm vi dự án — In-Scope / Out-of-Scope, Deliverables `D1`–`D6`, Giả định & Ràng buộc)
-  - `03_wbs_phan_ra_cong_viec.md` (Cấu trúc phân rã công việc WBS 3 cấp, Từ điển WBS, Phụ thuộc & Milestone Gate)
-  - `04_raci_va_kiem_soat_pham_vi.md` (Ma trận RACI `REQ-01`–`REQ-27`, Kiểm soát phạm vi & Quy trình Change Control)
+  - [danhsachnhom.md](../../../danhsachnhom.md) (Danh sách thành viên, mã sinh viên và phân công nhiệm vụ)
+  - [02_tuyen_bo_pham_vi.md](02_tuyen_bo_pham_vi.md) (Tuyên bố phạm vi dự án — In-Scope / Out-of-Scope, Deliverables `D1`–`D6`, Giả định & Ràng buộc)
+  - [03_wbs_phan_ra_cong_viec.md](03_wbs_phan_ra_cong_viec.md) (Cấu trúc phân rã công việc WBS 3 cấp, Từ điển WBS, Phụ thuộc & Milestone Gate)
+  - [04_raci_va_kiem_soat_pham_vi.md](04_raci_va_kiem_soat_pham_vi.md) (Ma trận RACI `REQ-01`–`REQ-27`, Kiểm soát phạm vi & Quy trình Change Control)
 
 ---
 
