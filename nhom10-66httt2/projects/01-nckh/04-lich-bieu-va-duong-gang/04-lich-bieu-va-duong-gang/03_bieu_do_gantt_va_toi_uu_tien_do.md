@@ -17,7 +17,7 @@
 
 ## Phần 1. Biểu Đồ Gantt Tiến Độ Thực Hiện 12 Tuần (`2026-12-01` → `2027-02-20`)
 
-Biểu đồ Gantt dưới đây trực quan hóa toàn bộ **21 gói công việc `[LÕI]`**, **4 cột mốc kiểm soát (Milestones)** và **3 gói `[DỰ PHÒNG]`** theo đúng ngày bắt đầu (`Start Date`) và ngày kết thúc (`Target Date`) đã đồng bộ trên GitHub Projects:
+Biểu đồ Gantt dưới đây trực quan hóa toàn bộ **21 gói công việc `[LÕI]`**, **5 cột mốc kiểm soát (Milestones)** và **3 gói `[DỰ PHÒNG]`** theo đúng ngày bắt đầu (`Start Date`) và ngày kết thúc (`Target Date`) theo bảng ánh xạ Task 02 (lịch kế hoạch, không phải tiến độ thực tế):
 
 ```mermaid
 gantt
@@ -26,19 +26,19 @@ gantt
     axisFormat  %d/%m
 
     section Mốc 0 - Khởi tạo
-    WBS 1.1 Tổng quan & SMART (#1 - Vân)          :done, t01, 2026-12-01, 2026-12-02
-    WBS 1.2 Tuyên bố phạm vi (#2 - Du)             :done, t02, 2026-12-01, 2026-12-03
-    WBS 1.3 WBS 3 cấp & Từ điển (#3 - Diệu)        :done, t03, 2026-12-03, 2026-12-05
-    WBS 1.4 RACI & Kiểm soát phạm vi (#4 - Hằng)   :done, t04, 2026-12-12, 2026-12-14
+    WBS 1.1 Tổng quan & SMART (#1 - Vân)          :crit, done, t01, 2026-12-01, 2026-12-02
+    WBS 1.2 Tuyên bố phạm vi (#2 - Du)             :crit, done, t02, 2026-12-01, 2026-12-03
+    WBS 1.3 WBS 3 cấp & Từ điển (#3 - Diệu)        :crit, done, t03, 2026-12-03, 2026-12-05
+    WBS 1.4 RACI & Kiểm soát phạm vi (#4 - Hằng)   :crit, done, t04, 2026-12-12, 2026-12-14
     Cổng Mốc 0 (Chốt Scope Baseline)               :milestone, m0, 2026-12-13, 0d
 
     section Mốc 1 - Dữ liệu D1 & SymPy D2
-    WBS 2.1 Thu thập & lọc Giải tích (#5 - Vân)    :t05, 2026-12-14, 2026-12-22
-    WBS 2.2 Chuẩn hóa LaTeX (#6 - Vân)             :t06, 2026-12-16, 2026-12-27
+    WBS 2.1 Thu thập & lọc Giải tích (#5 - Vân)    :crit, t05, 2026-12-14, 2026-12-22
+    WBS 2.2 Chuẩn hóa LaTeX (#6 - Vân)             :crit, t06, 2026-12-16, 2026-12-27
     WBS 2.3 Bộ sinh SymPy (#7 - Vân)               :t07, 2026-12-18, 2027-01-04
-    WBS 3.1 LaTeX sang SymPy (#9 - Du)             :t09, 2026-12-14, 2026-12-21
+    WBS 3.1 LaTeX sang SymPy (#9 - Du)             :crit, t09, 2026-12-14, 2026-12-21
     WBS 3.2 Symbolic Verifier (#10 - Du)           :crit, t10, 2026-12-18, 2026-12-28
-    WBS 3.3 Giao diện Tool-use (#11 - Du)          :t11, 2026-12-19, 2026-12-26
+    WBS 3.3 Giao diện Tool-use (#11 - Du)          :crit, t11, 2026-12-19, 2026-12-26
     WBS 3.4 Sandbox & Timeout (#12 - Du)           :crit, t12, 2026-12-21, 2026-12-28
     WBS 4.1 Baseline LLM 3B-7B (#13 - Diệu)        :t13, 2026-12-20, 2026-12-28
     Cổng Mốc 1 (Đạt Unit Test & Data Split)       :milestone, m1, 2026-12-27, 0d
@@ -51,10 +51,10 @@ gantt
     Cổng Mốc 2 (RLVR hội tụ > Baseline)            :milestone, m2, 2027-01-24, 0d
 
     section Mốc 3 - Đánh giá D4, Tái lập & Báo cáo
-    WBS 6.1 Tái lập & Logging W&B (#21 - Ý)        :active, t21, 2026-12-14, 2027-02-15
+    WBS 6.1 Tái lập & Logging W&B (#21 - Ý)        :crit, t21, 2026-12-14, 2027-02-15
     WBS 5.2 Ablation Study 5 cấu hình (#19 - Hằng) :crit, t19, 2027-01-19, 2027-02-08
     WBS 5.3 Phân tích lỗi & Case Study (#20 - Hằng):crit, t20, 2027-02-04, 2027-02-15
-    WBS 7.1 Tài liệu kỹ thuật & README (#23 - Ý)   :t23, 2027-02-02, 2027-02-15
+    WBS 7.1 Tài liệu kỹ thuật & README (#23 - Ý)   :crit, t23, 2027-02-02, 2027-02-15
     Cổng Mốc 3 (Code Freeze Tuần 11)               :milestone, m3, 2027-02-14, 0d
 
     section Tuần 12 - Bảo vệ Đồ án
@@ -66,6 +66,8 @@ gantt
     WBS 4.6 Multi-turn Tool RL (#17 - Diệu)        :t17, 2027-01-25, 2027-02-07
     WBS 6.2 Web Demo Gradio (#22 - Hằng)           :t22, 2027-01-25, 2027-02-06
 ```
+
+**Chú giải:** `crit` là 18 gói TF=0 theo CPM kỹ thuật; #21 là LOE/Hammock. #13/#18 không tô đỏ kỹ thuật nhưng hết dư địa theo M1/M2; #7 còn 1 ngày. 4 gói Done theo Task 02, các thanh khác là lịch kế hoạch; 3 gói dự phòng chỉ khi CR được duyệt. Mốc kim cương hiển thị ngày hạn, không biểu thị tiến độ thực tế.
 
 *(Ghi chú kỹ thuật: Trong cú pháp `gantt` của Mermaid, ngày kết thúc là mốc cận trên độc quyền — exclusive end date — nên các thanh hiển thị cộng `+1` ngày so với `Target Date` để thanh đồ họa bao phủ trọn vẹn ngày làm việc cuối cùng của từng gói.)*
 
@@ -119,55 +121,47 @@ gantt
 
 ### 2.4. Nguyên tắc kiểm soát Schedule Baseline
 
-1. **Ngưỡng cảnh báo sai lệch tiến độ:** Theo dõi hàng tuần qua `Roadmap View` trên GitHub Projects; nếu bất kỳ gói nằm trên đường găng (`3.2`, `3.4`, `4.2`, `4.3`, `4.4`, `5.2`, `5.3`, `7.2`) bị trễ $\ge 2$ ngày so với `Target Date`, phải báo cáo ngay cho PM Nguyễn Thị Như Ý để kích hoạt phương án nén tiến độ ở Phần 3.
+1. **Ngưỡng cảnh báo sai lệch tiến độ:** Theo dõi hàng tuần qua `Roadmap View` trên GitHub Projects; khi dự báo trễ bất kỳ cạnh chặt hoặc gói TF=0 tại File 02, hoặc #13/#18 vượt hạn cổng M1/M2, báo PM ngay; #7 cảnh báo khi dùng hết 1 ngày float. Chỉ xét phương án nén ở Phần 3 sau khi kiểm tra lại mạng và nguồn lực.
 2. **Bảo vệ mốc Code Freeze (`2027-02-14`):** Mọi thay đổi mã nguồn sau `2027-02-14` bị khóa để giữ nguyên tính đồng nhất số liệu giữa `D4`, `D5` và `D6`.
 3. **Thay đổi Baseline:** Mọi điều chỉnh `Target Date` làm dịch chuyển Mốc 1–3 phải đi qua phiếu **Change Request** theo quy trình tại `04_raci_va_kiem_soat_pham_vi.md`.
 
 ---
 
-## Phần 3. Tối Ưu Tiến Độ — Nén Tiến Độ (Fast Tracking & Crashing)
+## Phần 3. Tối ưu tiến độ — Fast Tracking & Crashing (rà soát FINAL-01, đợt 05)
 
-*(Phần này do **Nguyễn Thị Diệu** phụ trách thực hiện theo phân công Task 04 của nhóm.)*
+Phần phụ trách theo phân công: Nguyễn Thị Diệu. Dùng đúng mạng 38 liên kết File 02; tính lại forward pass với release #18=38, #23=63, LOE #21 giữ 63 ngày, không đổi gate và phạm vi. Ngày là chỉ số nửa mở kể từ 01/12/2026. Đây là phương án mô phỏng, không phải lịch mới đã duyệt hoặc chi phí phát sinh thực tế.
 
-- [ ] Phân tích **Fast Tracking** (song song hóa các cặp gói công việc trên đường găng và mức rủi ro *rework*).
-- [ ] Phân tích **Crashing** (bổ sung giờ/tài nguyên GPU hoặc điều chuyển nhân lực để rút ngắn thời lượng gói găng và đánh giá chi phí tăng thêm).
-- [ ] Tổng hợp phương án rút ngắn tiến độ tối ưu giữ nguyên mốc **Code Freeze (`2027-02-14`)** và **Bảo vệ (`2027-02-20`)**.
-## Phần 3. Tối Ưu Tiến Độ – Nén Tiến Độ (Fast Tracking & Crashing)
+### 3.1. Fast Tracking (gối đầu có kiểm soát)
 
-*(Phần này do **Nguyễn Thị Diệu** phụ trách thực hiện theo phân công Task 04 của nhóm.)*
+| Cặp | Baseline | Kịch bản | Rủi ro và biện pháp |
+|---|---|---|---|
+| 4.2→4.4 | FS+0 | FS−2 | Chuẩn bị môi trường/rollout trên checkpoint đã review; khóa chuẩn tool-call; #15 vẫn chặn #16, không rút 2 ngày toàn mạng. |
+| 4.4→5.2 | FS−6 | FS−8 | Chạy trước baseline/SFT trên test đã đóng băng; #18 vẫn giữ ngày hoàn thành 55 nên #19 không khởi động sớm hơn. |
+| 5.2→5.3 | FS−4 | FS−6 | Phân loại lỗi theo lô; cập nhật lại khi đủ 5 cấu hình; rủi ro rework. |
 
-### 3.1. Phân tích phương án Fast Tracking (Song song hóa các gói trên đường găng)
+Không dự kiến chi thêm tiền mặt cho kịch bản này, nhưng rework và giờ nhân sự có thể phát sinh; không bảo đảm tiết kiệm 4–6 ngày dự án.
 
-Kỹ thuật **Fast Tracking** rút ngắn tổng thời gian lịch bằng cách cho phép các cặp công việc vốn chạy nối tiếp (`FS`) chuyển sang chạy **gối đầu song song (`SS` / Lead)** mà **không làm tăng chi phí trực tiếp**, nhưng có thể phát sinh rủi ro **làm lại (*rework*)**.
+### 3.2. Crashing (tăng nguồn lực có điều kiện)
 
-| Cặp gói áp dụng | Trạng thái gốc | Phương án Fast Tracking (Gối đầu) | Số ngày rút ngắn | Rủi ro *Rework* & Biện pháp kiểm soát |
-| :--- | :---: | :--- | :---: | :--- |
-| **`4.2` → `4.4`** *(Cold-start SFT → RLVR)* | `FS + 0` (`4.4` chờ `4.2` xong ngày `01-04`) | **Gối đầu `2 ngày` (`FS − 2`):** Thiết lập trước môi trường `TRL/veRL`, YAML config và kiểm thử rollout trên checkpoint SFT trung gian từ `2027-01-03`. | **2 ngày** | **Trung bình:** Nếu checkpoint cuối thay đổi cấu trúc prompt `<sympy>`, phải chỉnh lại parser. *Kiểm soát:* Khóa chuẩn thẻ `<sympy>` ngay từ `3.3` (`2026-12-25`). |
-| **`4.4` → `5.2`** *(RLVR → Ablation Study)* | `FS − 6` (đã kéo sớm `L10`) | **Đẩy sớm chạy cấu hình Baseline/SFT:** Viết script eval tự động và chạy trước 2/5 cấu hình (Zero-shot, SFT) ngay trong lúc `4.4` đang huấn luyện vòng cuối RLVR. | **2–3 ngày** | **Thấp:** Chỉ chạy lại nếu bộ `test` thay đổi. *Kiểm soát:* Đóng băng tập `test` tại **Mốc 1 (`2026-12-27`)**. |
-| **`5.2` → `5.3`** *(Ablation → Phân tích lỗi)* | `FS − 4` (`02-04` → `02-14`) | **Phân tích cuốn chiếu theo từng cấu hình:** Khi có kết quả JSON của cấu hình 1–3, Hằng & Vân phân loại ngay 4 nhóm lỗi điển hình trước khi `5.2` chạy xong cấu hình 5. | **2 ngày** | **Thấp–TB:** Kết luận tỷ lệ lỗi tổng thể có thể lệch nhẹ khi thêm cấu hình cuối. *Kiểm soát:* Dùng script thống kê tự động cập nhật lại bảng tổng hợp ngày `02-08`. |
+| Gói | D gốc → D giả định | GPU-hours thay thế | Giờ công bổ sung | Chi phí quy đổi Task 03 |
+|---|---|---:|---:|---:|
+| 4.2 | 11→9 ngày | 4 | 4 (Du ×80k) | 440.000 đ |
+| 4.4 | 20→17 ngày | 10 | 6 (Diệu/Du ×80k) | 780.000 đ |
+| 5.2 | 20→17 ngày | 6 | 5 (Hằng/Vân ×70k) | 530.000 đ |
+| 5.3 | 11→9 ngày | 0 | 6 (Ý 2×80k; Vân/Hằng 4×70k) | 440.000 đ |
+| Tổng | 10 ngày giảm cục bộ, **không cộng thành rút 10 ngày dự án** | 20 | 21 | 2.190.000 đ (600.000 tiền mặt; 1.590.000 nhân công) |
 
-- **Tổng hiệu quả Fast Tracking tiềm năng:** Có thể tiết kiệm thêm **`4–6 ngày lịch`** nếu một trong các gói `4.2`, `4.4`, `5.2` phát sinh trễ nhẹ mà **không phát sinh thêm chi phí tiền mặt (`0 VNĐ`)**.
+GPU 30.000 đ/h là giả định dự toán Task 03; 20 giờ thuê là phần thay thế khi thiếu trong nhu cầu 120 GPU-hours, không cộng thành 140. Không giả định chạy 2 GPU gấp đôi tốc độ. Xác nhận quota, VRAM, pilot, lịch cấp phát và tải từng thành viên trước khi dùng 21 h trong dự phòng 75 h; không mua hay thay đổi ngân sách tự động. Với BAC BTL 200.000 đ/h, 21 h tương đương 4.200.000 đ (khác đơn giá Task 03); khoản thuê 600.000 đ đã thuộc dự toán trực tiếp nếu dùng đúng hạn mức, không cộng hai lần. Nếu thay đổi baseline, lập CR, tính lại BAC, nguồn lực và lịch.
 
-### 3.2. Phân tích phương án Crashing (Bổ sung nguồn lực & đánh giá chi phí tăng thêm)
+### 3.3. Kiểm chứng tác động tới đường găng toàn mạng
 
-Kỹ thuật **Crashing** bổ sung **giờ công nhân sự** (đơn giá quy đổi `80.000 VNĐ/h` cho PM/ML-RL/SymPy và `70.000 VNĐ/h` cho Data/QA theo `05_du_toan_chi_phi_va_ha_tang.md`) hoặc **thuê thêm Cloud GPU** (đơn giá giả định **`30.000 VNĐ/GPU-hour`** trong ngân sách dự phòng `600.000 VNĐ / 20 GPU-hours`) để trực tiếp rút ngắn thời lượng các gói găng rủi ro cao:
+| Kịch bản | EF #16 (RLVR) | EF #18 (Eval) | EF #19 (Ablation) | EF #20 (Phân tích) | EF #23 (README/LOE) | Kết thúc #24 |
+|---|---:|---:|---:|---:|---:|---:|
+| Baseline | 55 | 55 | 69 | 76 | 76 | **82** |
+| Fast Tracking (3 cạnh) | 55 | 55 | 69 | 74 | 76 | **82** |
+| Crashing (4 duration) | 52 | 55 | 66 | 71 | 76 | **82** |
+| Kết hợp 2 phương án | 52 | 55 | 66 | 69 | 76 | **82** |
 
-| Gói găng mục tiêu | Thời lượng gốc | Thời lượng sau Crash | Ngày rút được | Biện pháp Crashing cụ thể | Chi phí tăng thêm dự kiến (VNĐ) |
-| :---: | :---: | :---: | :---: | :--- | ---: |
-| **`4.2`** *(Cold-start SFT)* | `11 ngày` | `9 ngày` | **2 ngày** | Thuê **+4 GPU-hours** Cloud (tránh chờ hàng đợi Lab) + **+4 h** hỗ trợ từ Du (`4 × 80.000`). | `4 × 30.000 + 4 × 80.000` = **440.000 VNĐ** |
-| **`4.4`** *(RLVR GRPO/PPO)* | `20 ngày` | `17 ngày` | **3 ngày** | Thuê **+10 GPU-hours** Cloud (chạy song song 2 GPU tốc độ rollout gấp đôi) + **+6 h** pair-work Diệu & Du (`6 × 80.000`). | `10 × 30.000 + 6 × 80.000` = **780.000 VNĐ** |
-| **`5.2`** *(Ablation Study)* | `20 ngày` | `17 ngày` | **3 ngày** | Thuê **+6 GPU-hours** Cloud chạy song song 5 cấu hình đối chứng + **+5 h** hỗ trợ tổng hợp từ Hằng/Vân (`5 × 70.000`). | `6 × 30.000 + 5 × 70.000` = **530.000 VNĐ** |
-| **`5.3`** *(Phân tích lỗi)* | `11 ngày` | `9 ngày` | **2 ngày** | Tăng cường **+6 h** nhân lực chia đều cho Ý (`2 h × 80k`), Vân (`2 h × 70k`), Hằng (`2 h × 70k`). | `160.000 + 280.000` = **440.000 VNĐ** |
-| **TỔNG TỐI ĐA (nếu Crash toàn bộ)** | — | — | **Tối đa 10 ngày** | Sử dụng đúng **20 GPU-hours** dự phòng (`600.000 VNĐ` tiền mặt) + `21 h` nhân công quy đổi (`1.590.000 VNĐ`). | **2.190.000 VNĐ** *(trong đó **600.000 VNĐ** tiền mặt)* |
+Fast Tracking giúp #20 xong sớm 2 ngày; Crashing giúp #16 sớm 3 ngày, #20 sớm 5 ngày; kết hợp giúp #20 sớm 7 ngày. Tuy nhiên #18 vẫn chặn #19, nhánh #21→#23→#24 giữ EF=82. Vì vậy các phương án bảo vệ mốc/giảm nguy cơ trễ, **không rút ngắn baseline toàn dự án trong mô hình hiện tại**.
 
-> **Lưu ý hạch toán:** Khoản **600.000 VNĐ** thuê 20 GPU-hours **đã nằm sẵn trong quỹ dự phòng GPU** tại `05_du_toan_chi_phi_va_ha_tang.md` mục 3.3, còn `21 h` nhân công tăng thêm vẫn nằm gọn trong **quỹ dự phòng `75.00 h` (15%)** của `02_bang_uoc_luong_pert_wbs.md`.
-
-### 3.3. Tổng hợp phương án rút ngắn tiến độ tối ưu (Giữ vững Code Freeze & Bảo vệ)
-
-Để vừa đảm bảo **chất lượng thực nghiệm**, vừa **tối thiểu hóa chi phí tiền mặt**, nhóm thống nhất lộ trình nén tiến độ theo thứ tự ưu tiên **3 bậc**:
-
-1. **Bậc 1 — Ưu tiên Fast Tracking (0 VNĐ tiền mặt):** Áp dụng mặc định gối đầu **`4.2 → 4.4`**, **`4.4 → 5.2`** và **`5.2 → 5.3`** để tạo đệm an toàn tự nhiên, bảo đảm không phải cắt giảm số lượng cấu hình Ablation.
-2. **Bậc 2 — Crashing cục bộ khi phát sinh trễ trên GPU (`4.4` hoặc `5.2`):** Chỉ kích hoạt thuê **6–10 GPU-hours Cloud (`180.000 – 300.000 VNĐ`)** nếu tốc độ rollout RLVR chậm hơn dự kiến quá 2 ngày sau `2027-01-12` (giữa GĐ2) nhằm giữ vững **Mốc 2 (`2027-01-24`)**.
-3. **Bậc 3 — Ngưỡng bảo vệ cứng cho 2 mốc chốt:**
-   - **Code Freeze (`2027-02-14`):** Tuyệt đối không mở thêm gói dự phòng (`2.4`, `4.6`, `6.2`) sau `2027-01-25` nếu `4.4` trễ quá 2 ngày; ưu tiên chốt đủ 5 cấu hình Ablation `5.2` và tài liệu `7.1`.
-   - **Bảo vệ Tuần 12 (`2027-02-20`):** Nhờ khung báo cáo `7.2` đã được soạn trước từ `2027-01-15` (`L13`), nhóm luôn có trọn **6 ngày (`02-15` → `02-20`)** sau Code Freeze để rà soát số liệu `D4`–`D6`, thiết kế slide và tổng duyệt thuyết trình.
+Ưu tiên: giữ nguyên baseline v1.0; gối đầu chỉ sau khi đầu vào đủ điều kiện; nếu pilot GPU cho thấy nguy cơ trễ M2, mô phỏng nén cục bộ và kiểm tra quỹ giờ/GPU trước CR; không kích hoạt dự phòng nếu luồng lõi trễ. M3 Code Freeze 14/02/2027, 6 ngày hoàn thiện báo cáo 15–20/02/2027; giữ mốc bảo vệ NCKH 20/02. BTL CSE392 bảo vệ 15/01/2027, M_FINAL 14/01/2027, không thay thế các mốc này.
