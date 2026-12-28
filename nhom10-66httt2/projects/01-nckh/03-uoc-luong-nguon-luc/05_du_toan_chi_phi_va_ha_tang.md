@@ -111,7 +111,7 @@ Tổng chi phí nhân công kể cả dự phòng
 
 | STT | Hạng mục | Quy mô / Cấu hình | Mục đích | Hình thức sử dụng |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | Laptop cá nhân | 5 máy, RAM 8–16GB | Viết code, xử lý dữ liệu, tài liệu, Unit Test | Tận dụng thiết bị sẵn có |
+| 1 | Laptop cá nhân | 5 máy: Core i7, RAM 16 GB, lưu trữ 512 GB/máy theo PM xác nhận; GPU/VRAM chưa kiểm kê | Viết code, xử lý dữ liệu, tài liệu, Unit Test | Tận dụng thiết bị sẵn có |
 | 2 | GPU nghiên cứu | 1–2 GPU, VRAM 24GB–80GB | Baseline, SFT, RLVR, Ablation | Ưu tiên Lab/Server |
 | 3 | Kaggle GPU | Tối đa 30 giờ/tuần/tài khoản theo giả định tài liệu đầu vào | Chạy thử nghiệm và dự phòng | Miễn phí theo hạn mức |
 | 4 | Google Colab | Free/Pro tùy hạn mức | Kiểm tra pipeline, chạy thử nghiệm nhỏ | Ưu tiên Free |
@@ -137,7 +137,7 @@ Quy ước: `1 GPU-hour` là sử dụng một GPU trong một giờ. Nếu sử
 
 Nhóm ưu tiên sử dụng GPU của phòng Lab hoặc Server nghiên cứu để giảm chi phí thuê ngoài.
 
-Trong trường hợp không có đủ tài nguyên Lab, nhóm dự kiến sử dụng Cloud GPU bổ sung tối đa 20 GPU-hours.
+Trong trường hợp không có đủ tài nguyên Lab/miễn phí, nhóm dự kiến thuê Cloud tối đa 20 GPU-hours để bù vào nhu cầu cơ sở 120 GPU-hours, không cộng thành 140. Lab chưa xác nhận cấp phát; nếu thiếu trên 20 GPU-hours cần CR và kiểm tra ngân sách/tiến độ.
 
 Giả định đơn giá lập ngân sách:
 
@@ -153,8 +153,8 @@ Chi phí Cloud GPU dự phòng
 
 | Hạng mục | Số lượng | Đơn giá | Thành tiền |
 | :--- | ---: | ---: | ---: |
-| GPU Lab/Server | 120 GPU-hours | 0 VNĐ (tài nguyên được cấp) | 0 VNĐ |
-| Cloud GPU bổ sung | 20 GPU-hours | 30.000 VNĐ | 600.000 VNĐ |
+| GPU Lab/Server và GPU miễn phí | Mục tiêu 100–120 GPU-hours trong tổng 120 (tùy Cloud thực thuê) | 0 VNĐ (giả định được cấp/miễn phí) | 0 VNĐ |
+| Cloud GPU bù thiếu hụt (trần dự toán) | tối đa 20 GPU-hours | 30.000 VNĐ | 600.000 VNĐ |
 | Kaggle GPU miễn phí | Theo hạn mức | 0 VNĐ | 0 VNĐ |
 | Google Colab Free | Theo hạn mức | 0 VNĐ | 0 VNĐ |
 | **TỔNG CHI PHÍ GPU DỰ KIẾN** | | | **600.000 VNĐ** |
@@ -290,7 +290,7 @@ Tổng ngân sách trực tiếp
 | Phần cứng | Đạt có điều kiện | Cần được cấp 1–2 GPU VRAM 24–80GB hoặc có phương án Cloud |
 | Phần mềm | Đạt | Các công cụ chính ưu tiên mã nguồn mở |
 | Dữ liệu | Đạt có điều kiện | Kết hợp dữ liệu công khai và bộ sinh SymPy |
-| Lưu trữ | Đạt | Dự kiến 50–100 GB, tận dụng dịch vụ miễn phí |
+| Lưu trữ | Đạt có điều kiện | Dự kiến 50–100 GB tổng nhu cầu; cần xác nhận quota, phân bổ local/Lab/cloud |
 | Ngân sách trực tiếp | Đạt có điều kiện | 920.000 VNĐ kể cả dự phòng, phụ thuộc khả năng cấp GPU Lab |
 
 ### 6.2. Phương án kiểm soát chi phí
@@ -314,6 +314,10 @@ Nhóm trưởng Nguyễn Thị Như Ý chịu trách nhiệm theo dõi ngân sá
 5. **Cập nhật dự toán:** Điều chỉnh bảng ngân sách khi có thay đổi được phê duyệt thông qua Change Request.
 
 ---
+
+### 6.4. Đối chiếu dự toán Task 03 và BAC bắt buộc của BTL CSE392
+
+Đề cuối kỳ (trang 4) yêu cầu tổng PERT E × đơn giá Junior/Fresher IT Việt Nam 150.000–250.000 VNĐ/h + hạ tầng/Cloud + dự phòng 10%. Tệp FINAL-03 `../05-do-an-cuoi-ky/02_chi_phi_evm_va_rui_ro.md` chọn 200.000 VNĐ/h: 500 h × 200.000 = 100.000.000 VNĐ; chi trực tiếp 800.000 VNĐ; cơ sở 100.800.000 VNĐ; dự phòng 10% = 10.080.000 VNĐ; **BAC cuối kỳ = 110.880.000 VNĐ**. Chi tiền mặt kế hoạch tối đa 880.000 VNĐ gồm dự phòng 10%. Không cộng tiếp 75 h dự phòng nhân lực vào 500 h khi tính BAC. Task 03 giữ nguyên dự toán lịch sử 44.643.000 VNĐ và dự phòng công suất 15%, không dùng con số này làm BAC cho EVM/HSMT cuối kỳ. Mọi số liệu là kế hoạch quy đổi, không phải thực chi.
 
 ## Phần 7. Kết Luận
 
