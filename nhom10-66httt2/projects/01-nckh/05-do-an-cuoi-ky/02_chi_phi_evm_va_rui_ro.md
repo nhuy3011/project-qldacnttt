@@ -515,3 +515,523 @@ Duy trì nhịp tối thiểu 2 lần/tuần và kiểm tra hằng ngày khi đ�
 - [ ] PM xác nhận giờ thi; cập nhật ảnh live lúc chốt 13/01 theo #35, không sử dụng snapshot 29/12 như ảnh đóng dự án.
 
 **Kết luận:** R03 đang được quản trị, không coi là đã loại bỏ. Trình In Review sau commit có nội dung thực chất `[final]` và `Refs #31` (F10/F11); giữ Issue open chờ review và quyết định xử lý blocker. Không sử dụng `Closes #31` trước nghiệm thu. Các thông tin số liệu BAC/EVM và các mục xử lý R02 của thành viên khác được giữ nguyên.
+
+
+---
+
+## 8. Kế hoạch ứng phó rủi ro thiếu GPU và tài nguyên tính toán – R01 (FINAL-08)
+
+### 8.1. Thông tin nhiệm vụ
+
+| Nội dung | Thông tin |
+|---|---|
+| Mã nhiệm vụ | FINAL-08 |
+| Issue | [#30 – Ứng phó rủi ro thiếu GPU và tài nguyên tính toán](https://github.com/nhuy3011/project-qldacnttt/issues/30) |
+| Mã rủi ro | R01 |
+| Risk Owner | Nguyễn Thị Diệu (@dieung100206) |
+| Vai trò | Dev/ML/RL |
+| Ngày bắt đầu | 28/12/2026 |
+| Ngày hoàn thành dự kiến | 11/01/2027 |
+| Milestone | M_FINAL – Đồ án Cuối kỳ CSE392 |
+| Nhãn | final-project, risk:high, priority:high |
+| Chiến lược ứng phó | Mitigate – Giảm thiểu rủi ro |
+
+### 8.2. Mục tiêu và phạm vi thực hiện
+
+Nhiệm vụ nhằm xây dựng phương án quản trị rủi ro thiếu tài nguyên tính toán phục vụ đề tài nghiên cứu:
+
+**Nâng cao năng lực lập luận toán Giải tích của mô hình ngôn ngữ lớn thông qua học tăng cường và tính toán ký hiệu.**
+
+Các mục tiêu cụ thể:
+
+1. Xác định xác suất, mức độ ảnh hưởng và điểm rủi ro R01.
+2. Đánh giá khả năng đáp ứng tài nguyên GPU, RAM và lưu trữ.
+3. Xây dựng phương án sử dụng tài nguyên phù hợp với điều kiện của nhóm sinh viên.
+4. Đề xuất phương án giảm quy mô thử nghiệm và tối ưu bộ nhớ.
+5. Kiểm soát chi phí thuê tài nguyên trong giới hạn ngân sách.
+6. Xác định trigger, người phụ trách và phương án xử lý.
+7. Lưu nhật ký giám sát và minh chứng kiểm tra.
+8. Kiểm tra tính nhất quán với Scope, Schedule, Resource và Cost Baseline.
+
+Phạm vi nhiệm vụ tập trung vào quản trị rủi ro và xây dựng phương án ứng phó. Không sử dụng kết quả lập kế hoạch để thay thế kết quả thực nghiệm NCKH.
+
+### 8.3. Nhận diện và đánh giá rủi ro
+
+#### 8.3.1. Nguyên nhân phát sinh
+
+Dự án sử dụng mô hình ngôn ngữ lớn kết hợp SFT, RLVR và SymPy Verifier. Các công việc huấn luyện và đánh giá có thể yêu cầu tài nguyên GPU vượt quá khả năng của máy tính cá nhân.
+
+Những nguyên nhân chính gồm:
+
+- Nhóm gồm 5 sinh viên, ngân sách nghiên cứu có giới hạn.
+- Laptop cá nhân có RAM 16 GB, khả năng GPU/VRAM chưa được xác minh đầy đủ.
+- GPU miễn phí trên Kaggle và Google Colab phụ thuộc hạn mức và tình trạng cấp phát.
+- Phiên chạy Cloud có thể bị gián đoạn.
+- Huấn luyện SFT hoặc RLVR có thể phát sinh lỗi Out of Memory (OOM).
+- Checkpoint, dữ liệu và log thực nghiệm có thể vượt dung lượng lưu trữ khả dụng.
+- Việc thuê GPU kéo dài có thể phát sinh chi phí ngoài dự toán.
+
+#### 8.3.2. Đánh giá xác suất và ảnh hưởng
+
+Áp dụng thang điểm từ 1 đến 5 theo Risk Register tại mục 4.
+
+| Chỉ tiêu | Giá trị | Giải thích |
+|---|---:|---|
+| Probability (P) | 4 | Khả năng xảy ra cao do nguồn GPU chưa được bảo đảm |
+| Impact (I) | 5 | Ảnh hưởng nghiêm trọng đến huấn luyện, đánh giá và đường găng |
+| Risk Score | 20 | P × I = 4 × 5 |
+| Mức rủi ro | Cao | Thuộc ngưỡng 15–25 |
+
+Công thức:
+
+Risk Score = Probability × Impact
+
+Risk Score = 4 × 5 = 20/25
+
+#### 8.3.3. Ngưỡng phân loại
+
+| Khoảng điểm | Mức độ | Hướng xử lý |
+|---|---|---|
+| 1–5 | Thấp | Theo dõi định kỳ |
+| 6–14 | Trung bình | Lập biện pháp kiểm soát |
+| 15–25 | Cao | Ưu tiên ứng phó, giao Risk Owner và báo cáo PM |
+
+R01 thuộc nhóm ba rủi ro cao của dự án, cùng với R02 – rủi ro dữ liệu/benchmark và R03 – rủi ro đường găng.
+
+Giữ nguyên P = 4, I = 5 cho đến khi có minh chứng kiểm chứng và quyết định của PM. Điểm đánh giá mang tính định tính, không phải xác suất thống kê.
+
+### 8.4. Phân tích và đề xuất nguồn lực thực tế
+
+#### 8.4.1. Phương án hạ tầng phù hợp với sinh viên
+
+Do dự án được thực hiện bởi nhóm sinh viên nghiên cứu khoa học, nhóm không đề xuất mua GPU chuyên dụng hoặc xây dựng máy chủ huấn luyện riêng.
+
+Phương án ưu tiên sử dụng máy tính cá nhân kết hợp tài nguyên điện toán đám mây miễn phí và thuê GPU theo giờ khi cần thiết.
+
+| STT | Tài nguyên | Cấu hình hoặc quy mô | Mục đích |
+|---:|---|---|---|
+| 1 | Laptop cá nhân | 5 máy Intel Core i7 | Phát triển mã nguồn, tài liệu |
+| 2 | RAM | 16 GB/máy | Xử lý dữ liệu, kiểm thử |
+| 3 | Lưu trữ cá nhân | 512 GB/máy | Lưu mã nguồn, dữ liệu và log |
+| 4 | Kaggle Notebooks | NVIDIA T4 16 GB/GPU khi được cấp | Inference, pilot, SFT |
+| 5 | Google Colab Free | GPU tùy phiên được cấp phát | Kiểm thử và dự phòng |
+| 6 | Cloud GPU thuê theo giờ | RTX 3090 24 GB VRAM hoặc tương đương | SFT/RLVR khi nguồn miễn phí không đáp ứng |
+| 7 | Lưu trữ trực tuyến | Theo dung lượng thực tế được cấp | Sao lưu dữ liệu, adapter và log |
+| 8 | GitHub | Kho mã nguồn và tài liệu hiện có | Quản lý phiên bản, minh chứng |
+
+**Chi phí đầu tư mua phần cứng mới đề xuất: 0 VNĐ.**
+
+Kaggle cung cấp lựa chọn T4 x2, mỗi GPU có 16 GB VRAM riêng. Không mặc định rằng hai GPU có thể được sử dụng như một GPU 32 GB.
+
+GPU, quota, thời lượng phiên và dung lượng lưu trữ miễn phí phải được kiểm tra thực tế trước khi lập lịch chạy.
+
+#### 8.4.2. Đánh giá khả năng đáp ứng
+
+| Tài nguyên | Trạng thái | Đánh giá |
+|---|---|---|
+| Laptop Core i7 | Đã được PM xác nhận cấu hình chung | Phù hợp phát triển và kiểm thử |
+| RAM 16 GB | Đã được PM xác nhận cấu hình chung | Phù hợp xử lý dữ liệu quy mô kiểm soát |
+| Lưu trữ 512 GB | Đã được PM xác nhận tổng dung lượng | Cần kiểm tra dung lượng trống |
+| GPU T4 16 GB | Có phương án sử dụng miễn phí | Chưa xác nhận lượt cấp phát thực tế |
+| GPU RTX 3090 | Có phương án thuê theo giờ | Chỉ thuê khi được PM phê duyệt |
+| GPU-hours | Có ước lượng kế hoạch | Chưa xác nhận đủ số giờ được cấp |
+| Huấn luyện RLVR | Phụ thuộc pilot | Chưa kết luận đủ tài nguyên |
+
+Máy tính cá nhân không được mặc định có khả năng huấn luyện đầy đủ LLM. Các tác vụ tính toán nặng được thực hiện trên GPU phù hợp sau khi kiểm tra thực tế.
+
+### 8.5. Ước lượng nhu cầu GPU theo WBS
+
+Kế thừa nhu cầu GPU-hours trong Task 03:
+
+| WBS | Issue | Công việc | GPU-hours kế hoạch |
+|---|---|---|---:|
+| 4.1 | #13 | Thiết lập Baseline LLM | 12 |
+| 4.2 | #14 | Cold-start SFT bằng LoRA/QLoRA | 24 |
+| 4.4 | #16 | Huấn luyện RLVR | 48 |
+| 5.2 | #19 | Ablation Study | 36 |
+| | | **Tổng cộng** | **120** |
+
+Quy ước:
+
+- Một GPU hoạt động trong một giờ được tính là một GPU-hour.
+- Hai GPU được sử dụng đồng thời trong một giờ được tính là hai GPU-hours.
+- GPU-hours khác với giờ công của thành viên dự án.
+
+Nhu cầu 120 GPU-hours là ước lượng đường cơ sở, không phải thời gian đã sử dụng thực tế hoặc tài nguyên đã được nhà cung cấp cam kết.
+
+### 8.6. Phương án giảm thiểu nhu cầu tài nguyên
+
+#### 8.6.1. Lựa chọn quy mô mô hình
+
+| Mục đích | Mô hình đề xuất | Phương án |
+|---|---|---|
+| Pilot | Qwen3-1.7B Base hoặc tương đương | Kiểm tra pipeline và nhu cầu bộ nhớ |
+| Thực nghiệm chính | Qwen3-4B Base | Sử dụng nếu pilot xác nhận khả thi |
+| Mô hình lớn hơn | Chưa ưu tiên | Chỉ xem xét khi đủ tài nguyên và được duyệt |
+
+Mô hình nhỏ 1.7B chỉ được sử dụng để chạy pilot và kiểm tra kỹ thuật, không tự động thay thế mô hình thực nghiệm chính thuộc phạm vi 3B–7B của dự án.
+
+Nếu cần thay đổi quy mô mô hình chính, phải đánh giá ảnh hưởng đến mục tiêu nghiên cứu và trình PM/GVHD xem xét.
+
+#### 8.6.2. Các kỹ thuật tối ưu
+
+| Kỹ thuật | Mục đích |
+|---|---|
+| LoRA | Chỉ tinh chỉnh một phần tham số |
+| QLoRA 4-bit | Giảm bộ nhớ cần cho trọng số mô hình |
+| Gradient Checkpointing | Giảm bộ nhớ lưu activation |
+| Gradient Accumulation | Duy trì effective batch size với micro-batch nhỏ |
+| Giảm micro-batch size | Hạn chế lỗi thiếu VRAM |
+| Giới hạn sequence length phù hợp | Kiểm soát bộ nhớ và thời gian xử lý |
+| Lưu adapter checkpoint | Hạn chế mất kết quả khi phiên chạy bị ngắt |
+| Early Stopping có tiêu chí | Hạn chế huấn luyện không hiệu quả |
+
+Các kỹ thuật được lựa chọn dựa trên kết quả pilot, không khẳng định trước rằng mọi cấu hình đều chạy được với GPU 16 GB.
+
+#### 8.6.3. Quy trình pilot
+
+1. Xác nhận GPU, VRAM, RAM và dung lượng trống.
+2. Chuẩn bị môi trường và phiên bản thư viện.
+3. Chạy thử một tập dữ liệu nhỏ đã được kiểm tra.
+4. Thử inference và SFT với micro-batch nhỏ.
+5. Kiểm tra khả năng gọi SymPy Verifier và tính reward.
+6. Chạy pilot RLVR riêng nếu điều kiện cho phép.
+7. Ghi nhận VRAM cao nhất, thời gian xử lý, lỗi OOM và khả năng lưu checkpoint.
+8. Ước lượng thời gian thực nghiệm đầy đủ.
+9. Báo PM để quyết định giữ nguyên hay điều chỉnh phương án.
+
+Không sử dụng kết quả pilot quy mô nhỏ làm kết quả benchmark chính thức.
+
+Không được tự ý bỏ cấu hình Ablation, thay đổi tập test hoặc hạ tiêu chí chất lượng để giảm chi phí.
+
+### 8.7. Kế hoạch giám sát tài nguyên
+
+#### 8.7.1. Các chỉ số giám sát
+
+| Chỉ số | Phương pháp theo dõi | Ngưỡng cảnh báo đề xuất |
+|---|---|---|
+| GPU availability | Kiểm tra Lab/Kaggle/Colab | Không có GPU phù hợp trước lượt chạy |
+| VRAM utilization | nvidia-smi hoặc PyTorch | Sử dụng từ 90% trở lên kéo dài hoặc phát sinh OOM |
+| RAM utilization | Task Manager hoặc công cụ hệ thống | Sử dụng từ 90% trở lên kéo dài |
+| Storage | Kiểm tra dung lượng trống | Không đủ cho dữ liệu và checkpoint kế tiếp |
+| GPU-hours | Nhật ký phiên chạy | Dự báo vượt kế hoạch 120 GPU-hours |
+| Cloud cost | Dashboard và hóa đơn | Dự báo vượt 600.000 VNĐ |
+| Thời gian chạy | Training log | Dự báo chậm mốc nghiệm thu |
+| Khả năng phục hồi | Kiểm tra checkpoint | Không thể tiếp tục từ checkpoint hợp lệ |
+
+Các ngưỡng cảnh báo bổ sung là đề xuất kiểm soát cần được PM rà soát.
+
+#### 8.7.2. Lịch giám sát
+
+| Ngày dự kiến | Công việc | Người thực hiện |
+|---|---|---|
+| 30/12/2026 | Kiểm kê cấu hình, GPU và quota | Diệu |
+| 04/01/2027 | Rà soát khả năng chạy SFT, pilot và bộ nhớ | Diệu, Du |
+| 06/01/2027 | Kiểm tra dự báo GPU-hours, chi phí và tiến độ | Diệu, PM |
+| 11/01/2027 | Tổng hợp nhật ký và minh chứng, trình nghiệm thu | Diệu |
+
+Thực hiện giám sát tối thiểu hai lần mỗi tuần. Nếu rủi ro được kích hoạt, kiểm tra hằng ngày trong thời gian xử lý.
+
+Các ngày trên là lịch kế hoạch, không phải xác nhận các hoạt động đã được thực hiện.
+
+### 8.8. Điều kiện kích hoạt và phương án ứng phó
+
+| Trigger | Điều kiện kích hoạt | Phương án ứng phó | Người phụ trách |
+|---|---|---|---|
+| T1 | Không có GPU miễn phí trước lượt huấn luyện | Kiểm tra nguồn Lab, Kaggle hoặc Colab khác được phép sử dụng | Diệu |
+| T2 | Phát sinh lỗi GPU Out of Memory | Giảm micro-batch, sử dụng QLoRA/checkpointing, chạy lại pilot | Diệu |
+| T3 | RAM hoặc lưu trữ không đủ | Xử lý dữ liệu theo từng batch, sao lưu và phân bổ dung lượng | Diệu, Vân |
+| T4 | Phiên GPU bị gián đoạn | Khôi phục checkpoint hợp lệ và tiếp tục chạy | Diệu |
+| T5 | GPU-hours dự báo vượt 120 giờ | Rà soát cấu hình, giảm lãng phí, đánh giá lại thời gian | Diệu, PM |
+| T6 | Nguồn miễn phí không đủ | Xem xét thuê GPU trong hạn mức được phê duyệt | Diệu, PM |
+| T7 | Chi phí thuê vượt 600.000 VNĐ hoặc cần vượt 20 GPU-hours thuê | Dừng phát sinh chi phí mới, trình yêu cầu thay đổi CR | PM |
+| T8 | Thiếu tài nguyên làm chậm công việc trên đường găng | Báo PM, phối hợp Issue #31 để lập phương án phục hồi tiến độ | Diệu, PM |
+| T9 | Phương án giảm quy mô làm ảnh hưởng tiêu chí đánh giá | Dừng thay đổi, trình PM/GVHD xem xét | Diệu, Hằng, PM |
+
+Quy trình xử lý khi trigger xuất hiện:
+
+Phát hiện rủi ro → Ghi nhật ký → Đánh giá ảnh hưởng → Báo PM → Phê duyệt phương án → Thực hiện → Kiểm tra lại.
+
+### 8.9. Phương án sử dụng và thuê GPU
+
+#### 8.9.1. Thứ tự ưu tiên
+
+**Phương án A – Tài nguyên miễn phí**
+
+- Tận dụng GPU phòng Lab nếu được hỗ trợ.
+- Sử dụng Kaggle hoặc Google Colab theo quota thực tế.
+- Ưu tiên chạy pilot và các công việc có thể chia thành phiên nhỏ.
+- Không dựa vào giả định luôn có GPU miễn phí.
+
+**Phương án B – Tối ưu mô hình**
+
+- Sử dụng LoRA/QLoRA.
+- Điều chỉnh micro-batch và gradient accumulation.
+- Chia nhỏ phiên huấn luyện.
+- Lưu checkpoint định kỳ.
+- Ưu tiên mô hình 4B nếu đáp ứng tiêu chí nghiên cứu.
+
+**Phương án C – Thuê GPU theo giờ**
+
+- Tham khảo NVIDIA RTX 3090 24 GB VRAM hoặc GPU tương đương.
+- Chỉ thuê phần tài nguyên còn thiếu.
+- Kiểm tra giá, GPU khả dụng và các khoản phí bổ sung trước khi thuê.
+- Chỉ sử dụng khi PM phê duyệt.
+- Tắt phiên tính toán khi không sử dụng để tránh phát sinh chi phí.
+
+**Phương án D – Quản lý thay đổi**
+
+Nếu cả ba phương án trên không đáp ứng, Risk Owner lập báo cáo về tác động đến WBS, tiến độ, chi phí và chất lượng.
+
+PM/GVHD xem xét CR trước khi thay đổi phạm vi hoặc đường cơ sở.
+
+### 8.10. Dự toán và kiểm soát chi phí
+
+#### 8.10.1. Chi phí hạ tầng đề xuất
+
+| Hạng mục | Kinh phí kế hoạch |
+|---|---:|
+| Laptop cá nhân hiện có | 0 VNĐ |
+| Mua GPU hoặc máy chủ mới | 0 VNĐ |
+| Kaggle/Colab Free | 0 VNĐ trong hạn mức miễn phí |
+| GPU Lab được hỗ trợ | 0 VNĐ nếu được cấp miễn phí |
+| Cloud GPU dự phòng | Tối đa 600.000 VNĐ |
+
+Đơn giá lập ngân sách hiện hành:
+
+30.000 VNĐ/GPU-hour.
+
+Số giờ thuê tối đa: 20 GPU-hours.
+
+Chi phí thuê GPU tối đa theo dòng ngân sách:
+
+20 × 30.000 = 600.000 VNĐ.
+
+Đây là đơn giá và hạn mức lập kế hoạch, không phải giá đã thanh toán.
+
+#### 8.10.2. Tham khảo giá thị trường
+
+Theo bảng giá RTX 3090 trên Runpod, mức giá tham khảo tại thời điểm rà soát là khoảng 0,22–0,50 USD/GPU-hour tùy loại dịch vụ và tài nguyên khả dụng.
+
+Với tỷ giá giả định phục vụ lập kế hoạch là 26.000 VNĐ/USD:
+
+| Thời gian thuê | Chi phí GPU ước tính |
+|---|---:|
+| 5 GPU-hours | 28.600–65.000 VNĐ |
+| 10 GPU-hours | 57.200–130.000 VNĐ |
+| 20 GPU-hours | 114.400–260.000 VNĐ |
+
+Chi phí trên chưa bao gồm thuế, lưu trữ, truyền dữ liệu và các khoản phí khác nếu có.
+
+Giá thị trường được dùng để tham khảo tính khả thi. Giữ trần dự toán 600.000 VNĐ cho đến khi PM có quyết định điều chỉnh chính thức.
+
+Nguồn tham khảo: [Runpod – RTX 3090 GPU Rental](https://www.runpod.io/gpu-models/rtx-3090).
+
+#### 8.10.3. Các kịch bản phân bổ GPU-hours
+
+| Kịch bản giả định | GPU-hours miễn phí | GPU-hours cần thuê | Chi phí theo dự toán | Quyết định đề xuất |
+|---|---:|---:|---:|---|
+| Đủ tài nguyên | 120 | 0 | 0 VNĐ | Không thuê |
+| Thiếu nhẹ | 110 | 10 | 300.000 VNĐ | Xem xét thuê |
+| Thiếu trong giới hạn | 100 | 20 | 600.000 VNĐ | Trình PM phê duyệt |
+| Thiếu vượt giới hạn | 90 | 30 | 900.000 VNĐ | Lập CR, không tự ý thuê |
+
+Công thức:
+
+GPU-hours thiếu hụt = max(0, Nhu cầu GPU-hours - GPU-hours phù hợp đã xác nhận khả dụng).
+
+GPU-hours thuê dự kiến phải được đối chiếu với lịch cấp phát thực tế, tốc độ pilot, khối lượng công việc còn lại và ngân sách còn lại.
+
+20 GPU-hours thuê ngoài được dùng để bù vào nhu cầu 120 GPU-hours, không cộng thành 140 GPU-hours.
+
+Các kịch bản là mô phỏng lập kế hoạch, không phải số GPU-hours đã sử dụng.
+
+#### 8.10.4. Đối chiếu ngân sách dự án
+
+| Nội dung | Giá trị baseline |
+|---|---:|
+| Tổng PERT E | 500 giờ |
+| Đơn giá nhân công quy đổi | 200.000 VNĐ/giờ |
+| Chi phí nhân công | 100.000.000 VNĐ |
+| Cloud GPU | 600.000 VNĐ |
+| Chi phí trực tiếp khác | 200.000 VNĐ |
+| Tổng chi phí cơ sở | 100.800.000 VNĐ |
+| Dự phòng 10% | 10.080.000 VNĐ |
+| **BAC BTL** | **110.880.000 VNĐ** |
+
+Khoản BAC phản ánh tổng giá trị dự toán dự án, bao gồm giá trị giờ công quy đổi, không phải số tiền mặt sinh viên phải đóng.
+
+Chi phí tiền mặt kế hoạch tối đa của BTL là 880.000 VNĐ, gồm chi trực tiếp và dự phòng tương ứng.
+
+Hạn mức ứng phó R01 đề xuất tại mục 4.3 là 2.000.000 VNĐ trong quỹ dự phòng chung, chủ yếu phục vụ nguồn lực khắc phục và tối ưu.
+
+Khoản này không phải một ngân sách tiền mặt riêng và không được cộng thêm lần thứ hai vào BAC.
+
+Mọi chi phí thực tế phải có chứng từ và được PM phê duyệt.
+
+### 8.11. Đánh giá tác động đến đường cơ sở
+
+| Đường cơ sở | Tác động của rủi ro | Biện pháp kiểm soát |
+|---|---|---|
+| Scope Baseline | Có nguy cơ không đáp ứng đủ thực nghiệm | Không tự ý loại bỏ deliverable lõi |
+| Schedule Baseline | Có thể chậm SFT, RLVR, Ablation | Phối hợp Issue #31 |
+| Resource Baseline | Thiếu GPU, RAM hoặc lưu trữ | Ưu tiên miễn phí và tối ưu cấu hình |
+| Cost Baseline | Có thể tăng chi phí thuê GPU | Kiểm soát trần 600.000 VNĐ |
+| Quality Baseline | Giảm quy mô có thể ảnh hưởng KPI | Giữ tiêu chí nghiệm thu và kiểm tra công bằng |
+
+Hồ sơ Task 03 và Tệp 01 hiện ghi GPU mục tiêu 24–80 GB VRAM.
+
+FINAL-08 đề xuất phương án phù hợp hơn với điều kiện sinh viên: sử dụng GPU T4 16 GB làm lựa chọn ưu tiên và RTX 3090 24 GB thuê theo giờ làm dự phòng.
+
+Đây là đề xuất điều chỉnh phương án triển khai tài nguyên, chưa phải baseline mới đã được phê duyệt.
+
+Sau khi PM chấp thuận, cần cập nhật đồng bộ:
+
+- Tài liệu cơ cấu và năng lực nguồn lực.
+- Tài liệu dự toán chi phí và hạ tầng.
+- RBS.
+- Resource Baseline trong Tệp 01.
+- Risk Register R01 trong Tệp 02.
+- Các tài liệu kế hoạch hoặc hồ sơ mời thầu có mô tả cấu hình GPU.
+
+Nếu phương án mới tác động đến các chỉ tiêu baseline, thực hiện quản lý thay đổi theo quy trình CR.
+
+Giữ nguyên phạm vi lõi, BAC và các mốc NCKH hiện hành trong thời gian chờ quyết định.
+
+Ngày bảo vệ BTL 15/01/2027 không phải ngày kết thúc toàn bộ nghiên cứu NCKH.
+
+### 8.12. Phân công trách nhiệm
+
+| Thành viên | Vai trò | Trách nhiệm |
+|---|---|---|
+| Nguyễn Thị Diệu | Risk Owner, ML/RL | Kiểm kê GPU, chạy pilot, theo dõi GPU-hours, đề xuất ứng phó |
+| Nguyễn Thị Như Ý | PM | Kiểm soát ngân sách, tiến độ, phê duyệt phương án và CR |
+| Lê Việt Du | Tool/CAS | Hỗ trợ kiểm thử Verifier, Reward và pipeline |
+| Ngô Thị Thanh Vân | Data | Kiểm soát dữ liệu và hỗ trợ lưu trữ |
+| Nguyễn Thị Hằng | QA/Evaluation | Kiểm tra chất lượng và tính nhất quán của benchmark |
+
+Phân công này phục vụ kiểm soát rủi ro R01, không thay đổi RACI chính thức của các gói WBS.
+
+### 8.13. Nhật ký kiểm tra tài nguyên và minh chứng
+
+#### 8.13.1. Bảng kiểm kê tài nguyên
+
+| Nội dung kiểm tra | Kết quả thực tế | Minh chứng | Trạng thái |
+|---|---|---|---|
+| CPU laptop | Cần kiểm tra chi tiết | Ảnh Task Manager | Chờ xác minh |
+| RAM | Cần kiểm tra mức sử dụng | Ảnh Task Manager | Chờ xác minh |
+| GPU và VRAM | Cần kiểm kê cấu hình | Ảnh hoặc log GPU | Chờ xác minh |
+| Dung lượng ổ đĩa trống | Chưa đo | Ảnh hoặc log hệ thống | Chờ xác minh |
+| Kaggle GPU | Chưa xác nhận lượt cấp phát | Ảnh Accelerator và quota | Chờ xác minh |
+| Colab GPU | Chưa xác nhận lượt cấp phát | Ảnh runtime và log | Chờ xác minh |
+| Pilot SFT/RLVR | Chưa có kết quả kiểm chứng | Notebook và training log | Chờ thực hiện |
+
+#### 8.13.2. Nhật ký theo dõi rủi ro
+
+| Ngày kiểm tra | Rủi ro | P | I | Điểm | Kết quả thực tế | Hành động | Minh chứng |
+|---|---|---:|---:|---:|---|---|---|
+| Chưa cập nhật | R01 | 4 | 5 | 20 | Chờ kiểm kê | Xác nhận tài nguyên | Chờ bổ sung |
+
+Các dòng nhật ký thực tế phải được cập nhật sau từng lượt kiểm tra.
+
+Không tự điền số liệu GPU-hours, VRAM sử dụng hoặc chi phí khi chưa có kết quả thực.
+
+#### 8.13.3. Danh mục minh chứng cần lưu
+
+| Tên minh chứng đề xuất | Nội dung |
+|---|---|
+| images/r01_gpu.png | Cấu hình GPU và VRAM |
+| images/r01_ram.png | Dung lượng và mức sử dụng RAM |
+| images/r01_storage.png | Dung lượng lưu trữ khả dụng |
+| images/r01_kaggle_quota.png | Tài nguyên và quota GPU trên Kaggle |
+| images/r01_colab_runtime.png | Runtime hoặc GPU được cấp trên Colab |
+| images/r01_cloud_pricing.png | Giá GPU thuê tham khảo |
+| r01_pilot_log.txt | Log kiểm thử pilot, nếu đã thực hiện |
+
+Chỉ bổ sung các ảnh và log được thu thập thực tế. Không sử dụng ảnh minh họa từ Internet làm bằng chứng tài nguyên đã cấp cho nhóm.
+
+Không lưu token, khóa API hoặc thông tin thanh toán cá nhân vào repository.
+
+### 8.14. Đánh giá rủi ro sau ứng phó
+
+Sau mỗi lượt ứng phó, Risk Owner kiểm tra:
+
+1. Nguồn GPU có đáp ứng công việc tiếp theo hay không.
+2. Pilot có hoàn thành mà không phát sinh OOM hay không.
+3. Chi phí thuê có nằm trong hạn mức hay không.
+4. Checkpoint có thể khôi phục được hay không.
+5. Tiến độ có đáp ứng milestone hay không.
+6. Các tiêu chí nghiệm thu có được giữ nguyên hay không.
+
+Chỉ đề xuất giảm điểm P hoặc I sau khi có minh chứng đủ tin cậy và PM chấp thuận.
+
+Tại thời điểm lập phương án, giữ R01:
+
+- P = 4.
+- I = 5.
+- Risk Score = 20/25.
+- Mức độ: Cao.
+- Chiến lược: Mitigate.
+
+Không kết luận rủi ro đã được loại bỏ khi chưa có kết quả kiểm chứng.
+
+### 8.15. Nguồn tài liệu đối chiếu
+
+**Nguồn nội bộ:**
+
+1. [Tệp 01 – Tổng hợp dự án và Baseline](01_tong_hop_du_an_va_baseline.md).
+2. Risk Register tại mục 4 của tài liệu này.
+3. [Task 03 – Dự toán chi phí và hạ tầng](../03-uoc-luong-nguon-luc/05_du_toan_chi_phi_va_ha_tang.md).
+4. [Task 03 – Cơ cấu phân rã nguồn lực RBS](../03-uoc-luong-nguon-luc/06_co_cau_phan_ra_nguon_luc_rbs.md).
+5. [Issue #13 – Baseline LLM](https://github.com/nhuy3011/project-qldacnttt/issues/13).
+6. [Issue #14 – Cold-start SFT](https://github.com/nhuy3011/project-qldacnttt/issues/14).
+7. [Issue #16 – Huấn luyện RLVR](https://github.com/nhuy3011/project-qldacnttt/issues/16).
+8. [Issue #19 – Ablation Study](https://github.com/nhuy3011/project-qldacnttt/issues/19).
+9. [Issue #29 – BAC, EVM và Risk Register](https://github.com/nhuy3011/project-qldacnttt/issues/29).
+10. [Issue #31 – Rủi ro đường găng](https://github.com/nhuy3011/project-qldacnttt/issues/31).
+
+**Nguồn tham khảo bên ngoài:**
+
+1. [Kaggle – Thông báo về GPU T4 x2](https://www.kaggle.com/product-announcements/735239).
+2. [Google Colab – FAQ và giới hạn tài nguyên](https://research.google.com/colaboratory/faq.html).
+3. [Runpod – RTX 3090 GPU Rental](https://www.runpod.io/gpu-models/rtx-3090).
+4. [Hugging Face – Quantized Model Fine-tuning](https://huggingface.co/docs/transformers/en/quantization/finetune).
+
+Các thông tin về dịch vụ, hạn mức và giá thuê cần được xác nhận lại tại thời điểm sử dụng thực tế.
+
+### 8.16. Checklist nghiệm thu FINAL-08
+
+| STT | Tiêu chí | Trạng thái bản dự thảo |
+|---:|---|---|
+| 1 | Xác định P, I và điểm rủi ro | Đã lập |
+| 2 | Xác định ngưỡng rủi ro cao | Đã lập |
+| 3 | Xây dựng phương án nguồn lực thực tế | Đã đề xuất |
+| 4 | Xây dựng phương án giảm quy mô thử nghiệm | Đã đề xuất |
+| 5 | Xác định trigger và hành động ứng phó | Đã lập |
+| 6 | Kiểm soát chi phí thuê tài nguyên | Đã lập |
+| 7 | Đối chiếu baseline và Risk Register | Đã đối chiếu số liệu, chờ PM duyệt phương án GPU mới |
+| 8 | Bổ sung nhật ký và minh chứng thực tế | Chờ thực hiện |
+| 9 | Commit cá nhân trên nhánh nhóm | Chờ thực hiện |
+| 10 | Chuyển In Review và bàn giao PM | Chờ thực hiện |
+| 11 | PM nghiệm thu và đóng Issue | Chờ phê duyệt |
+
+### 8.17. Kết luận
+
+R01 là rủi ro mức cao, có khả năng ảnh hưởng trực tiếp đến công việc huấn luyện, đánh giá mô hình và tiến độ nghiên cứu.
+
+Phương án đề xuất phù hợp với điều kiện của nhóm sinh viên, không yêu cầu đầu tư mua máy chủ hoặc GPU chuyên dụng.
+
+Nhóm ưu tiên nguồn GPU miễn phí, tối ưu mô hình bằng LoRA/QLoRA và chỉ thuê GPU theo giờ khi thực sự cần thiết.
+
+Mọi phát sinh chi phí, điều chỉnh phạm vi hoặc thay đổi đường cơ sở phải được PM kiểm soát và phê duyệt.
+
+Sau khi hoàn thiện nhật ký, minh chứng và kiểm tra tính nhất quán, Risk Owner thực hiện commit trên nhánh nhom10-66httt2 với Refs #30, chuyển trạng thái In Review và bàn giao PM nghiệm thu.
+
+Refs #30.
+
+- [ ] Commit tài liệu có liên kết Issue #30.
+- [ ] Chuyển In Review để PM kiểm tra.
+- [ ] PM nghiệm thu và quyết định đóng Issue.
+
+R01 vẫn được giữ ở mức rủi ro cao khi chưa có đủ bằng chứng giảm thiểu.
+
