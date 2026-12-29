@@ -127,7 +127,7 @@ Kết luận tình huống giả lập: dự án vừa chậm tiến độ vừa
 |---|---|---:|---:|---|---|---|---|---|
 | R01 | Thiếu GPU/RAM, gián đoạn Cloud; Task 03 chỉ giả định 1–2 GPU, 120 GPU-hours | 4 | 5 | **20 – Cao** | Không có GPU phù hợp trước lượt SFT/RLVR, OOM hoặc GPU-hours dự báo vượt kế hoạch | Mitigate: xác nhận lịch Lab, chạy pilot/QLoRA, theo dõi giờ GPU, checkpoint | Dùng Colab/Kaggle nếu phù hợp; thuê tối đa 20 GPU-hours theo hạn mức, giảm batch/scale có PM duyệt | Nguyễn Thị Diệu – [#30](https://github.com/nhuy3011/project-qldacnttt/issues/30) |
 | R02 | Dữ liệu thiếu/sai, trùng hay leakage, benchmark thiếu tin cậy; D1/D4, WBS 2.1–2.3, 5.1 | 4 | 5 | **20 – Cao** | Trùng train/val/test > 0; parse toàn tập ≤95% hoặc test <100%; mẫu chuẩn hóa <2.000, generator <3.000 hoặc benchmark khác tập test | Mitigate: kiểm tra hash/chuẩn hóa biểu thức, khóa split/seed/test, đối chiếu đáp án SymPy và review cùng QA | Cách ly lô lỗi; lọc lại split, sinh bổ sung mẫu hợp lệ, đánh giá lại cả cấu hình trên cùng test; chưa công bố KPI nếu chưa xác thực | Ngô Thị Thanh Vân – [#34](https://github.com/nhuy3011/project-qldacnttt/issues/34) |
-| R03 | Chậm đường găng dữ liệu → SFT → RLVR → Ablation → báo cáo; CPM 82/84 ngày, đệm 2 ngày | 4 | 5 | **20 – Cao** | Gói TF=0 dự báo trễ ≥1 ngày; SPI <0,95 hoặc chậm mốc nghiệm thu | Mitigate: kiểm tra Roadmap 2 lần/tuần; ưu tiên lõi, chia sẻ tải theo baseline | Không kích hoạt reserve; PM điều chuyển nguồn lực, fast-tracking có kiểm soát và CR nếu thay đổi mốc | Nguyễn Thị Như Ý – [#31](https://github.com/nhuy3011/project-qldacnttt/issues/31) |
+| R03 | Chậm đường găng dữ liệu → SFT → RLVR → Ablation → báo cáo; CPM 82 ngày đến hạn NCKH 20/02/2027, đệm đến hạn duyệt = 0; trần 84 ngày chỉ để phân tích nhạy cảm (xem mục 7) | 4 | 5 | **20 – Cao** | Gói TF=0 dự báo trễ ≥1 ngày; SPI <0,95 hoặc chậm mốc nghiệm thu | Mitigate: kiểm tra Roadmap 2 lần/tuần; ưu tiên lõi, chia sẻ tải theo baseline | Không kích hoạt reserve; PM điều chuyển nguồn lực, fast-tracking có kiểm soát và CR nếu thay đổi mốc | Nguyễn Thị Như Ý – [#31](https://github.com/nhuy3011/project-qldacnttt/issues/31) |
 | R04 | SymPy Verifier false positive/negative, parse biểu thức tương đương sai; WBS 3.1–3.2 | 3 | 4 | **12 – TB** | Bất kỳ unit test tương đương/không tương đương thất bại, nghiệm sai miền xác định | Mitigate: unit test đối chứng biểu thức, hằng số tích phân, điều kiện miền; review chéo | Khóa phiên bản verifier; sửa parser, chạy regression trước khi chấm reward/eval | Lê Việt Du – #9, #10 (liên quan #34) |
 | R05 | Reward hacking hoặc RLVR không hội tụ; WBS 4.3–4.4 | 3 | 4 | **12 – TB** | Reward tăng nhưng Pass@1 không tăng; tool-format ≤90%; KPI cải thiện không đạt ngưỡng đã duyệt | Mitigate: tách reward outcome/format, pilot và theo dõi log theo seed | Khôi phục checkpoint SFT tốt nhất; tinh chỉnh trọng số, báo cáo hạn chế, không bịa kết quả | Nguyễn Thị Diệu – #15, #16 |
 | R06 | Sandbox timeout/treo hoặc truy cập tài nguyên không được phép; WBS 3.4 | 3 | 4 | 12 – TB | Vượt ngưỡng timeout 2–5 giây đã cấu hình, truy cập OS/mạng/file hoặc pipeline treo | Avoid: cấm thực thi mã tùy ý, whitelist phép toán, sandbox cô lập, giới hạn tài nguyên | Dừng batch, cách ly input, khôi phục phiên bản sandbox an toàn và chạy lại test | Lê Việt Du – #12 |
@@ -417,3 +417,101 @@ Exit 0 = READY_FOR_HUMAN_REVIEW (đủ kiểm tra cấu trúc, không tự nghi�
 | 06–11/01 (kế hoạch cập nhật) | Hằng/Diệu xác nhận benchmark, config, seed, log và frozen test; Vân đối chiếu report, báo PM blocker trước hạn | Nếu thực nghiệm NCKH chưa đến mốc và thiếu artifact, báo rõ giới hạn, đề nghị PM nghiệm thu phương án quản lý rủi ro có điều kiện; không tự xác nhận đạt KPI |
 
 **Kết luận báo PM:** phần phương án và công cụ ứng phó đã triển khai có tài liệu, commit, kiểm thử và nguồn đối chiếu rõ. Điều kiện kiểm tra thực tế D1/D2/D4 chưa hoàn thành do thiếu hiện vật; giữ #34 In Progress, không đánh dấu các mục nghiệm thu chưa đáp ứng hoặc chuyển Done. Đề nghị PM xác nhận nơi lưu các hiện vật và phân công owner bàn giao; nếu PM xác nhận phạm vi BTL chỉ nghiệm thu hồ sơ quản trị rủi ro, được đưa hồ sơ qua In Review với blocker được ghi công khai, không ghi số liệu thực nghiệm giả.
+
+## 7. Kế hoạch ứng phó R03 — trễ đường găng và mốc bảo vệ (FINAL-10 #31)
+
+**Ngày kiểm tra thực tế:** 29/12/2026 (giờ Việt Nam). **Risk Owner:** Nguyễn Thị Như Ý (@nhuy3011, PM). [Issue #31](https://github.com/nhuy3011/project-qldacnttt/issues/31), M_FINAL, nhãn `risk:high`, `final-project`, `priority:high`, `critical-path`. Start kế hoạch 28/12, nhận việc thực tế 29/12, Target 11/01/2027. Bản trình review có AI hỗ trợ rà soát/tính toán và thao tác theo yêu cầu PM; chưa phải nghiệm thu thành công các deliverable NCKH.
+
+**Căn cứ:** đề PROJECT_CUOI_KY_QLDACNTT_CSE392_v2.pdf trang 3–4 (vận hành GitHub Projects, quản lý rủi ro), trang 8–9 (F02, F04, F08, F10–F12); [Tệp 01 — Baseline](01_tong_hop_du_an_va_baseline.md), [CPM/PDM](../04-lich-bieu-va-duong-gang/04-lich-bieu-va-duong-gang/02_mang_cong_viec_va_duong_gang_cpm.md), [Gantt và nén lịch](../04-lich-bieu-va-duong-gang/04-lich-bieu-va-duong-gang/03_bieu_do_gantt_va_toi_uu_tien_do.md), [Task 03 — Cân bằng nguồn lực](../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md), [Project Table](https://github.com/users/nhuy3011/projects/10/views/2), [FINAL Kanban](https://github.com/users/nhuy3011/projects/10/views/5?filterQuery=label%3Afinal-project), [FINAL Roadmap](https://github.com/users/nhuy3011/projects/10/views/6?filterQuery=label%3Afinal-project). Không sửa tệp Task 01–04 trong đợt này.
+
+### 7.1. Xác nhận rủi ro và sửa mâu thuẫn về đệm
+
+| Thuộc tính | R03 — đánh giá hiện tại |
+|---|---|
+| Nguyên nhân | Dữ liệu D1, Verifier/Sandbox D2, GPU/SFT/RLVR D3 và đánh giá D4 bị phụ thuộc; LOE #21 cùng nhánh tài liệu có thể giữ mốc; lịch thi ảnh hưởng công suất. Liên quan R01, R02, R07. |
+| P, I, điểm | P = 4, I = 5, P×I = 20/25 (Cao, ngưỡng 15–25), đồng hạng R01/R02. Giữ nguyên đánh giá định tính, không suy ra xác suất 80% hoặc 20% từ điểm. |
+| Hạn duyệt NCKH | 01/12/2026–20/02/2027 (82 ngày lịch), M0 13/12, M1 27/12, M2 24/01, M3 14/02. D_CP=82, **đệm đến hạn duyệt = 0 ngày**; 84 ngày/22/02 chỉ là trần 12 tuần, KHÔNG phải ngày được duyệt. |
+| Lịch BTL riêng | Bảo vệ học phần 15/01/2027; M_FINAL due 14/01, khóa nội bộ 13/01 để an toàn trước 24 giờ (giờ thi chưa xác nhận). #31 đến hạn 11/01. Không ép lịch kỹ thuật NCKH kết thúc 15/01. |
+| Trigger | (T1) bất kỳ gói TF=0/dư địa theo cổng=0 dự báo trễ ≥1 ngày; (T2) chậm cổng nghiệm thu hoặc đến hạn nhưng chưa có evidence/owner chưa cập nhật; (T3) SPI thực <0,95 khi có PV/EV đã kiểm chứng; (T4) blocker GPU, dữ liệu, người phụ trách hoặc hồ sơ FINAL khiến deadline dự báo trễ. |
+| Chiến lược | Mitigate: giám sát ≥2 lần/tuần, ưu tiên đầu vào lõi và nhánh cùng găng, quản lý blocker, pair work theo RACI, lịch GPU xác nhận. Nếu trigger xảy ra: lập recovery plan, CR nếu tác động baseline; không tự tăng ngân sách, giảm scope hoặc đổi ngày. |
+| Tình trạng | CẢNH BÁO ĐỎ quản trị tại M1 theo trạng thái Project/Issue; chờ owner xác nhận actual finish, ETA, artifact và kiểm tra nghiệm thu. Không khẳng định số ngày trễ kỹ thuật hoặc EV thực tế khi chưa có dữ liệu. |
+
+**Sửa lỗi 29/12:** dòng R03 trong mục 4.1 trước đây ghi “82/84 ngày, đệm 2 ngày”, dễ bị hiểu là còn 2 ngày tự động. Đã sửa đúng theo Task 04 và Tệp 01. Giữ nguyên P/I, 82 ngày, các mốc, BAC và phạm vi. Điểm Z theo nhánh cố định tại 82 ngày = 0 (50% minh họa); tại trần 84 ngày Z=0,4116 (~65,97%). Đây không phải xác suất toàn mạng hoặc số đo thực tế, không dùng để hạ risk:high.
+
+### 7.2. Nhật ký kiểm tra GitHub thực tế — 29/12/2026
+
+Đã mở Project Table (đọc cột Project Status, không nhầm biểu tượng Issue Status), nhóm M0/M1/M2/M3; kiểm tra metadata repository Issue. So với kế hoạch Task 04: 4/21 gói lõi Done (#1–#4), 17/21 Todo; 3 dự phòng (#8/#17/#22) Backlog. Đó là trạng thái GitHub, không phải tỷ lệ nghiệm thu nghiên cứu. 7 gói có Target Date trước ngày kiểm tra nhưng còn Todo/open, và ngoài #7 (chờ xác nhận phần lõi M1), ba gói #14/#15/#21 đã tới Start Date vẫn Todo. Số chênh dưới đây = ngày 29/12 trừ Target Date theo ngày lịch, chưa phải actual schedule variance.
+
+| WBS / Issue | Owner | Target Date | TF kỹ thuật / theo cổng (ngày) | Project Status | Ngày sau hạn / bằng chứng cần |
+|---|---|---|---|---|---|
+| 2.1 [#5](https://github.com/nhuy3011/project-qldacnttt/issues/5) | Vân | 21/12 | 0 / 0 | Todo | 8; manifest, dữ liệu đã lọc |
+| 2.2 [#6](https://github.com/nhuy3011/project-qldacnttt/issues/6) | Vân | 26/12 | 0 / 0 | Todo | 3; split/hash, parse, đáp án |
+| 3.1 [#9](https://github.com/nhuy3011/project-qldacnttt/issues/9) | Du | 20/12 | 0 / 0 | Todo | 9; parser và test |
+| 3.2 [#10](https://github.com/nhuy3011/project-qldacnttt/issues/10) | Du | 27/12 | 0 / 0 | Todo | 2; test Verifier |
+| 3.3 [#11](https://github.com/nhuy3011/project-qldacnttt/issues/11) | Du | 25/12 | 0 / 0 | Todo | 4; interface/tool-call test |
+| 3.4 [#12](https://github.com/nhuy3011/project-qldacnttt/issues/12) | Du | 27/12 | 0 / 0 | Todo | 2; sandbox regression |
+| 4.1 [#13](https://github.com/nhuy3011/project-qldacnttt/issues/13) | Diệu | 27/12 (M1) | 11 / 0 | Todo | 2; baseline config/result |
+| 2.3 [#7](https://github.com/nhuy3011/project-qldacnttt/issues/7) | Vân | 03/01 | 1 / 1 | Todo | Chưa quá Target; phần lõi M1 27/12 chưa xác minh |
+| 4.2 [#14](https://github.com/nhuy3011/project-qldacnttt/issues/14) | Diệu | 04/01 | 0 / 0 | Todo | Start 25/12; xác nhận giao diện/dữ liệu sẵn sàng |
+| 4.3 [#15](https://github.com/nhuy3011/project-qldacnttt/issues/15) | Diệu | 06/01 | 0 / 0 | Todo | Start 28/12; xác nhận Verifier/Sandbox |
+| 6.1 [#21](https://github.com/nhuy3011/project-qldacnttt/issues/21) | Ý | 14/02 | 0 / 0 | Todo | Start 14/12; LOE, cần manifest/config/log, không suy luận 63 ngày việc nối tiếp |
+
+Các issue #5/#6/#7/#9–#16/#18/#21/#23/#24 đều open tại lượt truy xuất; các issue kỹ thuật này có 0 comment tại lượt kiểm tra. Các gói #16, #18–#20, #23/#24 còn Todo nhưng chưa tới Target Date; không tự chuyển Done thay owner. Cổng M1 27/12 đã qua, chưa có xác nhận nghiệm thu D1/D2/Baseline từ nhóm trong Issue. Mục 6.7 (#34) đã ghi nhận thiếu bundle hiện vật, không phủ định rằng nhóm có thể làm ngoài kho. T1 phải xác nhận ETA trước khi kết luận; T2 đã phát cảnh báo metadata/evidence; SPI thực **chưa có** (SPI 0,9213 ở mục 3 chỉ là tình huống giả lập 50%, không phải kết quả ngày 29/12). R03 giữ đỏ, chưa giảm P/I.
+
+### 7.3. Kiểm toán CPM và mô phỏng tác động (không phải actual)
+
+Đã chạy tính toán độc lập ngày 29/12, lấy 21 duration và 38 liên kết trực tiếp từ bảng CPM Task 04 (blob `8d51946dbdcd2b37b17484e7e33647b4967c5b4a` tại lượt đọc). Lập đồ thị có hướng, sắp topo, đổi FS(k) thành w=D(u)+k, SS(k) thành w=k, FF(k) thành w=D(u)-D(v)+k; ES(v)=max(ES(u)+w, release(v), 0), EF=ES+D; LS(u)=min(deadline(u)-D(u), LS(v)-w), TF=LS−ES. Kế hoạch kỹ thuật: 21/21 ES/LS khớp bảng, 38/38 liên kết thỏa, không chu trình/float âm, EF dự án=82, 18 gói TF=0. Khi thêm release #18=38/#23=63, deadline #13=27, #16/#18=55, #19=69, #20/#21/#23=76, #24=82, TF=0 cho 20 gói, #7=1; không có float âm baseline.
+
+Chuỗi chính: #1 SS+0 #2 FS+0 #3 FS+7 #4 FS+0 #5 SS+2 #6 FS−2 #14 FS+0 #16 FS−6 #19 FS−4 #20 FF+6 #24. Nhánh song song #9→#10→#15 và #9→#11→#12→#15 cũng chi phối #16. #19 có FF+13 tới #24, #21→#23 FF+0→#24 FF+6 là nhánh LOE/tài liệu. #7 chặn #16 FS+0; #13/#18 có hạn cổng riêng. Phụ thuộc được đọc từ PDM, không dùng mặc định FS trên GitHub: mô tả #14 phụ thuộc #6/#11, #15 phụ thuộc #10/#12, #16 phụ thuộc #14/#15 (PDM thêm cổng #7), #18 phụ thuộc #6/#10/#13, #23 phụ thuộc #18/#21, #24 phụ thuộc #19/#20/#23. Không chuyển tất cả thành native blocked-by vì lead/lag SS/FF khác FS.
+
+Mô phỏng thay duration D của **một gói theo giả thiết**, giữ cùng đồ thị và release #18/#23, bỏ hạn cứng ở forward pass để đo dự báo; so với hạn 55/76/82. Không dùng số ngày quá hạn từ bảng 7.2 làm duration tăng hoặc dự báo thực. EF là index nửa mở (Day 0 = 01/12), ngày cuối = Day 0 + EF−1.
+
+| Kịch bản giả lập đã chạy | EF #16 (M2) | EF #18 | EF #20 | EF #23 | EF #24 | Dự báo so hạn 82 |
+|---|---:|---:|---:|---:|---:|---|
+| Baseline | 55 | 55 | 76 | 76 | 82 | 20/02, 0 ngày |
+| #6 kéo dài 2 ngày | 57 | 55 | 78 | 76 | 84 | 22/02, +2 |
+| #10 kéo dài 2 ngày | 57 | 55 | 78 | 76 | 84 | 22/02, +2 |
+| #7 kéo dài 1 ngày | 55 | 55 | 76 | 76 | 82 | 20/02, hết float #7 |
+| #7 kéo dài 2 ngày | 56 | 55 | 77 | 76 | 83 | 21/02, +1 |
+| #21 kéo dài 2 ngày | 55 | 55 | 76 | 78 | 84 | 22/02, +2 do nhánh tài liệu |
+| #6 và #10 cùng kéo dài 2 ngày | 57 | 55 | 78 | 76 | 84 | +2, không cộng thành +4 |
+| #6 +2; #14 rút 2 ngày | 55 | 55 | 76 | 76 | 82 | Khôi phục mô hình về hạn, chưa chứng minh khả thi |
+
+Kết quả tính toán là stress test của baseline, chưa phải kế hoạch điều chỉnh đã duyệt. Nén một nhánh không bảo đảm rút toàn dự án: Task 04 đã thử Fast Tracking/Crashing, EF #24 vẫn 82 do nhánh #18 và #21/#23. Chỉ xem kịch bản #14 −2 khi pilot tài nguyên/đầu vào và QA đạt, không tăng tốc bằng việc bỏ bước kiểm thử. Nếu #10/#12 hoặc #21 cũng trễ, phải tính lại toàn mạng. Chưa đủ actual start, remaining duration, ngày bàn giao, GPU quota để chạy forecast thực; không điền ETA giả.
+
+### 7.4. Phương án ứng phó và xử lý blocker
+
+| Hành động / phụ thuộc | Chủ trì + hỗ trợ đúng RACI/cân bằng | Hạn kiểm soát đề xuất (không đổi Target gốc) | Điều kiện/hiện vật để gỡ blocker |
+|---|---|---|---|
+| A1 — Chốt M1, xác minh D1 và phần lõi #7 | Vân, Ý/Hằng review; phối hợp #34 | 30/12 báo ETA và vị trí bundle; 03/01 kiểm tra #7 | Dataset/split/hash, parse, mẫu tối thiểu, review QA; nếu leakage, cách ly theo mục 6. |
+| A2 — Chốt D2 trước chạy reward và SFT | Du, Hằng/Vân backup K4, Diệu tích hợp | 30/12 báo ETA; 01–05/01 kiểm tra test, báo PM blocker | Parser/Verifier/Sandbox test, lệnh chạy và log, giao diện ổn định. Không coi fixture #34 là nghiệm thu D2. |
+| A3 — Bảo vệ #14/#15/#16 và GPU | Diệu, Du hỗ trợ reward và backup K5, Ý theo dõi log; #30 | 30/12 xác minh GPU/pilot/ETA; rà 04/01, 06/01, 11/01 | Lịch Lab/Cloud, quota/VRAM, pilot, notebook/log, checkpoint, dữ liệu đã kiểm; giới hạn Cloud thuê bù tối đa 20h trong nhu cầu 120 GPU-h, chi tiêu chỉ khi PM duyệt. |
+| A4 — Bảo vệ #18/#19 và test cố định | Hằng, Vân kiểm test, Du hỗ trợ lỗi verifier | 04/01 kiểm tra điều kiện; 08/01 rà khởi động eval; 11/01 rà M2 forecast | Frozen test/hash, config/seed, script KPI; chỉ chấm kết quả đủ điều kiện, không công bố số chưa đo. |
+| A5 — Bảo vệ nhánh LOE #21→#23→#24 | Ý, các owner cung cấp manifest/checkpoint/log | 30/12 kiểm kê nơi lưu; 04/01 rà lại; 11/01 tổng hợp | Repo/commit/config/log và hướng dẫn tái lập theo đúng acceptance criteria; dự kiến thiếu thì CR, không kéo cả #21 sang Done vì có file quản trị. |
+| A6 — Escalate và giữ scope | Ý (PM) + người bị ảnh hưởng/QA | Trong 1 ngày sau phát hiện trigger | Mỗi owner báo actual start/finish (nếu có), remaining effort/duration, ETA, blocker và link chứng cứ; PM lập PDM forecast + kiểm tra BAC/nguồn lực; CR nếu đổi baseline. #8/#17/#22 tiếp tục Backlog. |
+
+**Kiểm tra khả năng phân tải:** kế hoạch GĐ1 207,5/234h; Vân chỉ còn 1h, Du 3h ở GĐ1, tránh dồn thêm giờ khi chưa có báo cáo tải thực tế. GĐ2 146/198h, công suất kế hoạch còn trống theo người: Ý 9,5h (33−23,5), Vân 10,5h (33−22,5), Du 10h (42−32), Diệu 9h (48−39), Hằng 13h (42−29), tổng 52h. Đây là khoảng trống kế hoạch, không phải cam kết còn rảnh sau lịch thi. Đề xuất thử phân bổ **tối đa 6h trong GĐ2** từ quỹ dự phòng nguồn lực đang quản lý tập trung: Ý 2h kiểm soát/review log; Hằng 2h QA dữ liệu/Verifier; Du 2h hỗ trợ tích hợp reward, nếu các owner xác nhận rảnh và RACI phù hợp. Khi dùng đủ giả định: GĐ2 152/198h; Ý 25,5/33, Hằng 31/42, Du 34/42 đều ≤100%. Chi phí quy đổi 6×200.000=1.200.000đ nằm dưới đề xuất earmark R03 2.000.000đ ở mục 4.3; **chưa duyệt giải ngân, chưa phát sinh AC**. Không cộng 6h vào BAC 110.880.000 đ lần nữa khi chỉ dùng dự phòng đã có; ghi nhận/duyệt qua PM và cập nhật EVM theo chứng từ. Nếu quá hạn/tải/kỹ năng/tiền mặt, xét CR theo Task 01; không lấy 55h đệm tổng làm bằng chứng còn rảnh.
+
+### 7.5. Theo dõi và cảnh báo theo hai lịch
+
+| Ngày kiểm soát (kế hoạch) | Việc cần rà | Kết quả / điều kiện quyết định |
+|---|---|---|
+| 29/12 (đã làm) | Kiểm tra Issue, Target, R03, tái tính CPM và stress test | Cảnh báo M1 thiếu evidence; 7 Issue quá Target/Todo; sửa hiểu nhầm đệm, chưa có ETA thực. |
+| 30/12 | Kiểm tra #26 và phản hồi A1–A5; đối chiếu M1 | Nếu chưa có ETA/hiện vật: giữ đỏ, yêu cầu owner ghi comment và escalates. |
+| 03–04/01 | #29 đến hạn 03/01; #7 03/01 và #14 04/01 | Rà D1/D2/GPU; dự báo EF #16/#18 ≤55 và người phụ trách, lập CR nếu vượt. |
+| 06–07/01 | #27 06/01, #28 07/01, #15 06/01; đánh giá #18 bắt đầu 08/01 | Rà liên kết chất lượng–HSMT–BAC và công việc kỹ thuật; không hạ chuẩn QA. |
+| 11/01 | #30/#31/#34 đến hạn | Rà bằng chứng xử lý top 3 rủi ro; nếu còn blocker, trình PM chấp nhận rủi ro/hồ sơ quản trị có điều kiện, không đóng giả. |
+| 12–13/01 | #32 12/01; #33/#35 13/01; khóa nội bộ | Đối chiếu Plan–Actual, SHA cá nhân, 5 tệp + slide + 2 ảnh live; nếu thiếu thì ưu tiên hồ sơ bắt buộc, thông báo PM/GVHD kèm hạn chế; xác nhận giờ bảo vệ để đủ ≥24h. |
+
+Duy trì nhịp tối thiểu 2 lần/tuần và kiểm tra hằng ngày khi đỏ; các ngày trên là lịch đề xuất, không phải các cuộc họp/kiểm thử đã diễn ra. Chỉ số theo dõi: số gói quá Target chưa có nghiệm thu; số gói TF≤1; ETA−Target (ngày; chỉ tính khi owner cung cấp ETA); EF forecast−deadline; SPI = EV/PV nếu PV>0 và EV xác minh; % Issue đóng chỉ dùng cho hồ sơ Plan–Actual, không dùng thay EV. Khi trễ mốc, ghi Issue, ngày cảnh báo, owner, tác động WBS/PERT/CPM/BAC, phương án, người quyết định, link CR/commit và ngày kiểm tra tiếp. Chỉ chuyển cảnh báo từ đỏ sang vàng/xanh sau evidence được QA kiểm, forecast và cổng phù hợp, PM đồng ý điểm P/I mới.
+
+### 7.6. Điều kiện trình review / nghiệm thu
+
+- [x] Đối chiếu R03, P/I/owner, Issue và nhãn; sửa câu “đệm 2 ngày” sai bối cảnh, không đổi baseline.
+- [x] Rà Project và metadata Issue thật ngày 29/12; tái tính CPM 21 gói/38 cạnh, stress test các nhánh; phân biệt giả lập với actual.
+- [x] Lập trigger, phương án, giới hạn nguồn lực/BAC, danh sách người phụ trách và ngày kiểm soát, phương thức CR; kết nối #30/#34 và #35.
+- [ ] Owner cung cấp ETA, actual và hiện vật; QA xác nhận D1/D2/cổng M1 và cập nhật forecast; không coi tài liệu quản lý là minh chứng kỹ thuật.
+- [ ] PM/QA review nội dung #31; rà lại trước 11/01; nếu hồ sơ quản lý đã đủ nhưng rủi ro kỹ thuật chưa giải quyết, ghi quyết định chấp nhận có điều kiện riêng, không đóng nhầm các issue kỹ thuật.
+- [ ] PM xác nhận giờ thi; cập nhật ảnh live lúc chốt 13/01 theo #35, không sử dụng snapshot 29/12 như ảnh đóng dự án.
+
+**Kết luận:** R03 đang được quản trị, không coi là đã loại bỏ. Trình In Review sau commit có nội dung thực chất `[final]` và `Refs #31` (F10/F11); giữ Issue open chờ review và quyết định xử lý blocker. Không sử dụng `Closes #31` trước nghiệm thu. Các thông tin số liệu BAC/EVM và các mục xử lý R02 của thành viên khác được giữ nguyên.
