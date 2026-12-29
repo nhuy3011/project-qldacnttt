@@ -8,8 +8,9 @@
 - **Milestone:** `M_FINAL - Đồ án Cuối kỳ CSE392` (`Due Date: 14/01/2027`; bảo vệ BTL `15/01/2027`; khóa nội bộ `13/01/2027`).
 - **Nhánh:** `nhom10-66httt2`.
 - **Ngày bắt đầu:** 28/12/2026.
+- **Trạng thái hồ sơ (29/12/2026):** In Progress; F05 có nhật ký review kiểm chứng được; F06 chưa đủ hai biên bản họp thực tế. Chủ nhiệm #27 xác nhận chưa họp đủ hai buổi.
 - **Hạn hoàn thành:** 06/01/2027.
-- **Baseline đối chiếu:** [01_tong_hop_du_an_va_baseline.md](01_tong_hop_du_an_va_baseline.md) (`FINAL-01 #26`, bản khóa rà soát Task 01–04 sau commit `b4b64da`, kế thừa `CR-000`).
+- **Baseline đối chiếu:** [01_tong_hop_du_an_va_baseline.md](01_tong_hop_du_an_va_baseline.md) (`FINAL-01 #26`, bản trình In Review sau commit `b4b64da`, kế thừa `CR-000`; chưa phải xác nhận nghiệm thu cuối).
 
 ---
 
@@ -52,20 +53,31 @@ Lựa chọn đúng **05 đặc tính chất lượng ISO/IEC 25010** theo hư�
 
 **Lưu ý:** Các ngưỡng trên là **chỉ tiêu mục tiêu kế hoạch** trích từ Scope Baseline (đã bao gồm cơ chế chống treo pipeline, checkpoint và log thuộc Hiệu năng & Bảo trì). Kết quả đạt/chưa đạt chỉ được kết luận khi có kết quả kiểm thử và minh chứng thực tế.
 
+### 2.1. Phương pháp đo và minh chứng cho 05 chỉ tiêu
+
+| Đặc tính | Cách đo, mẫu kiểm tra | Điều kiện đạt và minh chứng |
+|---|---|---|
+| Chức năng | Đếm mẫu chuẩn hóa/generator, tỷ lệ parse = số mẫu parse thành công / tổng mẫu × 100%; kiểm trùng split bằng hash; chạy bộ unit test Parser/Verifier đã khóa; so sánh Pass@1 trên cùng frozen test và 5 cấu hình | Theo ngưỡng mục 2; lưu manifest, split/hash, test report và bảng kết quả. Ghi rõ chênh lệch Pass@1 tuyệt đối (điểm %) và tương đối (%); không tự diễn giải lại KPI +10–15% khi chưa có xác nhận PM/GVHD. |
+| Hiệu năng | Đo elapsed time cho từng ca sandbox (gồm ca timeout); kiểm tra GPU-hours, VRAM, OOM log; thử lệnh đánh giá trên cấu hình đã khóa | Timeout cấu hình 2–5s; 0 lần treo pipeline; trong hạn mức GPU kế hoạch; 1 lệnh sinh JSON/CSV. Lưu cấu hình, log, thông tin phần cứng. |
+| An toàn thông tin | Chạy ca thử truy cập OS, mạng, file trái phép trong môi trường kiểm thử cô lập; rà soát tệp và thay đổi Git | 100% ca thử truy cập bị chặn, 0 bí mật/tệp trọng số ngoài quy định xuất hiện trong phạm vi kiểm tra; log từ chối và kết quả review diff (không ghi bí mật vào log). |
+| Tính sử dụng | Đếm mẫu tuân thủ định dạng đầu ra; reviewer làm theo README để chạy đánh giá và đối chiếu bảng/slide | 100% đáp án cuối của mẫu chuẩn hóa theo định dạng đã quy định; 1 lượt tái lập theo README thành công; 100% số liệu đối chiếu trùng. Demo chỉ đánh giá nếu CR được duyệt. |
+| Khả năng bảo trì | Checklist từng mô-đun, config, seed, dependency, log và liên kết Issue; đếm số thay đổi có tham chiếu / tổng thay đổi được review | 100% hiện vật bắt buộc theo D5 có mặt, 100% thay đổi thuộc phạm vi review có tham chiếu Issue; lưu inventory, commit và review checklist. |
+
+Các cách đo trên là quy trình QA đề xuất để kiểm chứng các ngưỡng baseline, không tạo thêm phạm vi thực thi hoặc tuyên bố SLA đã đạt. Với mẫu số bằng 0 ghi N/A hoặc Pending, không ghi 100%.
+
 ## 3. DEFINITION OF DONE (DoD)
 
 Một công việc chỉ được xác định hoàn thành khi đáp ứng các điều kiện:
 
-| STT | Điều kiện | Cách kiểm tra |
+| STT | Điều kiện bắt buộc (05 điều kiện) | Cách kiểm tra |
 |---|---|---|
-| 1 | Hoàn thành đúng phạm vi | Đối chiếu Issue, WBS và Acceptance Criteria |
-| 2 | Có sản phẩm bàn giao | Có file, mã nguồn hoặc tài liệu tương ứng |
-| 3 | Đã thực hiện kiểm thử | Có test case, kết quả và log |
-| 4 | Đã review | Có người kiểm tra và ghi nhận lỗi cần sửa |
-| 5 | Có minh chứng GitHub | Commit, PR hoặc link tài liệu hợp lệ |
-| 6 | Được nghiệm thu | Người có trách nhiệm phê duyệt xác nhận |
+| 1 | Đúng phạm vi và Acceptance Criteria; có sản phẩm bàn giao đúng đường dẫn | Đối chiếu Issue, WBS, baseline và hiện vật |
+| 2 | Kiểm thử hoặc review tài liệu/mã nguồn thực tế, có log Pass/Fail | Đối chiếu checklist, test/report và chứng cứ |
+| 3 | Lỗi chặn nghiệm thu đã xử lý, retest; các điểm mở có quyết định của người có thẩm quyền | Đối chiếu nhật ký lỗi, commit sửa, quyết định CR/PM nếu áp dụng |
+| 4 | Có commit thực chất trên nhánh nhóm, đúng cú pháp và traceability | `docs(nhom10-66httt2): [final] <mô tả phần việc> (Refs #id)`; link SHA/PR; không commit main hoặc tệp rác |
+| 5 | Đã qua In Review và được PM/người giữ A nghiệm thu theo thẩm quyền | Comment phê duyệt, checklist đạt, PM chuyển Done/đóng Issue |
 
-Không đánh dấu Done nếu chỉ mới viết tài liệu nhưng chưa có minh chứng cần thiết.
+`Refs #27` dùng khi thành viên nộp tiến độ hoặc trình review; chỉ PM sử dụng cơ chế đóng Issue (Closes #27 nếu phù hợp) sau khi nghiệm thu. Không coi commit, status hoặc checklist tự tick là đủ thay cho minh chứng. Đối với #27, hai biên bản họp thực tế là điều kiện F06 còn bắt buộc.
 
 ## 4. ACCEPTANCE CRITERIA CHO D1–D6
 
@@ -97,15 +109,16 @@ Các tiêu chí là ngưỡng nghiệm thu theo hồ sơ phạm vi, không phả
 
 ## 6. QUALITY GATES
 
-Các Quality Gate G0–G4 là cơ chế kiểm soát chất lượng đề xuất, được ánh xạ với các mốc M0–M3 của Schedule Baseline; không thay thế các milestone chính thức của dự án.
+Các Quality Gate G0–G4 là cơ chế kiểm soát chất lượng đề xuất, ánh xạ với 5 mốc của Schedule Baseline (M0–M3 và bảo vệ NCKH); cổng hồ sơ BTL tách riêng, không thay các milestone chính thức.
 
-| Gate | Nội dung | Điều kiện thông qua |
-|---|---|---|
-| G0 | Kiểm tra yêu cầu | Scope Baseline, WBS và RACI thống nhất |
-| G1 | Nghiệm thu D1, D2 | Đáp ứng các tiêu chí dữ liệu, Verifier và Sandbox |
-| G2 | Nghiệm thu D3 | SFT, Reward Function và RLVR đáp ứng tiêu chí |
-| G3 | Nghiệm thu D4 | Có kết quả 5 cấu hình Ablation và báo cáo đánh giá |
-| G4 | Nghiệm thu D5, D6 | Tài liệu tái lập và slide thống nhất với kết quả |
+| Gate | Mốc baseline / ngày | Điều kiện thông qua | Chủ trì kiểm tra và minh chứng |
+|---|---|---|---|
+| G0 | M0 – 13/12/2026 | Charter, Scope, WBS, RACI thống nhất | PM; #1–#4, tài liệu và comment phê duyệt |
+| G1 | M1 – 27/12/2026 | D1/D2 lõi + Baseline LLM #13; #7 phần hoàn thiện mở rộng đến 03/01/2027 | Vân, Du, Diệu theo A/R; Hằng review theo RACI; manifest, unit test, sandbox log, baseline report |
+| G2 | M2 – 24/01/2027 | D3 lõi, script đánh giá #18 hoàn tất; xét dự phòng qua CR mức 2 | Diệu và Hằng theo A/R; checkpoint/reward log, report đánh giá |
+| G3 | M3 – 14/02/2027 | D4 (5 cấu hình Ablation), D5/D6 bản chính, Code Freeze | Hằng, Ý; bảng kết quả, config, báo cáo và slide đối chiếu |
+| G4 | Bảo vệ NCKH – 20/02/2027 | D5/D6 hoàn chỉnh, số liệu đồng nhất | PM, GVHD theo thẩm quyền; bản bàn giao và xác nhận |
+| Gate hồ sơ BTL (riêng) | #27 hạn 06/01; khóa nội bộ 13/01; M_FINAL 14/01; bảo vệ 15/01/2027 | Đủ F05–F06, đúng cấu trúc/cú pháp và có PM review | Du chuẩn bị; PM nghiệm thu; không đòi kết quả kỹ thuật NCKH tương lai làm số liệu đã đạt |
 
 Trạng thái Gate gồm:
 
@@ -158,12 +171,12 @@ Bảng dưới đây trích đầy đủ **21 gói WBS `[LÕI]`** (`1.1`–`7.2`
 
 *(Ghi chú: 3 gói dự phòng `2.4`, `4.6`, `6.2` giữ nguyên phân công `A/R` theo RACI gốc và chỉ kiểm thử nếu được kích hoạt sau M2; 7 gói Ngoài phạm vi không triển khai.)*
 
-**Phân công trách nhiệm nhóm hồ sơ Đồ án Cuối kỳ (`M_FINAL`, `#26`–`#34`):**
-- **Nguyễn Thị Như Ý (`PM`):** Chốt Baseline & sửa lỗi Task 01–04 (`#26`), quản trị GitHub Projects (`#32`), ứng phó rủi ro đường găng (`#31`), và phê duyệt `Done`/đóng toàn bộ Issue cuối kỳ.
+**Phân công trách nhiệm nhóm hồ sơ Đồ án Cuối kỳ (`M_FINAL`, `#26`–`#35`):**
+- **Nguyễn Thị Như Ý (`PM`):** Chốt Baseline & sửa lỗi Task 01–04 (`#26`), quản trị GitHub Projects (`#35`), ứng phó rủi ro đường găng (`#31`), và phê duyệt `Done`/đóng toàn bộ Issue cuối kỳ.
 - **Ngô Thị Thanh Vân (`Data`):** Dự toán BAC, EVM & Risk Register (`#29`), ứng phó rủi ro dữ liệu/benchmark (`#34`).
 - **Lê Việt Du (`QA`):** Kế hoạch chất lượng QA/QC & Truyền thông (`#27`), kiểm soát tiêu chí `F05`–`F06`.
 - **Nguyễn Thị Diệu (`ML/RL`):** Hồ sơ mời thầu rút gọn & chấm thầu (`#28`), ứng phó rủi ro GPU (`#30`).
-- **Nguyễn Thị Hằng (`QA/Scope`):** Đóng dự án & đối chiếu Plan–Actual (`#35`), slide bảo vệ & checklist (`#33`).
+- **Nguyễn Thị Hằng (`QA/Scope`):** Đóng dự án & đối chiếu Plan–Actual (`#32`), slide bảo vệ & checklist (`#33`).
 
 **Nguyên tắc áp dụng:**
 - Mỗi Work Package chỉ có một A; không tự ý thay đổi A/R đã được quy định trong RACI gốc.
@@ -189,17 +202,17 @@ Người phụ trách Issue không tự thay thế quyền phê duyệt của PM
 
 ### 8.1. Danh sách các bên liên quan
 
-| STT | Stakeholder | Vai trò | Mức độ quan tâm | Cách quản lý |
-|---|---|---|---|---|
-| 1 | Nguyễn Thị Như Ý | Project Manager | Cao | Quản lý sát sao |
-| 2 | Ngô Thị Thanh Vân | Data Engineer | Cao | Phối hợp thường xuyên |
-| 3 | Lê Việt Du | Tester/QA, SymPy Engineer | Cao | Phối hợp thường xuyên |
-| 4 | Nguyễn Thị Diệu | ML/RL Engineer | Cao | Phối hợp thường xuyên |
-| 5 | Nguyễn Thị Hằng | QA/Scope | Cao | Phối hợp thường xuyên |
-| 6 | Đỗ Oanh Cường | Giảng viên hướng dẫn | Cao | Tham vấn và cập nhật theo mốc |
-| 7 | Hội đồng đánh giá / Bộ môn CSE392 (QLDA CNTT) | Nghiệm thu hồ sơ và chấm bảo vệ | Trung bình (Cao lúc bảo vệ) | Giữ hài lòng; nộp đủ hồ sơ, ảnh & slide đúng hạn |
-| 8 | Đơn vị quản trị hạ tầng GPU (Lab / Cloud) | Cung cấp hạ tầng 1–2 GPU nghiên cứu | Trung bình | Tuân thủ hạn mức & an toàn Sandbox; liên hệ khi có sự cố |
-| 9 | Cộng đồng nghiên cứu / Người dùng thử nghiệm Giải tích | Đối tượng tham khảo & thử nghiệm Demo | Trung bình | Cung cấp `README.md`, cấu hình tái lập minh bạch |
+| STT | Stakeholder | Vai trò | Power | Interest | Cách quản lý |
+|---|---|---|---|---|---|
+| 1 | Nguyễn Thị Như Ý | Project Manager | Cao | Cao | Quản lý sát sao |
+| 2 | Ngô Thị Thanh Vân | Data Engineer | Cao | Cao | Phối hợp thường xuyên |
+| 3 | Lê Việt Du | Tester/QA, SymPy Engineer | Cao | Cao | Phối hợp thường xuyên |
+| 4 | Nguyễn Thị Diệu | ML/RL Engineer | Cao | Cao | Phối hợp thường xuyên |
+| 5 | Nguyễn Thị Hằng | QA/Scope | Cao | Cao | Phối hợp thường xuyên |
+| 6 | Đỗ Oanh Cường | Giảng viên hướng dẫn | Cao | Cao | Tham vấn và cập nhật theo mốc |
+| 7 | Hội đồng đánh giá / Bộ môn CSE392 (QLDA CNTT) | Nghiệm thu hồ sơ và chấm bảo vệ | Cao | Trung bình (Cao lúc bảo vệ) | Giữ hài lòng; nộp đủ hồ sơ, ảnh & slide đúng hạn |
+| 8 | Đơn vị quản trị hạ tầng GPU (Lab / Cloud) | Cung cấp hạ tầng 1–2 GPU nghiên cứu | Cao | Trung bình | Tuân thủ hạn mức & an toàn Sandbox; liên hệ khi có sự cố |
+| 9 | Cộng đồng nghiên cứu / Người dùng thử nghiệm Giải tích | Đối tượng tham khảo & thử nghiệm Demo | Thấp | Trung bình | Cung cấp `README.md`, cấu hình tái lập minh bạch |
 
 ### 8.2. Ma trận Power/Interest *(đồng bộ với `01_tong_quan_va_muc_tieu.md`)*
 
@@ -277,7 +290,9 @@ Tần suất trong bảng là kế hoạch đề xuất, không phải xác nh�
 |---|---|---|---|
 | Level 1 | Lỗi kỹ thuật thông thường | Thành viên phụ trách | Kiểm tra, sửa lỗi, ghi nhận |
 | Level 2 | Lỗi kéo dài, ảnh hưởng tiến độ hoặc phụ thuộc giữa các thành viên *(ví dụ rủi ro cao: `#30` thiếu GPU, `#34` lỗi dữ liệu/benchmark, `#31` trễ đường găng)* | PM (`@nhuy3011`) + Risk Owner | Điều phối, phân bổ lại công việc, kích hoạt biện pháp ứng phó trên Issue `risk:high` |
-| Level 3 | Thay đổi phạm vi, ngân sách, mục tiêu hoặc rủi ro lớn *(kích hoạt dự phòng `2.4/4.6/6.2` hoặc CR Mức 3)* | PM và CCB/GVHD theo thẩm quyền | Đánh giá tác động WBS/PERT/CPM/BAC và quyết định theo quy trình Change Control 6 bước |
+| Level 3 | Thay đổi phạm vi, ngân sách, mục tiêu hoặc rủi ro lớn cần trình CR *(gói dự phòng `2.4/4.6/6.2` cần CR Mức 2; thay đổi lớn cần CR Mức 3)* | PM và CCB/GVHD theo thẩm quyền | Đánh giá tác động WBS/PERT/CPM/BAC và quyết định theo quy trình Change Control 6 bước |
+
+**Thời hạn phản hồi đề xuất:** lỗi Critical báo PM ngay, trong ngày xác nhận owner và hướng xử lý; lỗi High báo trong 1 ngày (phù hợp R03/A6), Medium/Low cập nhật tại kỳ rà soát. Theo dõi ≥2 lần/tuần và hằng ngày khi cảnh báo đỏ; chưa coi thời hạn này là cam kết nếu PM chưa thông qua. Mọi quyết định và evidence ghi lại trên Issue.
 
 ### 10.2. Luồng xử lý sự cố
 
@@ -306,12 +321,18 @@ Tần suất trong bảng là kế hoạch đề xuất, không phải xác nh�
 
 | ID | Ngày kiểm tra | Đối tượng / Issue | Hạng mục kiểm tra | Người kiểm tra | Kết quả | Minh chứng thực tế |
 | :-: | :---: | :--- | :--- | :--- | :---: | :--- |
-| QA-R01 | 13/12/2026 | `WBS 1.1` ([Issue `#1`](https://github.com/nhuy3011/project-qldacnttt/issues/1)) | Review Tổng quan, Mục tiêu SMART & Stakeholders | Nguyễn Thị Như Ý (`PM`) | **Pass** | Commit [`62b5a54`](https://github.com/nhuy3011/project-qldacnttt/commit/62b5a543965cb4a24f7f1c4e5f4d25fd907f157c); Issue `#1` đã nghiệm thu & đóng (`closed`). |
-| QA-R02 | 13/12/2026 | `WBS 1.2` ([Issue `#2`](https://github.com/nhuy3011/project-qldacnttt/issues/2)) | Review Tuyên bố phạm vi (`02_tuyen_bo_pham_vi.md`) | Nguyễn Thị Như Ý (`PM`) | **Pass** | Commit [`5db4656`](https://github.com/nhuy3011/project-qldacnttt/commit/5db4656987368541439d71899f45630bba017c01); Issue `#2` đã nghiệm thu & đóng (`closed`). |
-| QA-R03 | 12–13/12/2026 | `WBS 1.3`, `1.4` ([`#3`](https://github.com/nhuy3011/project-qldacnttt/issues/3), [`#4`](https://github.com/nhuy3011/project-qldacnttt/issues/4)) | Review WBS 3 cấp & Ma trận RACI / Change Control | Nguyễn Thị Như Ý (`PM`) | **Pass** | Commit [`70b9c69`](https://github.com/nhuy3011/project-qldacnttt/commit/70b9c6927936e36ab0987ef571e6dcdfd03d4eec); Issues `#3`, `#4` đã đóng (`closed`). |
-| QA-R04 | 28/12/2026 | Baseline Task 01–04 ([Issue `#26`](https://github.com/nhuy3011/project-qldacnttt/issues/26)) | Rà soát chéo WBS–PERT–CPM–BAC & xử lý lỗi `L01`–`L10` | Nguyễn Thị Như Ý (`PM`) | **Conditional** | Commit [`b4b64da`](https://github.com/nhuy3011/project-qldacnttt/commit/b4b64da7762978c1789501c20aefd6394faff2de) & `01_tong_hop_du_an_va_baseline.md`; còn 4 điểm mở chờ xác nhận GVHD/Code Freeze/GPU. |
-| QA-R05 | 28/12/2026 | Rủi ro R02 ([Issue `#34`](https://github.com/nhuy3011/project-qldacnttt/issues/34)) | Chạy kiểm thử khói bộ kiểm soát split, 10 ca SymPy & cấu trúc benchmark trên **fixture mẫu** | Ngô Thị Thanh Vân (`Data`) | **Pass (Fixture)** | `audit_r02.py`, `test_audit_r02.py`, commit [`f10f95b`](https://github.com/nhuy3011/project-qldacnttt/commit/f10f95b) & [`508c0ec`](https://github.com/nhuy3011/project-qldacnttt/commit/508c0ec) *(chưa phải dữ liệu/Verifier thật của D1–D2)*. |
-| QA-R06 | 28/12/2026 | Tệp 03 ([Issue `#27`](https://github.com/nhuy3011/project-qldacnttt/issues/27)) | Đối chiếu QA/QC & Truyền thông với `F05`/`F06` và `01_tong_hop` | Lê Việt Du (`QA`) | **Fail → Đã sửa** | Phát hiện thiếu đặc tính `Usability`, thiếu công thức $K$, thiếu log thật và lệch Power/Interest; đã khắc phục tại bản v1.1. |
+| QA-R01 | 13/12/2026 | WBS 1.1 / #1 | Review tổng quan, SMART & stakeholders | Nguyễn Thị Như Ý | **Pass** | [PM APPROVED #1](https://github.com/nhuy3011/project-qldacnttt/issues/1#issuecomment-7667673055), [commit 62b5a54](https://github.com/nhuy3011/project-qldacnttt/commit/62b5a543965cb4a24f7f1c4e5f4d25fd907f157c). |
+| QA-R02 | 13/12/2026 | WBS 1.2 / #2 | Review Scope Statement | Nguyễn Thị Như Ý | **Pass** | [PM APPROVED #2](https://github.com/nhuy3011/project-qldacnttt/issues/2#issuecomment-7669165248), [commit 5db4656](https://github.com/nhuy3011/project-qldacnttt/commit/5db4656987368541439d71899f45630bba017c01). |
+| QA-R03 | 13/12/2026 | WBS 1.3 / #3 | Review WBS và từ điển WBS | Nguyễn Thị Như Ý | **Pass** | [PM APPROVED #3](https://github.com/nhuy3011/project-qldacnttt/issues/3#issuecomment-7668955750), [commit 70b9c69](https://github.com/nhuy3011/project-qldacnttt/commit/70b9c69). |
+| QA-R04 | 13/12/2026 | WBS 1.4 / #4 | Review ma trận RACI và Change Control | Nguyễn Thị Như Ý | **Pass** | [PM APPROVED #4](https://github.com/nhuy3011/project-qldacnttt/issues/4#issuecomment-7667911608), [comment bàn giao RACI](https://github.com/nhuy3011/project-qldacnttt/issues/4#issuecomment-7652050193). |
+| QA-R05 | 28/12/2026 | FINAL-01 #26 | Rà soát WBS–PERT–CPM–BAC, L01–L10 | Nguyễn Thị Như Ý | **Fail** (chưa đủ điều kiện nghiệm thu cuối) | [Báo cáo review đợt 6](https://github.com/nhuy3011/project-qldacnttt/issues/26#issuecomment-8154658448); [Tệp 01](01_tong_hop_du_an_va_baseline.md); còn điểm mở liên quan GVHD, Code Freeze, RAM, GPU/hiện vật. |
+| QA-R06 | 28/12/2026 | #34 / audit R02 | Bộ kiểm soát split, verifier, benchmark: kiểm thử 16 kịch bản fixture | Ngô Thị Thanh Vân | **Pass** (chỉ công cụ/fixture) | [log chạy thật](audit_r02_test.txt), [báo cáo #34](https://github.com/nhuy3011/project-qldacnttt/issues/34#issuecomment-8153341289); 16/16 đúng kỳ vọng, không chứng minh D1–D4 thật. |
+| QA-R07 | 29/12/2026 | Tệp 03 / #27 | So bảng RACI với bảng gốc: 21 gói lõi, 6 cột trách nhiệm/gói | Lê Việt Du (AI hỗ trợ đối chiếu) | **Pass** | 21/21 dòng × 6 cột = 126/126 ô khớp; [RACI gốc](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md) blob `4d54a2a`; bản trước rà soát blob `78e7e94`. |
+| QA-R08 | 29/12/2026 | Tệp 03 / #27 | Kiểm tra các liên kết Markdown tới tài liệu baseline trên nhánh nhóm | Lê Việt Du (AI hỗ trợ đối chiếu) | **Pass** | 6/6 đường dẫn tương đối duy nhất của bản trước rà soát tồn tại trong tree nhánh tại commit [c7402c3](https://github.com/nhuy3011/project-qldacnttt/commit/c7402c3ea1a5fd4f725e96b020e25965d481e840). |
+| QA-R09 | 29/12/2026 | Tệp 03 / #27 | Đối chiếu phân công FINAL với Issue #32/#33/#35 | Lê Việt Du (AI hỗ trợ đối chiếu) | **Fail → sửa** | Bản trước ghi đảo #32 và #35; đối chiếu [#32](https://github.com/nhuy3011/project-qldacnttt/issues/32), [#33](https://github.com/nhuy3011/project-qldacnttt/issues/33), [#35](https://github.com/nhuy3011/project-qldacnttt/issues/35); chỉnh mục 7.2 và cập nhật phạm vi #26–#35. |
+| QA-R10 | 29/12/2026 | Tệp 03 / #27 | Kiểm tra 02 biên bản họp định kỳ từ 28/12 | Lê Việt Du (AI hỗ trợ rà soát) | **Fail — còn mở** | Mục 12 còn biểu mẫu; chủ nhiệm #27 xác nhận chưa họp đủ hai buổi. Tree nhánh tại c7402c3 không có file biên bản riêng được đặt tên nhận diện. Không suy diễn rằng không có họp ngoài GitHub. |
+
+Các dòng R01–R04 là review hồi cứu có comment phê duyệt, không phải ca test phần mềm. R05/R06 được trích từ báo cáo thực tế của nhóm; R07–R10 là rà soát hồ sơ ngày 29/12 có AI hỗ trợ, không mạo nhận người dùng đã tự chạy test. Không lấy Pass kiểm thử fixture hoặc review tài liệu thay cho KPI thực nghiệm.
 
 #### 11.1b. Các hạng mục kiểm thử kỹ thuật đang chờ hiện vật (`D1`–`D4`)
 
@@ -330,39 +351,43 @@ Tần suất trong bảng là kế hoạch đề xuất, không phải xác nh�
 | `BUG-DOC-01` | 10 nhóm sai lệch nội bộ giữa Task 01–04 (`L01`–`L10`: trùng dòng Charter, lệch A/R, chưa đồng bộ PERT/CPM/BAC) | High | Nguyễn Thị Như Ý (`#26`) | **Đã sửa** | Đã chuẩn hóa qua 19 commit Task 01–04 và tổng hợp tại `01_tong_hop_du_an_va_baseline.md` (`b4b64da`). |
 | `BUG-DOC-02` | Tệp 03 v1.0 thiếu đặc tính `Usability`, thiếu công thức $K = n(n-1)/2$, lệch Power/Interest và chưa tách log review thật | Medium | Lê Việt Du (`#27`) | **Đã sửa (v1.1)** | Bổ sung đủ 5 chỉ tiêu ISO/IEC 25010 định lượng, công thức $K$, bảng `QA-R01..R06` và đồng bộ `01_tong_hop`. |
 | `BUG-OPEN-01` | Khoảng cách Code Freeze (`14/02 → 20/02`) là 6 ngày lịch (chưa đủ ≥ 7 ngày theo Charter) và Scope ghi RAM 8–16GB cũ | Medium | Nguyễn Thị Như Ý (`#26`) | **Đang mở** | Chờ PM và GVHD xác nhận hoặc duyệt CR điều chỉnh trước khi đóng `#26`. |
-| `BUG-TECH-001` | Lỗi kỹ thuật runtime (Parser/Verifier/Sandbox/RLVR) | — | Theo RACI từng gói | **Chưa phát sinh** | Bổ sung và gắn `#issue` ngay khi kiểm thử hiện vật thật D1–D4. |
+| `BUG-TECH-001` | Lỗi kỹ thuật runtime (Parser/Verifier/Sandbox/RLVR) | — | Theo RACI từng gói | **Chưa đánh giá** | Chưa có log kỹ thuật thật; bổ sung và gắn Issue khi có hiện vật D1–D4. |
+| `BUG-DOC-03` | Đảo Issue #32/#35; thiếu ánh xạ ngày Gate, DoD có 6 thay vì 4–5 điều kiện | Medium | Lê Việt Du (#27) | **Đã sửa trong bản 29/12, chờ PM review** | Mục 3, 6, 7.2; QA-R09. |
+| `BLOCK-F06` | Chưa đủ 2 biên bản họp định kỳ thực tế từ 28/12 | High (hồ sơ BTL) | Lê Việt Du, phối hợp PM | **Đang mở** | Chủ nhiệm xác nhận chưa họp đủ; bổ sung theo mục 12 trước khi trình nghiệm thu #27. |
 
 ## 12. BIÊN BẢN HỌP VÀ REVIEW
 
-### 12.1. Biên bản họp số 01
+### 12.1. Khung biên bản họp số 01 (chờ cuộc họp thực tế)
 
-**Tên cuộc họp:** Rà soát kế hoạch QA/QC và tiến độ FINAL-04.
+**Chủ đề dự kiến:** Rà soát kế hoạch QA/QC và tiến độ FINAL-04.
 
 | Trường | Thông tin |
 |---|---|
 | Thời gian | [Điền thời gian họp thực tế] |
 | Địa điểm/nền tảng | [Điền thực tế] |
-| Chủ trì | Nguyễn Thị Như Ý |
+| Chủ trì | [Người chủ trì thực tế] |
 | Thư ký | [Người ghi biên bản thực tế] |
 | Thành phần | [Danh sách người tham dự thực tế] |
 | Nội dung | Rà soát tiêu chí nghiệm thu, checklist và trách nhiệm QA/QC |
 | Kết luận | [Điền quyết định đã thống nhất] |
 | Công việc tiếp theo | [Người phụ trách và thời hạn] |
 
-### 12.2. Biên bản họp số 02
+### 12.2. Khung biên bản họp số 02 (chờ cuộc họp thực tế)
 
-**Tên cuộc họp:** Rà soát kế hoạch truyền thông và nghiệm thu tài liệu.
+**Chủ đề dự kiến:** Rà soát kế hoạch truyền thông và nghiệm thu tài liệu.
 
 | Trường | Thông tin |
 |---|---|
 | Thời gian | [Điền thời gian họp thực tế] |
 | Địa điểm/nền tảng | [Điền thực tế] |
-| Chủ trì | Nguyễn Thị Như Ý |
+| Chủ trì | [Người chủ trì thực tế] |
 | Thư ký | [Người ghi biên bản thực tế] |
 | Thành phần | [Danh sách người tham dự thực tế] |
 | Nội dung | Kiểm tra Communication Matrix, Escalation và tính nhất quán với RACI |
 | Kết luận | [Điền quyết định đã thống nhất] |
 | Công việc tiếp theo | [Người phụ trách và thời hạn] |
+
+**Trạng thái 29/12/2026: CHỜ MINH CHỨNG — chưa đủ hai buổi họp thực tế, F06 chưa đạt.** Đề xuất PM sắp xếp hai buổi trước hạn #27 (06/01/2027), ví dụ 30/12 và 04/01 nếu nhóm đồng ý; đây là lịch dự kiến, không phải cuộc họp đã diễn ra. Nội dung và người chủ trì trong biểu mẫu chỉ là đề xuất. Mỗi biên bản cần ghi rõ việc đã làm, vướng mắc, quyết định, phân công tiếp (owner + hạn), người tham dự và nguồn kiểm chứng.
 
 **Lưu ý:** Hai bảng trên là mẫu biên bản. Chỉ điền thời gian, người tham dự và kết luận sau khi cuộc họp thực sự diễn ra. Có thể đính kèm link biên bản, tài liệu hoặc ảnh chụp được nhóm đồng ý chia sẻ.
 
@@ -385,7 +410,7 @@ Tần suất trong bảng là kế hoạch đề xuất, không phải xác nh�
 |---|---|---|
 | Phạm vi | `D1`–`D6` | Không tự ý thêm Deliverable |
 | Cơ cấu WBS | 31 gói cấp 3: 21 lõi, 3 dự phòng có điều kiện (`2.4`, `4.6`, `6.2`), 7 ngoài phạm vi | Theo dõi riêng từng nhóm; `CR-01 #25` đã bị từ chối; chỉ kích hoạt dự phòng khi có CR duyệt |
-| Nhân lực & RACI | 5 thành viên (`nhom10-66httt2`), 24 Issues `#1`–`#24` + nhóm `M_FINAL` `#26`–`#34` | Theo dõi đúng người giữ `A`/`R` trong RACI gốc |
+| Nhân lực & RACI | 5 thành viên (`nhom10-66httt2`), 24 Issues `#1`–`#24` + 10 Issues `M_FINAL` `#26`–`#35` | Theo dõi đúng người giữ `A`/`R` trong RACI gốc |
 | Giờ công PERT & Quỹ giờ | `500 h` cơ sở (`390 h` lõi + `110 h` ẩn/SPOF) + `75 h` dự phòng 15% = `575 h ≤ 630 h` khả dụng | Theo dõi Estimate và cân bằng tải theo giai đoạn (`GĐ1` 207,5h / `GĐ2` 146h / `GĐ3` 146,5h) |
 | Lịch biểu NCKH & BTL | NCKH `82 ngày` (`01/12/2026–20/02/2027`, Code Freeze `14/02/2027`); BTL `M_FINAL` `14/01/2027`, thi `15/01/2027`, khóa nội bộ `13/01/2027` | Kiểm tra điểm mở Code Freeze 6 ngày so với `≥ 1 tuần` tại `#26`; không nhầm hạn BTL với hạn NCKH |
 | Ngân sách BAC BTL & Hạ tầng | **BAC = 110.880.000 VNĐ** (`500h × 200.000đ + 800.000đ + 10%` dự phòng); `120 GPU-hours` (tối đa `20h` Cloud = `600.000đ`); tiền mặt tối đa `880.000đ` | Đối chiếu thống nhất tại `01_tong_hop`, `02_chi_phi`, `04_ho_so_goi_thau` & slide |
@@ -411,11 +436,20 @@ Không tự sửa số liệu baseline để làm cho kết quả có vẻ đạ
 | Repository | `nhuy3011/project-qldacnttt` |
 | Branch | `nhom10-66httt2` |
 | Tài liệu | `03_chat_luong_va_truyen_thong.md` |
-| Commit | Ghi rõ nội dung và tham chiếu `Refs #27` |
+| Commit | `docs(nhom10-66httt2): [final] <mô tả phần việc thực tế> (Refs #27)` trong giai đoạn In Progress/In Review; PM đóng sau nghiệm thu |
 | Review | PM kiểm tra tài liệu và minh chứng |
 | Nghiệm thu | Chỉ hoàn tất sau khi PM xác nhận |
 
 Mọi thay đổi cần giữ lịch sử Git để có thể truy xuất và đối chiếu.
+
+### 14.1. Checklist bàn giao #27 (F05/F06/F10/F11/F12)
+
+- [x] F05: 5 đặc tính ISO/IEC 25010 có mục tiêu, cách đo, minh chứng yêu cầu; DoD 5 điều kiện; ≥5 dòng review/test thật và phân biệt fixture với hiện vật thật.
+- [x] F06 (phần kế hoạch): K = 10 kênh nội bộ, Stakeholder Register + Power/Interest, Communication Matrix và escalation.
+- [ ] F06 (biên bản): 2 biên bản định kỳ thực tế từ 28/12/2026 — chưa đủ.
+- [x] F10: đã nhận việc trên #27, comment xác nhận; theo dõi In Progress.
+- [ ] F10: chuyển In Review sau khi đủ minh chứng F06; PM nghiệm thu Done/đóng Issue.
+- [ ] F11/F12: PM kiểm tra SHA [final], nhánh nhóm, chỉ sửa tệp được giao, không commit main; không tick nghiệm thu trước khi kiểm tra commit.
 
 ## 15. KẾT LUẬN
 
@@ -433,4 +467,5 @@ Tài liệu sẽ tiếp tục được cập nhật khi có kết quả kiểm t
 |---|---|---|---|
 | 1.0 | 28/12/2026 | Xây dựng kế hoạch QA/QC và truyền thông | Lê Việt Du |
 | 1.1 | 28/12/2026 | Sửa 5 chỉ tiêu ISO/IEC 25010 (đúng `Usability` + định lượng), bổ sung công thức $K = n(n-1)/2$, log review/smoke test thật `QA-R01..R06` và đồng bộ `01_tong_hop` / `02_chi_phi` | Lê Việt Du |
-| 1.2 | [Ngày cập nhật thực tế] | Bổ sung 02 biên bản họp định kỳ thực tế (sau khi họp) và kết quả kiểm thử D1–D4 khi có hiện vật | [Người cập nhật] |
+| 1.2 | 29/12/2026 | Rà soát baseline/RACI, định lượng cách đo F05, DoD 5 điều kiện, cổng mốc, sửa #32/#35, log QA có nguồn thật và công khai blocker F06 | Lê Việt Du (AI hỗ trợ) |
+| 1.3 | Chờ cập nhật | Bổ sung 02 biên bản họp thực tế khi đủ minh chứng; cập nhật review theo PM | Lê Việt Du |
