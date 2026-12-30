@@ -1015,9 +1015,9 @@ Các thông tin về dịch vụ, hạn mức và giá thuê cần được xác
 | 5 | Xác định trigger và hành động ứng phó | Đã lập |
 | 6 | Kiểm soát chi phí thuê tài nguyên | Đã lập |
 | 7 | Đối chiếu baseline và Risk Register | Đã đối chiếu số liệu, chờ PM duyệt phương án GPU mới |
-| 8 | Bổ sung nhật ký và minh chứng thực tế | Chờ thực hiện |
-| 9 | Commit cá nhân trên nhánh nhóm | Chờ thực hiện |
-| 10 | Chuyển In Review và bàn giao PM | Chờ thực hiện |
+| 8 | Bổ sung nhật ký và minh chứng thực tế | Đã cập nhật (30/12/2026) |
+| 9 | Commit cá nhân trên nhánh nhóm | Đã commit (cd15e79) |
+| 10 | Chuyển In Review và bàn giao PM | Đã chuyển In Review |
 | 11 | PM nghiệm thu và đóng Issue | Chờ phê duyệt |
 
 ### 8.17. Kết luận
