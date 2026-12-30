@@ -945,9 +945,14 @@ Không tự điền số liệu GPU-hours, VRAM sử dụng hoặc chi phí khi 
 | images/r01_storage.png | Dung lượng lưu trữ khả dụng |
 | images/r01_kaggle_quota.png | Tài nguyên và quota GPU trên Kaggle |
 | images/r01_colab_runtime.png | Runtime hoặc GPU được cấp trên Colab |
-| images/r01_cloud_pricing.png | Giá GPU thuê tham khảo |
+| images/r01_cloud_pricing.jpg | Giá GPU thuê tham khảo |
 | r01_pilot_log.txt | Log kiểm thử pilot, nếu đã thực hiện |
-
+- ![Minh chứng GPU](images/r01_gpu.png)
+- ![Minh chứng RAM](images/r01_ram.png)
+- ![Minh chứng lưu trữ](images/r01_storage.png)
+- ![Hạn mức Kaggle](images/r01_kaggle_quota.png)
+- ![Runtime Colab](images/r01_colab_runtime.png)
+- ![Giá thuê Cloud GPU](images/r01_cloud_pricing.jpg)
 Chỉ bổ sung các ảnh và log được thu thập thực tế. Không sử dụng ảnh minh họa từ Internet làm bằng chứng tài nguyên đã cấp cho nhóm.
 
 Không lưu token, khóa API hoặc thông tin thanh toán cá nhân vào repository.
