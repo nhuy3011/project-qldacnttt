@@ -1086,3 +1086,17 @@ Chạy lại mã [audit_r02.py](audit_r02.py) và [test_audit_r02.py](test_audit
 - Khi nhận bundle có quyền sử dụng, đối chiếu manifest với byte gốc và nguồn; chạy python audit_r02.py /duong/dan/bundle; lưu báo cáo thật và SHA-256, đối chiếu thủ công nguồn/near-duplicate/đáp án. FAIL: cách ly lô, xử lý lỗi và đánh giá lại cùng frozen test; BLOCKED: ghi rõ tệp thiếu; READY_FOR_HUMAN_REVIEW chỉ gửi reviewer, không tự nghiệm thu. Không lưu dữ liệu riêng tư/không có giấy phép vào repo công khai.
 - Báo PM @nhuy3011 và reviewer @levietdu2006-bit: xác nhận nguồn lưu và phối hợp Hằng/Diệu/Du bàn giao đúng artifact; mục tiêu kiểm soát trước 11/01/2027, M_FINAL 14/01/2027. Nếu chưa đến mốc thực nghiệm NCKH, đề nghị PM xác nhận bằng văn bản phạm vi nghiệm thu **hồ sơ quản trị rủi ro có điều kiện**; phải ghi blocker công khai và không xác nhận các gate kỹ thuật đạt.
 - Trạng thái #34: **BLOCKED về hiện vật thực tế / giữ In Progress** cho đến khi có đủ minh chứng hoặc PM đồng ý nghiệm thu có điều kiện. Chỉ chuyển In Review sau khi đủ điều kiện, không tự Done hoặc đóng issue. Chuẩn bị nội dung báo cáo với trợ lý AI hỗ trợ kiểm kê/chạy lại test, không phải kết quả nghiệm thu độc lập.
+
+
+### 10.4. Phiếu tiếp nhận minh chứng R02 (chưa có hiện vật – không điền số giả)
+
+Mỗi owner gửi link/commit của hiện vật gốc và xác nhận quyền sử dụng tại #34; Vân ghi lại thông tin vào bảng dưới đây khi nhận. Nếu hiện vật chỉ lưu ngoài GitHub, gửi link có quyền truy cập cho PM/reviewer, không đăng dữ liệu riêng tư vào kho công khai.
+
+| Bên bàn giao | Gói hiện vật cần nhận | Link/commit + phiên bản/hash | Quyết định hiện tại |
+|---|---|---|---|
+| Vân – #5/#6/#7 | Dataset, generator, danh sách nguồn và license, thống kê N theo split/topic, log loại trùng và parse/đáp án | Chưa cung cấp | BLOCKED – chưa xác định N |
+| Du – #9/#10/#12 | Parser, Verifier, sandbox; suite ca kiểm thử + log đầu ra, runtime/timeout | Chưa cung cấp | BLOCKED – chưa xác nhận test thực |
+| Hằng và Diệu – #18/#19/#20 | Dự đoán gốc, 5 cấu hình, phiên bản model, điều kiện eval giống nhau, frozen test/hash, report lỗi | Chưa cung cấp | BLOCKED – chưa có KPI |
+| Ý – #21 | Manifest, seed, log URI, lệnh tái lập và xác nhận phương án nghiệm thu | Chưa cung cấp | BLOCKED – chờ quyết định PM |
+
+**Điểm kiểm soát trước khi bàn giao:** (1) owner cung cấp link + ghi ngày nhận; (2) xác minh phiên bản và hash; (3) chạy audit trên bundle thật, lưu exit code và báo cáo; (4) reviewer Du cùng QA kiểm tra log gốc và mẫu lỗi; (5) PM xác nhận gate nào đạt/chưa đạt và có cho phép nghiệm thu hồ sơ quản trị rủi ro có điều kiện hay không. Nếu thiếu bất kỳ đầu vào, ghi rõ blocker, không tick hoàn thành. Duy trì #34 mở; ngày mục tiêu 11/01/2027, không thay đổi baseline NCKH. Refs #34.
