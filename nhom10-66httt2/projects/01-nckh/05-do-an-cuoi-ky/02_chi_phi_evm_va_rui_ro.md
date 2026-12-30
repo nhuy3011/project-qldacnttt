@@ -631,8 +631,8 @@ GPU, quota, thời lượng phiên và dung lượng lưu trữ miễn phí ph�
 |---|---|---|
 | Laptop Core i7 | Đã được PM xác nhận cấu hình chung | Phù hợp phát triển và kiểm thử |
 | RAM 16 GB | Đã được PM xác nhận cấu hình chung | Phù hợp xử lý dữ liệu quy mô kiểm soát |
-| Lưu trữ 512 GB | Đã được PM xác nhận tổng dung lượng | Cần kiểm tra dung lượng trống |
-| GPU T4 16 GB | Có phương án sử dụng miễn phí | Chưa xác nhận lượt cấp phát thực tế |
+| Lưu trữ 512 GB | Đã được PM xác nhận tổng dung lượng | Đã đối chiếu ổ C còn 20,4 GB / 201 GB, ổ D còn 165 GB / 273 GB (30/12/2026) |
+| GPU T4 16 GB | Có phương án sử dụng miễn phí | Thấy tùy chọn GPU T4 x2 trên Kaggle; chưa thấy quota giờ còn lại |
 | GPU RTX 3090 | Có phương án thuê theo giờ | Chỉ thuê khi được PM phê duyệt |
 | GPU-hours | Có ước lượng kế hoạch | Chưa xác nhận đủ số giờ được cấp |
 | Huấn luyện RLVR | Phụ thuộc pilot | Chưa kết luận đủ tài nguyên |
