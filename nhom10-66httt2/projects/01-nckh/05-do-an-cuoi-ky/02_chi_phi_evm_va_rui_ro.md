@@ -921,16 +921,16 @@ Phân công này phục vụ kiểm soát rủi ro R01, không thay đổi RACI 
 | CPU laptop | Cần kiểm tra chi tiết | Ảnh Task Manager | Chờ xác minh |
 | RAM | Cần kiểm tra mức sử dụng | Ảnh Task Manager | Chờ xác minh |
 | GPU và VRAM | Cần kiểm kê cấu hình | Ảnh hoặc log GPU | Chờ xác minh |
-| Dung lượng ổ đĩa trống | Chưa đo | Ảnh hoặc log hệ thống | Chờ xác minh |
-| Kaggle GPU | Chưa xác nhận lượt cấp phát | Ảnh Accelerator và quota | Chờ xác minh |
-| Colab GPU | Chưa xác nhận lượt cấp phát | Ảnh runtime và log | Chờ xác minh |
+| Dung lượng ổ đĩa trống | C: 20,4 GB / 201 GB; D: 165 GB / 273 GB | Ảnh chụp Devices and drives | Đã đối chiếu (30/12/2026) |
+| Kaggle GPU | Thấy tùy chọn GPU T4 x2; chưa thấy quota giờ còn lại | Ảnh Accelerator và quota | Đối chiếu một phần |
+| Colab GPU | Chưa xác nhận lượt cấp phát/quota trên ảnh | Ảnh runtime và log | Chờ xác minh |
 | Pilot SFT/RLVR | Chưa có kết quả kiểm chứng | Notebook và training log | Chờ thực hiện |
 
 #### 8.13.2. Nhật ký theo dõi rủi ro
 
 | Ngày kiểm tra | Rủi ro | P | I | Điểm | Kết quả thực tế | Hành động | Minh chứng |
 |---|---|---:|---:|---:|---|---|---|
-| Chưa cập nhật | R01 | 4 | 5 | 20 | Chờ kiểm kê | Xác nhận tài nguyên | Chờ bổ sung |
+| 30/12/2026 | R01 | 4 | 5 | 20 | Đã đối chiếu ảnh lưu trữ/Kaggle/Colab/Cloud (chưa có log pilot) | Cập nhật bảng & liên kết ảnh 8.13.3, chờ PM nghiệm thu | images/r01_storage.png, images/r01_kaggle_quota.png, images/r01_colab_runtime.png, images/r01_cloud_pricing.jpg |
 
 Các dòng nhật ký thực tế phải được cập nhật sau từng lượt kiểm tra.
 
