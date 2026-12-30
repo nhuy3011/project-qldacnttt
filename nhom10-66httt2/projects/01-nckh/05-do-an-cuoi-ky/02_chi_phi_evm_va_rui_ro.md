@@ -1040,3 +1040,22 @@ Refs #30.
 
 R01 vẫn được giữ ở mức rủi ro cao khi chưa có đủ bằng chứng giảm thiểu.
 
+
+
+---
+
+## 9. Biên bản tự kiểm tra chéo FINAL-03 – 30/12/2026 (Refs #29)
+
+Rà soát bởi người phụ trách, có trợ lý AI hỗ trợ tính lại và đối chiếu GitHub; chưa phải kết quả nghiệm thu độc lập của reviewer/PM. Căn cứ đề BTL CSE392 v2 trang 4, 6, 8–9 (F01/F03/F04/F10–F12), [Baseline mục 2.2–2.4](01_tong_hop_du_an_va_baseline.md), [HSMT mục 1 và 4.5](04_ho_so_goi_thau_rut_gon.md), [PERT Task 03](../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md), [dự toán Task 03 mục 6.4](../03-uoc-luong-nguon-luc/05_du_toan_chi_phi_va_ha_tang.md).
+
+| Kiểm tra | Kết quả đối chiếu | Kết luận tự kiểm |
+|---|---|---|
+| BAC | 390 + 97 + 13 = 500h; 500 × 200.000 + 600.000 + 200.000 = 100.800.000; × 1,10 = **110.880.000 VNĐ**, khớp Tệp 01 mục 2.4 và Tệp 04 mục 1 | Khớp; không cộng 75h dự phòng công suất/35h gói điều kiện; không dùng dự toán lịch sử 44.643.000 đ thay BAC |
+| PV theo giai đoạn | 41,5 + 166 = 207,5h; 146h; 120 + 26,5 = 146,5h; tổng 500h. Tổng PV kỳ: 9.130.000 + 36.586.000 + 32.516.000 + 26.598.000 + 6.050.000 = 110.880.000 | Khớp giờ cân bằng và lũy kế; phân kỳ nội giai đoạn là đề xuất, chờ PM khóa |
+| Ngày mốc | M0 13/12, M1 27/12, M2 24/01, M3 14/02, bảo vệ NCKH 20/02; GĐ2 28 ngày, giữa kỳ 14 ngày; M_FINAL BTL tách riêng | Khớp Tệp 01 mục 2.3; M2 nghiệm thu D3, có phần chuẩn bị/eval, không khẳng định D4 đã nghiệm thu ở M2 |
+| EVM tại 50% thời gian (giả lập) | PV = 45.716.000 + 0,50 × 32.516.000 = 61.974.000; EV = 45.716.000 + 0,35 × 32.516.000 = 57.096.600; AC = 309 × 200.000 + 200.000 = 62.000.000 | Khớp; EV/AC không phải actual |
+| Tính lại chỉ số | SV = −4.877.400; CV = −4.903.400; SPI = 0,9212992545; CPI = 0,9209129032; EAC = 120.402.265,634; ETC = 58.402.265,634; VAC = −9.522.265,634 | Khớp sau làm tròn mục 3.2; đủ sáu chỉ số bắt buộc và ETC; hai hành động mục 3.3 |
+| Risk Register và issue | R01–R03: 4×5=20; R04–R07: 3×4=12; R08: 3×3=9; R09: 2×4=8; R10: 2×3=6; 10 rủi ro có owner/trigger/chiến lược | Khớp F04; [#30](https://github.com/nhuy3011/project-qldacnttt/issues/30) (Diệu), [#34](https://github.com/nhuy3011/project-qldacnttt/issues/34) (Vân), [#31](https://github.com/nhuy3011/project-qldacnttt/issues/31) (Ý) đang mở, đều có risk:high và M_FINAL |
+| Dự phòng | 2.000.000 + 1.800.000 + 2.000.000 + 3.200.000 + 1.080.000 = 10.080.000 | Khớp BAC, không cộng lần hai, không ghi AC khi thiếu chứng từ/CR |
+
+**Kết quả:** chưa phát hiện sai lệch số học trong F03/F04 hoặc mâu thuẫn BAC/PV với hồ sơ hiện hành. Slide #33 chưa có tệp trên nhánh khi kiểm kê, cần Hằng đối chiếu khi phát hành. Tại [#29](https://github.com/nhuy3011/project-qldacnttt/issues/29), PM phân công @nguyennhang416 review chéo ngày 30/12; chưa có yêu cầu sửa cụ thể hay xác nhận nghiệm thu. Giữ issue mở/In Review; tiếp nhận và ghi nhật ký khi reviewer/PM phản hồi, không tự chuyển Done. Phần thực nghiệm R02 phụ thuộc #34; không dùng EVM mô phỏng làm bằng chứng thực nghiệm.
