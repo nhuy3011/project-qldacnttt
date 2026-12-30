@@ -1059,3 +1059,30 @@ Rà soát bởi người phụ trách, có trợ lý AI hỗ trợ tính lại v
 | Dự phòng | 2.000.000 + 1.800.000 + 2.000.000 + 3.200.000 + 1.080.000 = 10.080.000 | Khớp BAC, không cộng lần hai, không ghi AC khi thiếu chứng từ/CR |
 
 **Kết quả:** chưa phát hiện sai lệch số học trong F03/F04 hoặc mâu thuẫn BAC/PV với hồ sơ hiện hành. Slide #33 chưa có tệp trên nhánh khi kiểm kê, cần Hằng đối chiếu khi phát hành. Tại [#29](https://github.com/nhuy3011/project-qldacnttt/issues/29), PM phân công @nguyennhang416 review chéo ngày 30/12; chưa có yêu cầu sửa cụ thể hay xác nhận nghiệm thu. Giữ issue mở/In Review; tiếp nhận và ghi nhật ký khi reviewer/PM phản hồi, không tự chuyển Done. Phần thực nghiệm R02 phụ thuộc #34; không dùng EVM mô phỏng làm bằng chứng thực nghiệm.
+
+
+---
+
+## 10. Cập nhật kiểm soát R02 ngày 30/12/2026 – BLOCKED hiện vật thực nghiệm (Refs #34)
+
+### 10.1. Kiểm kê nguồn hiện vật mới nhất
+
+Đối chiếu lại nhánh nhóm từ bản tài liệu có commit [ce14815](https://github.com/nhuy3011/project-qldacnttt/commit/ce148159802bebec7757ffa1417687b6ef9656ae), danh sách tệp recursive (không bị cắt), GitHub Actions (0 artifact) và Releases (không có bản phát hành). Các issue kỹ thuật dưới đây vẫn mở, không có comment/link hiện vật tại thời điểm kiểm tra. Không suy luận rằng toàn bộ dữ liệu ngoài GitHub không tồn tại; nguồn lưu bên ngoài chưa được cung cấp.
+
+| Gate / nguồn | Hiện vật cần nhận và cách xác minh | Kết quả ngày 30/12 | Owner phối hợp |
+|---|---|---|---|
+| D1 #5–#7 | URL nguồn/giấy phép, số mẫu theo chủ đề và split, dataset/generated/test, manifest/hash, report loại trùng/near-duplicate và parse/đáp án; kiểm >=2.000 mẫu chuẩn hóa, >=3.000 mẫu generator, parse >95%, test 100%, không leakage | **BLOCKED** – chưa có bundle thật, chưa xác định số lượng/chất lượng/split | Vân (Data), Du (parser), Hằng (QA) |
+| D2 #9/#10/#12 | Commit parser/Verifier/sandbox, phiên bản, ca đối chứng và log gốc: tương đương/không tương đương, số học, lỗi, miền/điểm kỳ dị, nguyên hàm, timeout 2–5s, file/OS/mạng/bộ nhớ | **BLOCKED** – không thấy log/module của nhóm; ca smoke SymPy cũ không thay thế Verifier thực | Du cung cấp; Hằng review QA |
+| D4 #18–#20 | JSONL dự đoán đủ 5 cấu hình trên frozen test cùng hash; Pass@1, tool-error, timeout và case study; config, seed, raw predictions | **BLOCKED** – chưa có benchmark thật; không tính KPI | Hằng (eval), Diệu (ML), Vân (test) |
+| D5 #21 | Manifest, source commit, version, log URI, seed, lệnh tái lập; truy vết dữ liệu gốc được phép chia sẻ | **BLOCKED** – chưa có log/manifest thực | Ý/PM, các owner |
+
+### 10.2. Kiểm thử lại công cụ hiện có
+
+Chạy lại mã [audit_r02.py](audit_r02.py) và [test_audit_r02.py](test_audit_r02.py) bằng Python 3.12.16 trong thư mục tạm, không sửa mã hoặc dữ liệu nhóm. Kết quả thực chạy: **16/16 kịch bản đối chứng đúng kỳ vọng**, gồm 1 READY_FOR_HUMAN_REVIEW, 1 BLOCKED và 14 FAIL có chủ đích. Chạy audit với thư mục trống: exit code 2, BLOCKED, 10 kiểm tra báo thiếu, metrics = {}. Kết quả lặp lại nhất quán với [log test](audit_r02_test.txt) và [báo cáo thiếu hiện vật](audit_r02_missing.json) đã lưu. Không có dataset/Verifier/benchmark thật để chạy; không tạo mẫu nghiên cứu giả, không công bố tỷ lệ parse, Pass@1 hay KPI mới. Công cụ sàng lọc trùng theo fingerprint/nhóm; QA vẫn phải soát trùng ngữ nghĩa, nguồn, đáp án, và xác minh log gốc độc lập.
+
+### 10.3. Quyết định và kế hoạch gỡ blocker
+
+- Giữ R02 P=4, I=5, P×I=20/25 (Cao), nhãn risk:high, owner Vân; dự phòng 1.800.000 VNĐ nằm trong BAC 110.880.000, chưa đề nghị giải ngân hoặc ghi AC. Trigger thiếu hiện vật đang xảy ra; chưa có bằng chứng giảm P/I. Tiếp tục kiểm soát theo mục 6.2–6.7.
+- Khi nhận bundle có quyền sử dụng, đối chiếu manifest với byte gốc và nguồn; chạy python audit_r02.py /duong/dan/bundle; lưu báo cáo thật và SHA-256, đối chiếu thủ công nguồn/near-duplicate/đáp án. FAIL: cách ly lô, xử lý lỗi và đánh giá lại cùng frozen test; BLOCKED: ghi rõ tệp thiếu; READY_FOR_HUMAN_REVIEW chỉ gửi reviewer, không tự nghiệm thu. Không lưu dữ liệu riêng tư/không có giấy phép vào repo công khai.
+- Báo PM @nhuy3011 và reviewer @levietdu2006-bit: xác nhận nguồn lưu và phối hợp Hằng/Diệu/Du bàn giao đúng artifact; mục tiêu kiểm soát trước 11/01/2027, M_FINAL 14/01/2027. Nếu chưa đến mốc thực nghiệm NCKH, đề nghị PM xác nhận bằng văn bản phạm vi nghiệm thu **hồ sơ quản trị rủi ro có điều kiện**; phải ghi blocker công khai và không xác nhận các gate kỹ thuật đạt.
+- Trạng thái #34: **BLOCKED về hiện vật thực tế / giữ In Progress** cho đến khi có đủ minh chứng hoặc PM đồng ý nghiệm thu có điều kiện. Chỉ chuyển In Review sau khi đủ điều kiện, không tự Done hoặc đóng issue. Chuẩn bị nội dung báo cáo với trợ lý AI hỗ trợ kiểm kê/chạy lại test, không phải kết quả nghiệm thu độc lập.
