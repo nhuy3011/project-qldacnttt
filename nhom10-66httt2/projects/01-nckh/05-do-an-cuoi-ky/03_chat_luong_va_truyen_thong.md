@@ -8,9 +8,9 @@
 - **Milestone:** `M_FINAL - Đồ án Cuối kỳ CSE392` (`Due Date: 14/01/2027`; bảo vệ BTL `15/01/2027`; khóa nội bộ `13/01/2027`).
 - **Nhánh:** `nhom10-66httt2`.
 - **Ngày bắt đầu:** 28/12/2026.
-- **Trạng thái hồ sơ (29/12/2026):** In Progress; F05 có nhật ký review kiểm chứng được; F06 chưa đủ hai biên bản họp thực tế. Chủ nhiệm #27 xác nhận chưa họp đủ hai buổi.
+- **Trạng thái hồ sơ (31/12/2026):** `In Progress` (`v1.3`); `F05` đã đính chính nguồn review `QA-R03`/`QA-R04` và bổ sung `QA-R11`; `F06` đã tích hợp [Biên bản họp số 01](bien_ban_hop_01.md) (`30/12/2026`, đạt `1/2` biên bản thật) — còn mở `BLOCK-F06` chờ Biên bản số 02 (dự kiến `04/01/2027`) và review chéo từ `@dieung100206` + PM `@nhuy3011`.
 - **Hạn hoàn thành:** 06/01/2027.
-- **Baseline đối chiếu:** [01_tong_hop_du_an_va_baseline.md](01_tong_hop_du_an_va_baseline.md) (`FINAL-01 #26`, bản trình In Review sau commit `b4b64da`, kế thừa `CR-000`; chưa phải xác nhận nghiệm thu cuối).
+- **Baseline đối chiếu:** [01_tong_hop_du_an_va_baseline.md](01_tong_hop_du_an_va_baseline.md) (`FINAL-01 #26`, bản trình In Review sau commit `b4b64da`, kế thừa `CR-000`; chưa phải xác nhận nghiệm thu cuối) & [Biên bản họp nhóm số 01](bien_ban_hop_01.md) (`0124203`).
 
 ---
 
@@ -46,7 +46,7 @@ Lựa chọn đúng **05 đặc tính chất lượng ISO/IEC 25010** theo hư�
 | STT | Đặc tính (ISO/IEC 25010) | Phạm vi áp dụng trong đề tài | Chỉ tiêu định lượng mục tiêu (theo Baseline) |
 | :-: | :--- | :--- | :--- |
 | 1 | **Functional Suitability**<br>*(Tính phù hợp chức năng)* | Dữ liệu Giải tích `D1`, Cầu nối SymPy `D2`, Huấn luyện RLVR `D3`, Đánh giá `D4` | - Tập chuẩn hóa **2.000–5.000+ mẫu** và **≥ 3.000 mẫu** sinh SymPy (0 trùng chéo train/val/test); tỷ lệ parse LaTeX **> 95%** toàn tập và **100%** trên tập `test`.<br>- Parser (`3.1`) & Symbolic Verifier (`3.2`) vượt **100% unit test** đã định nghĩa.<br>- Cold-start SFT tuân thủ định dạng gọi công cụ **> 90%**; RLVR + SymPy đạt mục tiêu **Pass@1 tăng +10% đến +15%** so với Baseline qua **5 cấu hình Ablation Study**. |
-| 2 | **Performance Efficiency**<br>*(Hiệu quả hiệu năng)* | Sandbox `D2`, Pipeline huấn luyện `D3`, Đánh giá `D4` | - Sandbox (`3.4`) áp dụng giới hạn *timeout* **2–5 giây/lượt** thực thi mã SymPy; không làm treo pipeline huấn luyện.<br>- Huấn luyện & suy luận LLM **3B–7B** vận hành trong giới hạn **1–2 GPU (VRAM 24GB–80GB)** bằng LoRA/QLoRA + *gradient checkpointing*, không tràn VRAM (OOM) trong giới hạn **120 GPU-hours** kế hoạch.<br>- Script đánh giá tự động (`5.1`) chạy hoàn tất bằng **01 lệnh** và xuất báo cáo JSON/CSV. |
+| 2 | **Performance Efficiency**<br>*(Hiệu quả hiệu năng)* | Sandbox `D2`, Pipeline huấn luyện `D3`, Đánh giá `D4` | - Sandbox (`3.4`) áp dụng giới hạn *timeout* **2–5 giây/lượt** thực thi mã SymPy; không làm treo pipeline huấn luyện.<br>- Huấn luyện & suy luận LLM **3B–7B** vận hành bằng LoRA/QLoRA + *gradient checkpointing* trong giới hạn **120 GPU-hours** kế hoạch (mục tiêu baseline `1–2 GPU 24GB–80GB`; phương án sau họp `30/12` ưu tiên **Kaggle/Colab T4 16 GB/GPU** miễn phí — lưu ý `T4 x2` không mặc định gộp `32 GB` — và thuê dự phòng **RTX 3090 24 GB** có phê duyệt PM tối đa `20h`, không cộng thành `140h`), bắt buộc qua **pilot** kiểm soát OOM.<br>- Script đánh giá tự động (`5.1`) chạy hoàn tất bằng **01 lệnh** và xuất báo cáo JSON/CSV. |
 | 3 | **Security**<br>*(An toàn thông tin)* | Sandbox `D2`, Kho lưu trữ Git & Quản trị cấu hình `D5` | - Tiến trình Sandbox cô lập giới hạn RAM, **chặn 100% truy cập OS (`os`/`sys`), mạng và file hệ thống** đối với mã do LLM sinh ra.<br>- Trên nhánh `nhom10-66httt2`: **0** lộ thông tin xác thực/API key, **0** tệp trọng số mô hình (`.safetensors`, `.bin`) hoặc tệp rác đẩy lên Git. |
 | 4 | **Usability**<br>*(Tính sử dụng)* | Chuẩn dữ liệu/Tool-use `D1`–`D2`, Tài liệu tái lập `D5`, Slide `D6` *(và Web Demo `6.2` nếu kích hoạt)* | - 100% đáp án cuối chuẩn hóa trong `\boxed{...}` và lời gọi công cụ theo chuẩn `<sympy>` / JSON tool call.<br>- Tài liệu `README.md` (`7.1`) hướng dẫn cài đặt môi trường và lệnh chạy đánh giá rõ ràng cho người đánh giá/người học thử nghiệm.<br>- Nếu kích hoạt gói dự phòng `6.2` sau Mốc 2: giao diện Gradio/Streamlit hiển thị LaTeX/KaTeX và log SymPy trực quan; số liệu giữa `D4`–`D5`–`D6` đồng nhất **100%**. |
 | 5 | **Maintainability**<br>*(Khả năng bảo trì)* | Kiến trúc mã nguồn, Cấu hình tái lập `D5` (`WBS 6.1`, `7.1`) | - Tách mô-đun rõ ràng (`Data`, `Parser`, `Verifier`, `Sandbox`, `Reward`, `Trainer`, `Eval`).<br>- Đủ tệp cấu hình **YAML/JSON**, cố định *random seed*, ghim phiên bản tại `requirements.txt`, lưu nhật ký W&B/TensorBoard và liên kết commit/Issue truy vết được (**100%** thay đổi gắn `Refs/Closes #id`). |
@@ -85,9 +85,9 @@ Một công việc chỉ được xác định hoàn thành khi đáp ứng các
 |---|---|
 | D1 | 2.000–5.000+ mẫu chuẩn hóa; tối thiểu 3.000 mẫu sinh bằng SymPy; parse LaTeX > 95%; tập `test` hợp lệ 100%; 0 leakage. Phần lõi nghiệm thu tại **M1 (27/12/2026)**; `#7` có `8h` hoàn thiện mở rộng đến `03/01/2027`; gói `2.4` (`#8`) chỉ kích hoạt khi có CR Mức 2 sau M2. |
 | D2 | Toàn bộ unit test trong bộ kiểm thử được xác định phải đạt; Verifier xử lý biểu thức tương đương & số học; Sandbox timeout 2–5 giây, giới hạn RAM, chặn OS/mạng/file. Nghiệm thu tại **M1 (27/12/2026)**. |
-| D3 | Baseline `#13` xong tại M1; SFT tuân thủ định dạng gọi công cụ > 90%; Reward Function chạy ổn định theo batch; RLVR hoàn tất trên 1–2 GPU, không OOM, có checkpoint/adapter và reward logs. Nghiệm thu phần lõi tại **M2 (24/01/2027)**; `4.6` (`#17`) chỉ kích hoạt sau M2 nếu có CR Mức 2. |
+| D3 | Baseline `#13` xong tại M1; SFT tuân thủ định dạng gọi công cụ > 90%; Reward Function chạy ổn định theo batch; RLVR hoàn tất trên cấu hình GPU đã duyệt (ưu tiên `T4 16 GB` miễn phí kèm pilot; chỉ thuê `RTX 3090 24 GB` tối đa `20h` khi PM duyệt CR/hạn mức R01), không OOM, có checkpoint/adapter và reward logs. Nghiệm thu phần lõi tại **M2 (24/01/2027)**; `4.6` (`#17`) chỉ kích hoạt sau M2 nếu có CR Mức 2. |
 | D4 | Script đánh giá xuất JSON/CSV bằng 1 lệnh (`Pass@1`, **Tool Error Rate**, **tỷ lệ timeout Sandbox**); đủ 5 cấu hình Ablation Study trên cùng tập test đã khóa; mục tiêu Pass@1 tăng +10% đến +15% so với Baseline theo Charter. Nghiệm thu tại **M3 (14/02/2027)**. |
-| D5 | Có cấu hình YAML/JSON, seed, `requirements.txt`, log W&B/TB, `README.md` và báo cáo NCKH; quy trình đánh giá tái lập được. Code Freeze bản chính tại **M3 (14/02/2027)** *(lưu ý: `01_tong_hop` ghi nhận khoảng cách `14/02 → 20/02` là 6 ngày so với quy định `≥ 1 tuần`, chờ PM/GVHD xác nhận)*. |
+| D5 | Có cấu hình YAML/JSON, seed, `requirements.txt`, log W&B/TB, `README.md` và báo cáo NCKH; quy trình đánh giá tái lập được. Code Freeze bản chính NCKH tại **M3 (14/02/2027)** *(lưu ý: `01_tong_hop` ghi nhận khoảng cách `14/02 → 20/02` là 6 ngày so với quy định `≥ 1 tuần`, chờ PM/GVHD xác nhận; tách riêng khỏi lịch BTL CSE392 khóa nội bộ `13/01`, `M_FINAL 14/01`, bảo vệ `15/01`)*. |
 | D6 | Slide có cấu trúc khoa học; số liệu thống nhất **100%** với D4 và D5. Hoàn chỉnh bảo vệ NCKH **20/02/2027**. |
 
 Các tiêu chí là ngưỡng nghiệm thu theo hồ sơ phạm vi, không phải tuyên bố rằng các sản phẩm đã đạt.
@@ -193,10 +193,27 @@ Lê Việt Du chịu trách nhiệm:
 3. Xây dựng checklist kiểm tra và biểu mẫu ghi nhận lỗi.
 4. Phối hợp các thành viên xác định trách nhiệm kiểm tra.
 5. Kiểm tra chất lượng kỹ thuật đối với Parser, Verifier và Sandbox.
-6. Cập nhật tài liệu khi có góp ý từ PM và các thành viên.
-7. Bàn giao tài liệu và minh chứng qua GitHub.
+6. Cập nhật tài liệu khi có góp ý từ PM và các thành viên (tích hợp Biên bản họp số 01, đồng bộ phương án GPU, làm rõ SLA, đính chính log F05 và hoàn thiện Biên bản họp số 02).
+7. Bàn giao tài liệu và minh chứng qua GitHub (`Refs #27`) cho Reviewer chính (**Nguyễn Thị Diệu**) và PM (**Nguyễn Thị Như Ý**) nghiệm thu.
 
 Người phụ trách Issue không tự thay thế quyền phê duyệt của PM hoặc người giữ vai trò A trong từng Work Package.
+
+### 7.4. Phân công Review chéo 10 Issue `M_FINAL` *(chốt tại Cuộc họp số 01 ngày 30/12/2026)*
+
+| Issue | Mã | Người thực hiện (`Owner`) | Reviewer chính | PM phối hợp |
+| :---: | :---: | :--- | :--- | :--- |
+| [`#26`](https://github.com/nhuy3011/project-qldacnttt/issues/26) | `FINAL-01` | Nguyễn Thị Như Ý | Ngô Thị Thanh Vân | Không tự review |
+| [`#35`](https://github.com/nhuy3011/project-qldacnttt/issues/35) | `FINAL-02` | Nguyễn Thị Như Ý | Nguyễn Thị Hằng | Không tự review |
+| [`#29`](https://github.com/nhuy3011/project-qldacnttt/issues/29) | `FINAL-03` | Ngô Thị Thanh Vân | Nguyễn Thị Hằng | Nguyễn Thị Như Ý |
+| [`#27`](https://github.com/nhuy3011/project-qldacnttt/issues/27) | `FINAL-04` | Lê Việt Du | **Nguyễn Thị Diệu** | Nguyễn Thị Như Ý |
+| [`#28`](https://github.com/nhuy3011/project-qldacnttt/issues/28) | `FINAL-05` | Nguyễn Thị Diệu | **Lê Việt Du** | Nguyễn Thị Như Ý |
+| [`#32`](https://github.com/nhuy3011/project-qldacnttt/issues/32) | `FINAL-06` | Nguyễn Thị Hằng | Ngô Thị Thanh Vân | Nguyễn Thị Như Ý |
+| [`#33`](https://github.com/nhuy3011/project-qldacnttt/issues/33) | `FINAL-07` | Nguyễn Thị Hằng | Nguyễn Thị Diệu | Nguyễn Thị Như Ý |
+| [`#30`](https://github.com/nhuy3011/project-qldacnttt/issues/30) | `FINAL-08` | Nguyễn Thị Diệu | Ngô Thị Thanh Vân | Nguyễn Thị Như Ý |
+| [`#34`](https://github.com/nhuy3011/project-qldacnttt/issues/34) | `FINAL-09` | Ngô Thị Thanh Vân | **Lê Việt Du** | Nguyễn Thị Như Ý |
+| [`#31`](https://github.com/nhuy3011/project-qldacnttt/issues/31) | `FINAL-10` | Nguyễn Thị Như Ý | **Lê Việt Du** | Không tự review |
+
+**Quy chuẩn bình luận review:** Reviewer bình luận trực tiếp trên Issue, nêu hạng mục đạt/chưa đạt, căn cứ tệp/commit SHA/log/ảnh thật, yêu cầu chỉnh sửa và điều kiện nghiệm thu; không tự review hoặc chuyển `Done` khi chưa có minh chứng.
 
 ## 8. STAKEHOLDER REGISTER
 
@@ -211,7 +228,7 @@ Người phụ trách Issue không tự thay thế quyền phê duyệt của PM
 | 5 | Nguyễn Thị Hằng | QA/Scope | Cao | Cao | Phối hợp thường xuyên |
 | 6 | Đỗ Oanh Cường | Giảng viên hướng dẫn | Cao | Cao | Tham vấn và cập nhật theo mốc |
 | 7 | Hội đồng đánh giá / Bộ môn CSE392 (QLDA CNTT) | Nghiệm thu hồ sơ và chấm bảo vệ | Cao | Trung bình (Cao lúc bảo vệ) | Giữ hài lòng; nộp đủ hồ sơ, ảnh & slide đúng hạn |
-| 8 | Đơn vị quản trị hạ tầng GPU (Lab / Cloud) | Cung cấp hạ tầng 1–2 GPU nghiên cứu | Cao | Trung bình | Tuân thủ hạn mức & an toàn Sandbox; liên hệ khi có sự cố |
+| 8 | Đơn vị quản trị hạ tầng GPU / Nền tảng Cloud (`Kaggle`/`Colab` & Cloud thuê dự phòng) | Cung cấp hạ tầng GPU nghiên cứu (`T4 16 GB` miễn phí; dự phòng `RTX 3090 24 GB` tối đa `20h` khi duyệt) | Cao | Trung bình | Tuân thủ quota, chạy pilot trước khi scale, bật Sandbox & áp dụng SLA |
 | 9 | Cộng đồng nghiên cứu / Người dùng thử nghiệm Giải tích | Đối tượng tham khảo & thử nghiệm Demo | Thấp | Trung bình | Cung cấp `README.md`, cấu hình tái lập minh bạch |
 
 ### 8.2. Ma trận Power/Interest *(đồng bộ với `01_tong_quan_va_muc_tieu.md`)*
@@ -221,7 +238,7 @@ Người phụ trách Issue không tự thay thế quyền phê duyệt của PM
 | GVHD Đỗ Oanh Cường | Cao | Cao | **Manage Closely** — Báo cáo theo Milestone Gate, tham vấn khi có CR Mức 3 |
 | 5 thành viên nhóm `nhom10-66httt2` (PM, Data, SymPy, ML/RL, QA) | Cao | Cao | **Manage Closely** — Họp tuần (*Weekly Sync*), rà soát GitHub Issues/PR liên tục |
 | Hội đồng đánh giá / Bộ môn CSE392 | Cao | Trung bình | **Keep Satisfied** — Tuân thủ chuẩn cấu trúc thư mục, khóa kho trước bảo vệ ≥ 24h |
-| Đơn vị quản trị hạ tầng GPU | Cao | Trung bình | **Keep Satisfied** — Dùng đúng hạn mức 1–2 GPU, bắt buộc Sandbox timeout 2–5s |
+| Đơn vị quản trị hạ tầng GPU / Cloud | Cao | Trung bình | **Keep Satisfied** — Ưu tiên `T4 16 GB` miễn phí, chỉ thuê `RTX 3090 24 GB` tối đa `20h` khi có CR/duyệt PM, bắt buộc Sandbox timeout `2–5s` & tuân thủ SLA |
 | Cộng đồng nghiên cứu / Người dùng thử nghiệm | Thấp | Trung bình | **Keep Informed** — Công bố `README.md`, config YAML/JSON, số liệu trung thực |
 
 ## 9. COMMUNICATION PLAN
@@ -282,6 +299,18 @@ Tần suất trong bảng là kế hoạch đề xuất, không phải xác nh�
 5. Không sử dụng tin nhắn trao đổi miệng làm bằng chứng nghiệm thu duy nhất.
 6. Tài liệu quan trọng phải được lưu tại repository hoặc nơi lưu trữ được nhóm thống nhất.
 
+### 9.6. Quy định SLA (Service Level Agreement) — Kỹ thuật, Hạ tầng GPU và Khớp nối HSMT (`#27` ↔ `#28` ↔ `#30`)
+
+Để cụ thể hóa **Mục `3.2 Yêu cầu chất lượng và SLA (theo tệp 03)`** trong [04_ho_so_goi_thau_rut_gon.md](04_ho_so_goi_thau_rut_gon.md) (`#28`) và đồng bộ phương án ứng phó GPU sau [Cuộc họp nhóm số 01](bien_ban_hop_01.md) (`30/12/2026`), Tệp 03 quy định rõ 03 nhóm SLA sau:
+
+| Nhóm SLA | Phạm vi áp dụng | Chỉ tiêu / Cam kết mức dịch vụ | Cơ chế kiểm chứng & đối chiếu |
+| :--- | :--- | :--- | :--- |
+| **1. SLA Kỹ thuật & An toàn thực thi** | Sandbox `D2`, Đánh giá `D4`, Tái lập `D5` *(khớp `YC01`–`YC06` Tệp 04)* | - **Sandbox (`3.4`):** *Timeout* cứng **2–5 giây/lượt** (kiểm thử `R02` cho phép *overhead* ≤ `1s`); chặn **100%** truy cập OS/mạng/file; giới hạn RAM tiến trình.<br>- **Đánh giá & Tái lập:** Script chạy **01 lệnh** xuất JSON/CSV (`Pass@1`, `Tool Error Rate`, `Sandbox Timeout Rate`); lưu `checkpoint/config/seed`; **0** lộ API key/file trọng số lên Git.<br>- **Khóa kho nộp BTL:** Hoàn tất khóa hồ sơ/ảnh mới trước giờ bảo vệ **≥ 24 giờ** (`13/01/2027` cho mốc thi `15/01/2027`). | `test_audit_r02.py`, log Sandbox (`QA-T04`), kiểm tra diff & Board/Roadmap (`#35`). |
+| **2. SLA Hạ tầng GPU & Khớp nối TOR (`#28`, `#30`)** | Máy trạm nhóm (`5` laptop), Cloud miễn phí & gói thuê dự phòng | - **Cấu hình cục bộ nhóm:** `5` laptop Core i7, **RAM 16 GB**, lưu trữ **512 GB/máy** *(sửa mô tả cũ `8–16 GB`; không dùng ảnh 1 máy đại diện cả 5 máy)*.<br>- **Phương án GPU sau họp `30/12`:** Baseline `1–2 GPU (24–80 GB VRAM)`; thực thi ưu tiên **Kaggle/Colab (`T4 16 GB/GPU`)** miễn phí *(lưu ý `T4 x2` không mặc định ghép thành `32 GB`)*; phương án thuê dự phòng **RTX 3090 24 GB hoặc tương đương** chỉ kích hoạt khi được PM phê duyệt trong hạn mức tối đa **`20 giờ` (`600.000 VNĐ`)**, nằm trong kế hoạch **`120 GPU-hours`** *(không cộng thành `140h`)* và không mua GPU/server riêng.<br>- **Điều kiện bắt buộc & đối chiếu HSMT `#28`:** Phải xác minh quota giờ còn lại và chạy **pilot** (`LoRA/QLoRA` + checkpoint); mọi cam kết hỗ trợ kỹ thuật môi trường `PyTorch/TRL/SymPy`, khôi phục phiên/checkpoint, bảo hành/xử lý sự cố trong **TOR/SLA của Tệp 04** phải khớp trần `BAC = 110.880.000 VNĐ`, `120 GPU-hours` / tối đa `20h` thuê bù và các mốc `M0–M3`. | Pilot log (`#30`), đối chiếu chéo `#27 ↔ #28` (Du review `#28`, Diệu review `#27`). |
+| **3. SLA Truyền thông, Review chéo & Phản hồi sự cố** | Toàn bộ `5` thành viên & `10` Issue `M_FINAL` (`#26`–`#35`) | - **Review chéo Issue (`7.4`):** Reviewer phản hồi nhận xét đầu tiên trực tiếp trên Issue trong **≤ 24 giờ** kể từ khi owner chuyển `In Review` kèm comment bàn giao (hoặc đúng hạn phối hợp sau họp).<br>- **Phản hồi sự cố (`10.3`):** `Critical` báo PM ngay (**≤ 2 giờ**) & cô lập pipeline; `High` báo PM **≤ 12 giờ**, cập nhật phương án/ETA trên Issue **≤ 24 giờ**; `Medium` xử lý trong **1–2 ngày**; `Low` xử lý trong **2–3 ngày** / trước `13/01/2027`.<br>- **Theo dõi sai lệch tiến độ:** Owner các gói quá hạn (`#5, #6, #9–#13`) cập nhật `actual start/finish`, `remaining duration`, `ETA`, `blocker` & link minh chứng trên Issue. | GitHub Issue comments, timestamps commit `Refs #id`, Biên bản họp định kỳ (`Mục 12`). |
+
+*(Lưu ý trung thực: Nhóm SLA trên là quy chuẩn kiểm soát chất lượng và cơ sở đối chiếu TOR/SLA giữa Tệp 03 với Tệp 04; chưa xác nhận đã thuê Cloud ngoài hoặc đạt KPI thực nghiệm trước khi có log pilot và chứng cứ thực tế tại `#30`, `#34`.)*
+
 ## 10. QUY TRÌNH ESCALATION
 
 ### 10.1. Các cấp xử lý
@@ -292,7 +321,7 @@ Tần suất trong bảng là kế hoạch đề xuất, không phải xác nh�
 | Level 2 | Lỗi kéo dài, ảnh hưởng tiến độ hoặc phụ thuộc giữa các thành viên *(ví dụ rủi ro cao: `#30` thiếu GPU, `#34` lỗi dữ liệu/benchmark, `#31` trễ đường găng)* | PM (`@nhuy3011`) + Risk Owner | Điều phối, phân bổ lại công việc, kích hoạt biện pháp ứng phó trên Issue `risk:high` |
 | Level 3 | Thay đổi phạm vi, ngân sách, mục tiêu hoặc rủi ro lớn cần trình CR *(gói dự phòng `2.4/4.6/6.2` cần CR Mức 2; thay đổi lớn cần CR Mức 3)* | PM và CCB/GVHD theo thẩm quyền | Đánh giá tác động WBS/PERT/CPM/BAC và quyết định theo quy trình Change Control 6 bước |
 
-**Thời hạn phản hồi đề xuất:** lỗi Critical báo PM ngay, trong ngày xác nhận owner và hướng xử lý; lỗi High báo trong 1 ngày (phù hợp R03/A6), Medium/Low cập nhật tại kỳ rà soát. Theo dõi ≥2 lần/tuần và hằng ngày khi cảnh báo đỏ; chưa coi thời hạn này là cam kết nếu PM chưa thông qua. Mọi quyết định và evidence ghi lại trên Issue.
+**Thời hạn phản hồi đề xuất (khớp SLA Mục `9.6`):** lỗi `Critical` báo PM ngay (**≤ 2 giờ**), cô lập ngay và trong ngày xác nhận owner/hướng xử lý; lỗi `High` báo PM trong **≤ 12 giờ** và cập nhật ETA/hướng ứng phó trong **≤ 24 giờ** (phù hợp R03/A6); `Medium` xử lý trong **1–2 ngày**; `Low` cập nhật tại kỳ rà soát / trước `13/01/2027`. Theo dõi `≥ 2` lần/tuần và hằng ngày khi cảnh báo đỏ; mọi quyết định và evidence ghi lại trên Issue.
 
 ### 10.2. Luồng xử lý sự cố
 
@@ -306,12 +335,12 @@ Tần suất trong bảng là kế hoạch đề xuất, không phải xác nh�
 
 ### 10.3. Phân loại mức độ sự cố
 
-| Mức độ | Mô tả | Hướng xử lý |
-|---|---|---|
-| Critical | Làm mất dữ liệu, lỗi bảo mật hoặc dừng pipeline quan trọng | Báo PM ngay |
-| High | Làm hỏng chức năng lõi hoặc ảnh hưởng milestone | Ưu tiên xử lý |
-| Medium | Lỗi chức năng phụ hoặc tài liệu | Đưa vào danh sách sửa |
-| Low | Lỗi trình bày hoặc cải thiện nhỏ | Xử lý theo kế hoạch |
+| Mức độ | Mô tả | SLA phản hồi & xử lý | Hướng xử lý |
+|---|---|---|---|
+| Critical | Làm mất dữ liệu, lỗi bảo mật hoặc dừng pipeline quan trọng | Báo PM **≤ 2 giờ**; cô lập ngay | Dừng pipeline/batch, bảo toàn log & báo PM xử lý khẩn |
+| High | Làm hỏng chức năng lõi hoặc ảnh hưởng milestone (`TF=0`, OOM, sai baseline) | Báo PM **≤ 12 giờ**; cập nhật ETA **≤ 24 giờ** | Ưu tiên xử lý, kích hoạt Escalation Level 2 |
+| Medium | Lỗi chức năng phụ, lệch tài liệu chéo hoặc thiếu checklist | Xử lý trong **1–2 ngày** / trước review chéo | Đưa vào danh sách sửa và xác nhận lại |
+| Low | Lỗi trình bày hoặc cải thiện nhỏ | Xử lý trong **2–3 ngày** / trước `13/01/2027` | Xử lý theo kế hoạch |
 
 ## 11. NHẬT KÝ QA/QC VÀ THEO DÕI LỖI
 
@@ -323,16 +352,17 @@ Tần suất trong bảng là kế hoạch đề xuất, không phải xác nh�
 | :-: | :---: | :--- | :--- | :--- | :---: | :--- |
 | QA-R01 | 13/12/2026 | WBS 1.1 / #1 | Review tổng quan, SMART & stakeholders | Nguyễn Thị Như Ý | **Pass** | [PM APPROVED #1](https://github.com/nhuy3011/project-qldacnttt/issues/1#issuecomment-7667673055), [commit 62b5a54](https://github.com/nhuy3011/project-qldacnttt/commit/62b5a543965cb4a24f7f1c4e5f4d25fd907f157c). |
 | QA-R02 | 13/12/2026 | WBS 1.2 / #2 | Review Scope Statement | Nguyễn Thị Như Ý | **Pass** | [PM APPROVED #2](https://github.com/nhuy3011/project-qldacnttt/issues/2#issuecomment-7669165248), [commit 5db4656](https://github.com/nhuy3011/project-qldacnttt/commit/5db4656987368541439d71899f45630bba017c01). |
-| QA-R03 | 13/12/2026 | WBS 1.3 / #3 | Review WBS và từ điển WBS | Nguyễn Thị Như Ý | **Pass** | [PM APPROVED #3](https://github.com/nhuy3011/project-qldacnttt/issues/3#issuecomment-7668955750), [commit 70b9c69](https://github.com/nhuy3011/project-qldacnttt/commit/70b9c69). |
-| QA-R04 | 13/12/2026 | WBS 1.4 / #4 | Review ma trận RACI và Change Control | Nguyễn Thị Như Ý | **Pass** | [PM APPROVED #4](https://github.com/nhuy3011/project-qldacnttt/issues/4#issuecomment-7667911608), [comment bàn giao RACI](https://github.com/nhuy3011/project-qldacnttt/issues/4#issuecomment-7652050193). |
+| QA-R03 | 13/12/2026 | WBS 1.3 / #3 | Review WBS và từ điển WBS (`03_wbs_phan_ra_cong_viec.md`) | Nguyễn Thị Như Ý | **Pass** | [PM APPROVED #3](https://github.com/nhuy3011/project-qldacnttt/issues/3#issuecomment-7668955750), [commit 0ca4500](https://github.com/nhuy3011/project-qldacnttt/commit/0ca45006f07eede6357879860b2cdfca3406ef37) *(đính chính khỏi `70b9c69` thuộc `#4`)*. |
+| QA-R04 | 13–16/12/2026 | WBS 1.4 / #4 | Review ma trận RACI, Change Control & cập nhật bảng ánh xạ `WBS 1.4` | Nguyễn Thị Như Ý | **Pass** | [PM APPROVED #4](https://github.com/nhuy3011/project-qldacnttt/issues/4#issuecomment-7667911608), [comment bàn giao RACI](https://github.com/nhuy3011/project-qldacnttt/issues/4#issuecomment-7652050193), [commit 70b9c69](https://github.com/nhuy3011/project-qldacnttt/commit/70b9c6927936e36ab0987ef571e6dcdfd03d4eec) & [`3fd3f5c`](https://github.com/nhuy3011/project-qldacnttt/commit/3fd3f5c5f63f9509dc96cf187a7f7adea93fbbdc). |
 | QA-R05 | 28/12/2026 | FINAL-01 #26 | Rà soát WBS–PERT–CPM–BAC, L01–L10 | Nguyễn Thị Như Ý | **Fail** (chưa đủ điều kiện nghiệm thu cuối) | [Báo cáo review đợt 6](https://github.com/nhuy3011/project-qldacnttt/issues/26#issuecomment-8154658448); [Tệp 01](01_tong_hop_du_an_va_baseline.md); còn điểm mở liên quan GVHD, Code Freeze, RAM, GPU/hiện vật. |
 | QA-R06 | 28/12/2026 | #34 / audit R02 | Bộ kiểm soát split, verifier, benchmark: kiểm thử 16 kịch bản fixture | Ngô Thị Thanh Vân | **Pass** (chỉ công cụ/fixture) | [log chạy thật](audit_r02_test.txt), [báo cáo #34](https://github.com/nhuy3011/project-qldacnttt/issues/34#issuecomment-8153341289); 16/16 đúng kỳ vọng, không chứng minh D1–D4 thật. |
 | QA-R07 | 29/12/2026 | Tệp 03 / #27 | So bảng RACI với bảng gốc: 21 gói lõi, 6 cột trách nhiệm/gói | Lê Việt Du (AI hỗ trợ đối chiếu) | **Pass** | 21/21 dòng × 6 cột = 126/126 ô khớp; [RACI gốc](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md) blob `4d54a2a`; bản trước rà soát blob `78e7e94`. |
 | QA-R08 | 29/12/2026 | Tệp 03 / #27 | Kiểm tra các liên kết Markdown tới tài liệu baseline trên nhánh nhóm | Lê Việt Du (AI hỗ trợ đối chiếu) | **Pass** | 6/6 đường dẫn tương đối duy nhất của bản trước rà soát tồn tại trong tree nhánh tại commit [c7402c3](https://github.com/nhuy3011/project-qldacnttt/commit/c7402c3ea1a5fd4f725e96b020e25965d481e840). |
 | QA-R09 | 29/12/2026 | Tệp 03 / #27 | Đối chiếu phân công FINAL với Issue #32/#33/#35 | Lê Việt Du (AI hỗ trợ đối chiếu) | **Fail → sửa** | Bản trước ghi đảo #32 và #35; đối chiếu [#32](https://github.com/nhuy3011/project-qldacnttt/issues/32), [#33](https://github.com/nhuy3011/project-qldacnttt/issues/33), [#35](https://github.com/nhuy3011/project-qldacnttt/issues/35); chỉnh mục 7.2 và cập nhật phạm vi #26–#35. |
-| QA-R10 | 29/12/2026 | Tệp 03 / #27 | Kiểm tra 02 biên bản họp định kỳ từ 28/12 | Lê Việt Du (AI hỗ trợ rà soát) | **Fail — còn mở** | Mục 12 còn biểu mẫu; chủ nhiệm #27 xác nhận chưa họp đủ hai buổi. Tree nhánh tại c7402c3 không có file biên bản riêng được đặt tên nhận diện. Không suy diễn rằng không có họp ngoài GitHub. |
+| QA-R10 | 29/12/2026 | Tệp 03 / #27 | Kiểm tra 02 biên bản họp định kỳ từ 28/12 | Lê Việt Du (AI hỗ trợ rà soát) | **Fail → đang cập nhật** | Tại `29/12` chưa họp đủ hai buổi; đến `30/12` đã họp và ban hành [Biên bản số 01](bien_ban_hop_01.md) (`0124203`); còn chờ Biên bản số 02 (`04–05/01/2027`). |
+| QA-R11 | 30/12/2026 | 10 Issue `M_FINAL` (`#26`–`#35`) | Cuộc họp rà soát tiến độ & đối chiếu chéo toàn bộ hồ sơ cuối kỳ; phát hiện nhầm mã commit `QA-R03`, thiếu Biên bản 01, cần đồng bộ GPU & làm rõ SLA | Cả nhóm (`05/05`), PM Nguyễn Thị Như Ý chủ trì | **Conditional → Đang sửa (v1.3)** | [Biên bản họp số 01](bien_ban_hop_01.md) (`0124203`); đã đính chính `QA-R03`/`QA-R04`, tích hợp Biên bản 01, bổ sung GPU/SLA tại Tệp 03 v1.3. |
 
-Các dòng R01–R04 là review hồi cứu có comment phê duyệt, không phải ca test phần mềm. R05/R06 được trích từ báo cáo thực tế của nhóm; R07–R10 là rà soát hồ sơ ngày 29/12 có AI hỗ trợ, không mạo nhận người dùng đã tự chạy test. Không lấy Pass kiểm thử fixture hoặc review tài liệu thay cho KPI thực nghiệm.
+Các dòng R01–R04 là review hồi cứu có comment phê duyệt kèm commit nguồn chính xác của từng gói (`WBS 1.1`–`1.4`), không phải ca test phần mềm. R05/R06 được trích từ báo cáo thực tế của nhóm; R07–R10 là rà soát hồ sơ ngày 29/12 có AI hỗ trợ; R11 là kết quả rà soát chính thức tại Cuộc họp nhóm số 01 ngày 30/12/2026. Không lấy Pass kiểm thử fixture hoặc review tài liệu thay cho KPI thực nghiệm.
 
 #### 11.1b. Các hạng mục kiểm thử kỹ thuật đang chờ hiện vật (`D1`–`D4`)
 
@@ -352,44 +382,53 @@ Các dòng R01–R04 là review hồi cứu có comment phê duyệt, không ph�
 | `BUG-DOC-02` | Tệp 03 v1.0 thiếu đặc tính `Usability`, thiếu công thức $K = n(n-1)/2$, lệch Power/Interest và chưa tách log review thật | Medium | Lê Việt Du (`#27`) | **Đã sửa (v1.1)** | Bổ sung đủ 5 chỉ tiêu ISO/IEC 25010 định lượng, công thức $K$, bảng `QA-R01..R06` và đồng bộ `01_tong_hop`. |
 | `BUG-OPEN-01` | Khoảng cách Code Freeze (`14/02 → 20/02`) là 6 ngày lịch (chưa đủ ≥ 7 ngày theo Charter) và Scope ghi RAM 8–16GB cũ | Medium | Nguyễn Thị Như Ý (`#26`) | **Đang mở** | Chờ PM và GVHD xác nhận hoặc duyệt CR điều chỉnh trước khi đóng `#26`. |
 | `BUG-TECH-001` | Lỗi kỹ thuật runtime (Parser/Verifier/Sandbox/RLVR) | — | Theo RACI từng gói | **Chưa đánh giá** | Chưa có log kỹ thuật thật; bổ sung và gắn Issue khi có hiện vật D1–D4. |
-| `BUG-DOC-03` | Đảo Issue #32/#35; thiếu ánh xạ ngày Gate, DoD có 6 thay vì 4–5 điều kiện | Medium | Lê Việt Du (#27) | **Đã sửa trong bản 29/12, chờ PM review** | Mục 3, 6, 7.2; QA-R09. |
-| `BLOCK-F06` | Chưa đủ 2 biên bản họp định kỳ thực tế từ 28/12 | High (hồ sơ BTL) | Lê Việt Du, phối hợp PM | **Đang mở** | Chủ nhiệm xác nhận chưa họp đủ; bổ sung theo mục 12 trước khi trình nghiệm thu #27. |
+| `BUG-DOC-03` | Đảo Issue #32/#35; thiếu ánh xạ ngày Gate, DoD có 6 thay vì 4–5 điều kiện | Medium | Lê Việt Du (#27) | **Đã sửa (`v1.2`, `5901f04`)** | Mục 3, 6, 7.2; QA-R09. |
+| `BUG-DOC-04` | Nguồn review `QA-R03` (`WBS 1.3 / #3`) gắn nhầm commit `70b9c69` (`Refs #4` / `WBS 1.4`); Tệp 03 chưa có bảng SLA khớp Tệp 04 `#28` và chưa đồng bộ phương án GPU sau họp `30/12` | Medium | Lê Việt Du (#27) | **Đã sửa (`v1.3`, chờ PM review)** | Đính chính `QA-R03` (`0ca4500`) & `QA-R04` (`70b9c69`, `3fd3f5c`); thêm Mục `7.4`, `9.6` (SLA) & đồng bộ GPU tại Mục `2`, `4`, `8`, `13.2`. |
+| `BUG-SCHED-01` | 7 Issue WBS quá Target Date vẫn `Todo` tại lần đối chiếu `30/12` (`#5, #6` Vân; `#9–#12` Du; `#13` Diệu), `#7` chờ xác nhận lõi M1, `#14/#15/#21` đã tới hạn bắt đầu | High | Owner từng Issue; Ý (`#31`) tổng hợp | **Đang theo dõi** | Theo Biên bản họp 01: mỗi owner cập nhật `actual start/finish`, `remaining duration`, `ETA`, `blocker` & minh chứng trên Issue. |
+| `BLOCK-F06` | Cần đủ 02 biên bản họp định kỳ thực tế từ `28/12/2026` | High (hồ sơ BTL) | Lê Việt Du, phối hợp PM | **Đang mở (`1/2` biên bản)** | Đã có & tích hợp [Biên bản họp số 01](bien_ban_hop_01.md) (`30/12/2026`, `0124203`); còn chờ Biên bản số 02 (dự kiến `04/01/2027`, hoàn thiện `05/01/2027`) trước khi trình nghiệm thu `#27`. |
 
-## 12. BIÊN BẢN HỌP VÀ REVIEW
+## 12. BIÊN BẢN HỌP VÀ REVIEW (`F06`)
 
-### 12.1. Khung biên bản họp số 01 (chờ cuộc họp thực tế)
+**Trạng thái `F06` (cập nhật 31/12/2026):** **`BLOCK-F06` — Đang hoàn thiện (`1/2` biên bản thật)**.
+- **Biên bản họp số 01 (`30/12/2026`):** **Đã hoàn thành & tích hợp** tại Mục `12.1` (tài liệu gốc: [bien_ban_hop_01.md](bien_ban_hop_01.md), commit `0124203`).
+- **Biên bản họp số 02 (dự kiến `04/01/2027`, hoàn thiện `05/01/2027`):** **Chưa diễn ra** (giữ khung trống đến khi họp thật).
 
-**Chủ đề dự kiến:** Rà soát kế hoạch QA/QC và tiến độ FINAL-04.
+### 12.1. Biên bản họp nhóm số 01 — Rà soát tiến độ Đồ án cuối kỳ *(chính thức)*
+
+| Trường | Thông tin thực tế |
+| :--- | :--- |
+| **Thời gian** | `20h00 – 21h00` ngày `30/12/2026` (`01 giờ`) |
+| **Địa điểm / Nền tảng** | Họp trực tuyến qua **Google Meet** |
+| **Chủ trì & Thư ký** | **Nguyễn Thị Như Ý** (PM) |
+| **Thành phần tham dự** | **05/05 thành viên (100%):** Nguyễn Thị Như Ý, Ngô Thị Thanh Vân, Lê Việt Du, Nguyễn Thị Diệu, Nguyễn Thị Hằng *(vắng mặt: 0)* |
+| **Trạng thái & Tài liệu gốc** | Biên bản chính thức đã được PM xác nhận thống nhất bởi `05/05` thành viên; xem toàn văn tại [bien_ban_hop_01.md](bien_ban_hop_01.md) (`0124203`, `Refs #27, #35`). *(Không ghi nhận chữ ký riêng hoặc ảnh/log Meet khi chưa có file đính kèm.)* |
+| **Mục đích** | Rà soát 10 Issue `M_FINAL` (`#26`–`#35`); đối chiếu Task 01–04; nhận diện tồn đọng; thống nhất hướng xử lý, phân công review chéo (`7.4`) và hạn phối hợp trước mốc khóa nội bộ `13/01/2027`. |
+
+**Tóm tắt kết quả rà soát & 06 nhóm quyết định thống nhất tại cuộc họp `30/12/2026`:**
+- **Trạng thái đối chiếu Project `30/12`:** `4 In Review` (`#26, #29, #31, #35`), `3 In Progress` (`#27, #30, #34` — riêng `#30` owner báo đã chuyển `In Review`, cần đồng bộ Status), `3 Todo` (`#28, #32, #33`), `0 Done`.
+- **Quyết định 1 (3 Baseline & cấu hình nhóm):** Giữ nguyên `31` gói WBS (`21` lõi, `3` dự phòng, `7` ngoài phạm vi), `500h` PERT cơ sở (`575h ≤ 630h`), `82` ngày, `BAC = 110.880.000 VNĐ`; không kích hoạt `#8, #17, #22` khi chưa duyệt CR; cập nhật cấu hình nhóm thành `5` laptop Core i7 / `RAM 16 GB` / `512 GB`.
+- **Quyết định 2 (Phương án GPU R01 `#30`):** Ưu tiên miễn phí **Kaggle/Colab (`T4 16 GB/GPU`)** (`T4 x2` không mặc định là `32 GB`); thuê dự phòng **RTX 3090 24 GB** (hoặc tương đương) chỉ khi được PM duyệt tối đa `20h` (`120 GPU-hours` và `20h` thuê bù không cộng thành `140h`); bắt buộc xác minh quota và pilot trước khi scale, không mua GPU/server riêng.
+- **Quyết định 3 (Tách lịch BTL khỏi NCKH & 7 gói quá hạn):** Giữ mốc BTL khóa nội bộ `13/01/2027`, `M_FINAL 14/01/2027`, bảo vệ `15/01/2027` (khóa trước giờ thi `≥ 24h`); PM xác minh Code Freeze `14/02 → 20/02` với GVHD; `7` Issue quá hạn (`#5, #6, #9–#13`) phải báo cáo `actual/remaining/ETA/blocker` kèm minh chứng.
+- **Quyết định 4 (HSMT `#28`, EVM & R01–R03):** Giữ EVM 50% và chấm thầu `#28` là mô phỏng học tập (TOR/SLA khớp Tệp `01–03`); yêu cầu artifact thật khi kết luận KPI, QA/QC và nghiệm thu; giữ `R01–R03` ở mức `risk:high`.
+- **Quyết định 5 (Kế hoạch hành động 12 đầu việc & Review chéo `7.4`):** Diệu bàn giao `#30` (`31/12`), `#28` (`02/01`); Ý xử lý điểm mở `#26` (`02/01`); Vân hoàn thiện `#29` (`03/01`); **Du tích hợp Biên bản 01 (`31/12`), đồng bộ GPU & làm rõ SLA trước `04/01/2027`, hoàn thiện Biên bản 02 (`05/01`, Target `#27` `06/01`)**; Hằng làm Tệp 05 (`04–12/01`) & slide (`08–13/01`); toàn nhóm review chéo & khóa hồ sơ/ảnh mới chậm nhất `13/01/2027`.
+- **Quyết định 6 (Quy trình GitHub):** `100%` commit `[final]` trên nhánh `nhom10-66httt2` theo cú pháp `docs(nhom10-66httt2): [final] <noi dung> (Refs #<issue>)`; đủ `5` thao tác trên mỗi Issue; không tự review hoặc đánh `Done` thiếu minh chứng.
+
+### 12.2. Khung biên bản họp số 02 (dự kiến 04/01/2027, hoàn thiện 05/01/2027)
+
+**Chủ đề dự kiến:** Kiểm tra kết quả sửa `#26/#27/#28/#29/#30`, review chéo, tiến độ `#32/#33/#34`, điểm nghẽn `R03` và nghiệm thu `F06`.
 
 | Trường | Thông tin |
 |---|---|
-| Thời gian | [Điền thời gian họp thực tế] |
+| Thời gian | [Điền thời gian họp thực tế — dự kiến 04/01/2027] |
 | Địa điểm/nền tảng | [Điền thực tế] |
-| Chủ trì | [Người chủ trì thực tế] |
+| Chủ trì | Nguyễn Thị Như Ý |
 | Thư ký | [Người ghi biên bản thực tế] |
 | Thành phần | [Danh sách người tham dự thực tế] |
-| Nội dung | Rà soát tiêu chí nghiệm thu, checklist và trách nhiệm QA/QC |
+| Nội dung | Rà soát kết quả xử lý sau Cuộc họp số 01 (`#26`–`#30`), tiến độ `#32`–`#34`, `R03` (`#31`), đối chiếu SLA & tính nhất quán RACI |
 | Kết luận | [Điền quyết định đã thống nhất] |
 | Công việc tiếp theo | [Người phụ trách và thời hạn] |
 
-### 12.2. Khung biên bản họp số 02 (chờ cuộc họp thực tế)
-
-**Chủ đề dự kiến:** Rà soát kế hoạch truyền thông và nghiệm thu tài liệu.
-
-| Trường | Thông tin |
-|---|---|
-| Thời gian | [Điền thời gian họp thực tế] |
-| Địa điểm/nền tảng | [Điền thực tế] |
-| Chủ trì | [Người chủ trì thực tế] |
-| Thư ký | [Người ghi biên bản thực tế] |
-| Thành phần | [Danh sách người tham dự thực tế] |
-| Nội dung | Kiểm tra Communication Matrix, Escalation và tính nhất quán với RACI |
-| Kết luận | [Điền quyết định đã thống nhất] |
-| Công việc tiếp theo | [Người phụ trách và thời hạn] |
-
-**Trạng thái 29/12/2026: CHỜ MINH CHỨNG — chưa đủ hai buổi họp thực tế, F06 chưa đạt.** Đề xuất PM sắp xếp hai buổi trước hạn #27 (06/01/2027), ví dụ 30/12 và 04/01 nếu nhóm đồng ý; đây là lịch dự kiến, không phải cuộc họp đã diễn ra. Nội dung và người chủ trì trong biểu mẫu chỉ là đề xuất. Mỗi biên bản cần ghi rõ việc đã làm, vướng mắc, quyết định, phân công tiếp (owner + hạn), người tham dự và nguồn kiểm chứng.
-
-**Lưu ý:** Hai bảng trên là mẫu biên bản. Chỉ điền thời gian, người tham dự và kết luận sau khi cuộc họp thực sự diễn ra. Có thể đính kèm link biên bản, tài liệu hoặc ảnh chụp được nhóm đồng ý chia sẻ.
+**Lưu ý:** Mục `12.2` giữ nguyên biểu mẫu trống cho đến khi cuộc họp số 02 thực sự diễn ra; không được điền trước thời gian, người tham dự hoặc kết luận giả. Có thể đính kèm link biên bản hoặc ảnh chụp được nhóm đồng ý chia sẻ sau cuộc họp.
 
 ## 13. ĐỐI CHIẾU BASELINE VÀ KIỂM SOÁT THAY ĐỔI
 
@@ -403,6 +442,8 @@ Các dòng R01–R04 là review hồi cứu có comment phê duyệt, không ph�
 | [04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md) | Trách nhiệm và Change Control |
 | [01_tong_hop_du_an_va_baseline.md](01_tong_hop_du_an_va_baseline.md) | Baseline tổng hợp đồ án cuối kỳ (`#26`, `b4b64da`) |
 | [02_chi_phi_evm_va_rui_ro.md](02_chi_phi_evm_va_rui_ro.md) | Chi phí BAC, EVM, Risk Register & R02 (`#29`, `#34`) |
+| [04_ho_so_goi_thau_rut_gon.md](04_ho_so_goi_thau_rut_gon.md) | HSMT rút gọn, TOR và SLA (`#28`, `d1a6629`) |
+| [bien_ban_hop_01.md](bien_ban_hop_01.md) | Biên bản họp nhóm số 01 ngày `30/12/2026` (`#27`, `#35`, `0124203`) |
 
 ### 13.2. Bảng đối chiếu
 
@@ -410,10 +451,10 @@ Các dòng R01–R04 là review hồi cứu có comment phê duyệt, không ph�
 |---|---|---|
 | Phạm vi | `D1`–`D6` | Không tự ý thêm Deliverable |
 | Cơ cấu WBS | 31 gói cấp 3: 21 lõi, 3 dự phòng có điều kiện (`2.4`, `4.6`, `6.2`), 7 ngoài phạm vi | Theo dõi riêng từng nhóm; `CR-01 #25` đã bị từ chối; chỉ kích hoạt dự phòng khi có CR duyệt |
-| Nhân lực & RACI | 5 thành viên (`nhom10-66httt2`), 24 Issues `#1`–`#24` + 10 Issues `M_FINAL` `#26`–`#35` | Theo dõi đúng người giữ `A`/`R` trong RACI gốc |
+| Nhân lực & RACI | 5 thành viên (`nhom10-66httt2`), 24 Issues `#1`–`#24` + 10 Issues `M_FINAL` `#26`–`#35` | Theo dõi đúng người giữ `A`/`R` trong RACI gốc & bảng review chéo Mục `7.4` |
 | Giờ công PERT & Quỹ giờ | `500 h` cơ sở (`390 h` lõi + `110 h` ẩn/SPOF) + `75 h` dự phòng 15% = `575 h ≤ 630 h` khả dụng | Theo dõi Estimate và cân bằng tải theo giai đoạn (`GĐ1` 207,5h / `GĐ2` 146h / `GĐ3` 146,5h) |
-| Lịch biểu NCKH & BTL | NCKH `82 ngày` (`01/12/2026–20/02/2027`, Code Freeze `14/02/2027`); BTL `M_FINAL` `14/01/2027`, thi `15/01/2027`, khóa nội bộ `13/01/2027` | Kiểm tra điểm mở Code Freeze 6 ngày so với `≥ 1 tuần` tại `#26`; không nhầm hạn BTL với hạn NCKH |
-| Ngân sách BAC BTL & Hạ tầng | **BAC = 110.880.000 VNĐ** (`500h × 200.000đ + 800.000đ + 10%` dự phòng); `120 GPU-hours` (tối đa `20h` Cloud = `600.000đ`); tiền mặt tối đa `880.000đ` | Đối chiếu thống nhất tại `01_tong_hop`, `02_chi_phi`, `04_ho_so_goi_thau` & slide |
+| Lịch biểu NCKH & BTL | NCKH `82 ngày` (`01/12/2026–20/02/2027`, Code Freeze `14/02/2027`); BTL `M_FINAL` `14/01/2027`, thi `15/01/2027`, khóa nội bộ `13/01/2027` | Kiểm tra điểm mở Code Freeze 6 ngày so với `≥ 1 tuần` tại `#26`; theo dõi 7 Issue quá hạn; không nhầm hạn BTL với hạn NCKH |
+| Ngân sách BAC BTL, Hạ tầng & SLA | **BAC = 110.880.000 VNĐ** (`500h × 200.000đ + 800.000đ + 10%` dự phòng); `5` laptop Core i7 / `16 GB RAM` / `512 GB`; `120 GPU-hours` (ưu tiên `Kaggle/Colab T4 16 GB`, thuê dự phòng `RTX 3090 24 GB` tối đa `20h = 600.000đ` không cộng thành `140h`); tiền mặt tối đa `880.000đ` | Đối chiếu thống nhất tại `01_tong_hop`, `02_chi_phi`, `04_ho_so_goi_thau` (`TOR/SLA` khớp Mục `9.6`) & slide |
 | Quản lý rủi ro | 10 rủi ro (`R01`–`R10`); 3 rủi ro cao gắn `risk:high`: `#30` (GPU), `#34` (Dữ liệu), `#31` (Đường găng) | Rà soát hàng tuần và kích hoạt Escalation Level 2 khi có trigger |
 
 ### 13.3. Nguyên tắc xử lý sai lệch
@@ -444,12 +485,13 @@ Mọi thay đổi cần giữ lịch sử Git để có thể truy xuất và đ
 
 ### 14.1. Checklist bàn giao #27 (F05/F06/F10/F11/F12)
 
-- [x] F05: 5 đặc tính ISO/IEC 25010 có mục tiêu, cách đo, minh chứng yêu cầu; DoD 5 điều kiện; ≥5 dòng review/test thật và phân biệt fixture với hiện vật thật.
-- [x] F06 (phần kế hoạch): K = 10 kênh nội bộ, Stakeholder Register + Power/Interest, Communication Matrix và escalation.
-- [ ] F06 (biên bản): 2 biên bản định kỳ thực tế từ 28/12/2026 — chưa đủ.
-- [x] F10: đã nhận việc trên #27, comment xác nhận; theo dõi In Progress.
-- [ ] F10: chuyển In Review sau khi đủ minh chứng F06; PM nghiệm thu Done/đóng Issue.
-- [ ] F11/F12: PM kiểm tra SHA [final], nhánh nhóm, chỉ sửa tệp được giao, không commit main; không tick nghiệm thu trước khi kiểm tra commit.
+- [x] F05: 5 đặc tính ISO/IEC 25010 có mục tiêu, cách đo, minh chứng yêu cầu; DoD 5 điều kiện; ≥5 dòng review/test thật đã đính chính nguồn `QA-R03`/`QA-R04` (`0ca4500`/`70b9c69`) và phân biệt fixture với hiện vật thật.
+- [x] F06 (phần kế hoạch & SLA): $K = 10$ kênh nội bộ ($15$ kênh với GVHD), Stakeholder Register + Power/Interest, Communication Matrix, escalation, phương án GPU sau họp `30/12` và Mục `9.6` (SLA khớp Tệp 04 `#28`).
+- [x] F06 (biên bản 01): đã họp thực tế `30/12/2026` và tích hợp [bien_ban_hop_01.md](bien_ban_hop_01.md) vào Mục `12.1` (`1/2` biên bản).
+- [ ] F06 (biên bản 02): còn thiếu Biên bản họp định kỳ số 02 (dự kiến `04/01/2027`, hoàn thiện `05/01/2027`).
+- [x] F10: đã nhận việc trên `#27`, comment xác nhận; theo dõi `In Progress`.
+- [ ] F10: chuyển `In Review` sau khi đủ minh chứng F06 và qua review chéo từ `@dieung100206`; PM nghiệm thu `Done`/đóng Issue.
+- [ ] F11/F12: PM kiểm tra SHA `[final]`, nhánh nhóm, chỉ sửa tệp được giao, không commit main; không tick nghiệm thu trước khi kiểm tra commit.
 
 ## 15. KẾT LUẬN
 
@@ -467,5 +509,6 @@ Tài liệu sẽ tiếp tục được cập nhật khi có kết quả kiểm t
 |---|---|---|---|
 | 1.0 | 28/12/2026 | Xây dựng kế hoạch QA/QC và truyền thông | Lê Việt Du |
 | 1.1 | 28/12/2026 | Sửa 5 chỉ tiêu ISO/IEC 25010 (đúng `Usability` + định lượng), bổ sung công thức $K = n(n-1)/2$, log review/smoke test thật `QA-R01..R06` và đồng bộ `01_tong_hop` / `02_chi_phi` | Lê Việt Du |
-| 1.2 | 29/12/2026 | Rà soát baseline/RACI, định lượng cách đo F05, DoD 5 điều kiện, cổng mốc, sửa #32/#35, log QA có nguồn thật và công khai blocker F06 | Lê Việt Du (AI hỗ trợ) |
-| 1.3 | Chờ cập nhật | Bổ sung 02 biên bản họp thực tế khi đủ minh chứng; cập nhật review theo PM | Lê Việt Du |
+| 1.2 | 29/12/2026 | Rà soát baseline/RACI, định lượng cách đo F05, DoD 5 điều kiện, cổng mốc, sửa #32/#35, log QA có nguồn thật và công khai blocker F06 (`5901f04`) | Lê Việt Du (AI hỗ trợ) |
+| 1.3 | 31/12/2026 | Đính chính nguồn review `QA-R03`/`QA-R04` (`0ca4500`/`70b9c69`) và thêm `QA-R11`, tích hợp [Biên bản họp số 01](bien_ban_hop_01.md) (`12.1`) & cập nhật `BLOCK-F06`, bổ sung phân công review chéo (`7.4`), đồng bộ phương án GPU `30/12` & làm rõ SLA (`9.6`, `10.3`) khớp Tệp 04 `#28` | Lê Việt Du |
+| 1.4 | [Dự kiến 05/01/2027] | Bổ sung Biên bản họp số 02 thực tế (họp `04/01/2027`), chốt `F06` và cập nhật kết quả review chéo `#27`/`#28`/`#31`/`#34` | [Người cập nhật] |
